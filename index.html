@@ -1466,7 +1466,7 @@
   if (!user) return;
   const rawId = user.uid || user.email || user.id || user.name;
   if (!rawId) return;
-  const safeUid = String(rawId).trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+  const safeUid = String(rawId).trim().replace(/[^A-Za-z0-9_-]/g, "_");
   const displayName = String(user.name || user.displayName || user.email || "متسابق").trim();
   const score = Number(user.score || user.points || 0);
 
