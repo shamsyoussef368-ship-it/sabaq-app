@@ -1131,6 +1131,7 @@
 
     // Challenge Lobby (requires an opponent!)
     let selectedOpponentId = null;
+    let pendingChallenge = null; // { opponentId, opponentName, status: "waiting" | "accepted" }
 
     function getRealUsers() {
       try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch { return []; }
@@ -1145,6 +1146,16 @@
       selectedOpponentId = uid;
       renderChallengeLobby();
     }
+    function cancelChallengeWait() {
+  pendingChallenge = null;
+  renderChallengeLobby();
+}
+
+function acceptChallengeForTest() {
+  if (!pendingChallenge) return;
+  pendingChallenge.status = "accepted";
+  startQuiz();
+}
     function renderChallengeLobby() {
       const area = document.getElementById("quiz-area");
       if (!area) return;
@@ -1186,26 +1197,56 @@
           </div>
         `;
       }).join("");
-      area.innerHTML = `
-        <p class="muted" style="margin-bottom:8px;">اختر منافسك لبدء التحدي (5 أسئلة):</p>
-        ${listHtml}
-        <button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="startQuiz()">⚔️ ابدأ التحدي الآن</button>
-      `;
+      const isWaitingThisOpp = pendingChallenge && pendingChallenge.opponentId === selectedOpponentId && pendingChallenge.status === "waiting";
+const selectedOpp = opponents.find((o) => (o.uid || o.id) === selectedOpponentId) || opponents[0];
+const oppLabel = selectedOpp?.name || "المنافس";
+
+area.innerHTML = `
+  <p class="muted" style="margin-bottom:8px;">اختر منافسك لبدء التحدي (5 أسئلة):</p>
+  ${listHtml}
+  ${
+    isWaitingThisOpp
+      ? `
+        <div style="margin-top:10px;padding:12px;border-radius:12px;border:1px dashed var(--gold);text-align:center;">
+          <div style="margin-bottom:8px;">⏳ في انتظار قبول <strong>${oppLabel}</strong> للتحدي...</div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn" onclick="cancelChallengeWait()">إلغاء الطلب</button>
+            <button class="btn btn-gold" onclick="acceptChallengeForTest()">تأكيد بدء (تجربة)</button>
+          </div>
+        </div>
+      `
+      : `<button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="startQuiz()">إرسال طلب التحدي</button>`
+  }
+`;
     }
 
     // Quiz (Head-to-Head)
     function startQuiz() {
-      if (!requireAuth()) return;
-      const opponents = getOpponents();
-      if (!opponents.length) {
-        showToast("لا يمكن بدء التحدي بدون منافس");
-        renderChallengeLobby();
-        return;
-      }
-      const opp = opponents.find((o) => o.uid === selectedOpponentId) || opponents[0];
-      quizSession = { questions: SabaqQuizEngine.drawChallenge(5), idx: 0, score: 0, opponent: opp };
-      renderQuizQuestion();
-    }
+  if (!requireAuth()) return;
+  const opponents = getOpponents();
+  if (!opponents.length) {
+    showToast("لا يمكن بدء التحدي بدون منافس");
+    renderChallengeLobby();
+    return;
+  }
+  const opp = opponents.find((o) => (o.uid || o.id) === selectedOpponentId) || opponents[0];
+  const oppId = opp.uid || opp.id;
+
+  if (!pendingChallenge || pendingChallenge.opponentId !== oppId || pendingChallenge.status !== "accepted") {
+    pendingChallenge = {
+      opponentId: oppId,
+      opponentName: opp.name || "منافس",
+      status: "waiting"
+    };
+    showToast(`تم إرسال طلب التحدي إلى ${pendingChallenge.opponentName}...`);
+    renderChallengeLobby();
+    return;
+  }
+
+  quizSession = { questions: SabaqQuizEngine.drawChallenge(5), idx: 0, score: 0, opponent: opp };
+  pendingChallenge = null;
+  renderQuizQuestion();
+}
     function renderQuizQuestion() {
       const area = document.getElementById("quiz-area");
       if (!quizSession) { renderChallengeLobby(); return; }
