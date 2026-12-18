@@ -735,6 +735,13 @@
       state.updatedAt = Date.now();
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
       syncRegisteredUser();
+      if (typeof window.syncSabaqUser === "function" && state && state.uid) {
+  window.syncSabaqUser({
+    uid: state.uid,
+    name: state.name || state.email || "متسابق",
+    score: Number(state.points ?? state.score ?? 0)
+  });
+}
       renderHeaderAndSummary();
       renderLeaderboard();
     }
