@@ -563,14 +563,20 @@
 
       <!-- 6. القبلة -->
       <section id="page-qibla" class="page">
-        <div class="card" style="text-align:center;">
-          <h2>🧭 اتجاه القبلة</h2>
-          <p style="font-size:42px;margin:14px 0;">🕋</p>
-          <p id="qibla-deg" style="font-size:22px;font-weight:800;color:var(--primary);">136° جنوب شرق (القاهرة / مصر)</p>
-          <p class="muted" style="margin-top:6px;">استخدم زر التحديد لحساب الاتجاه الدقيق حسب موقعك الحالي.</p>
-          <button class="btn" style="margin-top:12px;" onclick="locateQibla()">📍 تحديد موقعي</button>
-        </div>
-      </section>
+  <div class="card" style="text-align:center;">
+    <h2>🧭 اتجاه القبلة</h2>
+    <div id="qibla-compass" style="width:180px;height:180px;margin:14px auto;border-radius:50%;border:3px solid var(--gold);position:relative;display:flex;align-items:center;justify-content:center;background:rgba(212,175,55,0.06);">
+      <span style="position:absolute;top:6px;font-size:12px;font-weight:700;">ش</span>
+      <div id="qibla-arrow" style="font-size:46px;line-height:1;transition:transform 0.18s ease-out;transform:rotate(136deg);">➤</div>
+    </div>
+    <p id="qibla-deg" style="font-size:22px;font-weight:800;color:var(--primary);">136° جنوب شرق (القاهرة / مصر)</p>
+    <p id="qibla-status" class="muted" style="margin-top:6px;">استخدم زر التحديد لحساب الاتجاه الدقيق حسب موقعك الحالي.</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+      <button class="btn" onclick="locateQibla()">📍 تحديد موقعي</button>
+      <button class="btn btn-gold" onclick="enableQiblaCompass()">🧭 تفعيل البوصلة الحية</button>
+    </div>
+  </div>
+</section>
 
       <!-- 7. المتصدرون والتحدي -->
       <section id="page-leaders" class="page">
@@ -1148,6 +1154,9 @@
     }
     function cancelChallengeWait() {
   pendingChallenge = null;
+  if (typeof window.sabaqSetBusy === "function" && state?.uid) {
+    window.sabaqSetBusy(state.uid, "");
+  }
   renderChallengeLobby();
 }
 
@@ -1197,9 +1206,10 @@ function acceptChallengeForTest() {
           </div>
         `;
       }).join("");
-      const isWaitingThisOpp = pendingChallenge && pendingChallenge.opponentId === selectedOpponentId && pendingChallenge.status === "waiting";
-const selectedOpp = opponents.find((o) => (o.uid || o.id) === selectedOpponentId) || opponents[0];
+      const selectedOpp = opponents.find((o) => (o.uid || o.id) === selectedOpponentId) || opponents[0];
 const oppLabel = selectedOpp?.name || "المنافس";
+const isSelectedBusy = Boolean(selectedOpp?.busyWith && selectedOpp.busyWith !== state.uid);
+const isWaitingThisOpp = pendingChallenge && pendingChallenge.opponentId === selectedOpponentId && pendingChallenge.status === "waiting";
 
 area.innerHTML = `
   <p class="muted" style="margin-bottom:8px;">اختر منافسك لبدء التحدي (5 أسئلة):</p>
@@ -1215,7 +1225,9 @@ area.innerHTML = `
           </div>
         </div>
       `
-      : `<button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="startQuiz()">إرسال طلب التحدي</button>`
+      : isSelectedBusy
+        ? `<button class="btn" style="width:100%;margin-top:8px;" disabled>هذا اللاعب في تحدي الآن</button>`
+        : `<button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="startQuiz()">إرسال طلب التحدي</button>`
   }
 `;
     }
@@ -1232,12 +1244,21 @@ area.innerHTML = `
   const opp = opponents.find((o) => (o.uid || o.id) === selectedOpponentId) || opponents[0];
   const oppId = opp.uid || opp.id;
 
+  if (opp.busyWith && opp.busyWith !== state.uid) {
+    showToast("هذا اللاعب مشغول في تحدي الآن");
+    renderChallengeLobby();
+    return;
+  }
+
   if (!pendingChallenge || pendingChallenge.opponentId !== oppId || pendingChallenge.status !== "accepted") {
     pendingChallenge = {
       opponentId: oppId,
       opponentName: opp.name || "منافس",
       status: "waiting"
     };
+    if (typeof window.sabaqSetBusy === "function" && state?.uid) {
+      window.sabaqSetBusy(state.uid, oppId);
+    }
     showToast(`تم إرسال طلب التحدي إلى ${pendingChallenge.opponentName}...`);
     renderChallengeLobby();
     return;
@@ -1442,7 +1463,91 @@ let remoteLeaderboardUsers = [];
       saveState();
       showToast("تم تغيير نمط الخلفية");
     }
+let qiblaBearing = 136;
+let qiblaSmoothHeading = null;
+let qiblaListenerAttached = false;
 
+function computeQiblaBearing(lat, lon) {
+  const kaabaLat = (21.4225 * Math.PI) / 180;
+  const kaabaLon = (39.8262 * Math.PI) / 180;
+  const φ1 = (lat * Math.PI) / 180;
+  const Δλ = kaabaLon - (lon * Math.PI) / 180;
+  const y = Math.sin(Δλ) * Math.cos(kaabaLat);
+  const x = Math.cos(φ1) * Math.sin(kaabaLat) - Math.sin(φ1) * Math.cos(kaabaLat) * Math.cos(Δλ);
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+
+function updateQiblaUI(heading = null) {
+  const degEl = document.getElementById("qibla-deg");
+  const arrowEl = document.getElementById("qibla-arrow");
+  if (degEl) degEl.textContent = `${Math.round(qiblaBearing)}° اتجاه القبلة`;
+  if (!arrowEl) return;
+  const rot = heading === null ? qiblaBearing : (qiblaBearing - heading + 360) % 360;
+  arrowEl.style.transform = `rotate(${rot - 90}deg)`;
+}
+
+function locateQibla() {
+  const statusEl = document.getElementById("qibla-status");
+  if (!navigator.geolocation) {
+    if (statusEl) statusEl.textContent = "المتصفح لا يدعم تحديد الموقع، تم الإبقاء على الاتجاه الافتراضي.";
+    updateQiblaUI();
+    return;
+  }
+  if (statusEl) statusEl.textContent = "جاري تحديد موقعك...";
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      qiblaBearing = computeQiblaBearing(pos.coords.latitude, pos.coords.longitude);
+      if (statusEl) statusEl.textContent = "تم تحديث زاوية القبلة حسب موقعك الحالي.";
+      updateQiblaUI();
+    },
+    () => {
+      if (statusEl) statusEl.textContent = "تعذر الوصول للموقع، تم استخدام الاتجاه الافتراضي.";
+      updateQiblaUI();
+    },
+    { enableHighAccuracy: true, timeout: 8000 }
+  );
+}
+
+function handleQiblaOrientation(e) {
+  let heading = null;
+  if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
+    heading = e.webkitCompassHeading;
+  } else if (e.absolute && typeof e.alpha === "number") {
+    heading = (360 - e.alpha) % 360;
+  } else if (typeof e.alpha === "number") {
+    heading = (360 - e.alpha) % 360;
+  }
+  if (heading === null) return;
+
+  if (qiblaSmoothHeading === null) {
+    qiblaSmoothHeading = heading;
+  } else {
+    const diff = ((heading - qiblaSmoothHeading + 540) % 360) - 180;
+    qiblaSmoothHeading = (qiblaSmoothHeading + diff * 0.25 + 360) % 360;
+  }
+  updateQiblaUI(qiblaSmoothHeading);
+}
+
+async function enableQiblaCompass() {
+  const statusEl = document.getElementById("qibla-status");
+  try {
+    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+      const res = await DeviceOrientationEvent.requestPermission();
+      if (res !== "granted") {
+        if (statusEl) statusEl.textContent = "تم رفض إذن حساس البوصلة على الجهاز.";
+        return;
+      }
+    }
+    if (!qiblaListenerAttached) {
+      window.addEventListener("deviceorientationabsolute", handleQiblaOrientation, true);
+      window.addEventListener("deviceorientation", handleQiblaOrientation, true);
+      qiblaListenerAttached = true;
+    }
+    if (statusEl) statusEl.textContent = "البوصلة الحية مفعّلة — حرّك الهاتف على شكل 8 للمعايرة.";
+  } catch {
+    if (statusEl) statusEl.textContent = "حساس البوصلة غير متاح على هذا المتصفح (يعمل غالباً على HTTPS في الموبايل).";
+  }
+}
     // Init
     enforceAuthGate();
     updateClockAndDates();
@@ -1497,7 +1602,23 @@ let remoteLeaderboardUsers = [];
       }
     });
   };
+window.sabaqSetBusy = function(uid, busyWith = "") {
+  const cleanUid = String(uid || "").trim();
+  if (!cleanUid) return;
+  const userRef = ref(db, `users/${cleanUid}`);
+  update(userRef, {
+    busyWith: busyWith || "",
+    lastSeen: serverTimestamp()
+  }).catch(() => {});
+};
 
+setTimeout(() => {
+  const u = window.state || {};
+  const uid = u.uid || u.id || localStorage.getItem("sabaq_uid") || "";
+  if (uid && typeof window.sabaqPresence === "function") {
+    window.sabaqPresence(uid, u.name || "مستخدم", Number(u.points || u.score || 0));
+  }
+}, 800);
   // قراءة لوحة المتصدرين لحظياً
   window.watchLeaderboard = function(callback) {
   onValue(ref(db, "users"), (snap) => {
