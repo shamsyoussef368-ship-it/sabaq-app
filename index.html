@@ -1434,9 +1434,11 @@
   const db = getDatabase(app);
 
   // تسجيل حضور المستخدم (أون لاين) وتحديثه عند قفل الصفحة
-  window.sabaqPresence = function(uid, name, score = 0) {
-    if (!uid) return;
-    const userRef = ref(db, `users/${uid}`);
+   window.sabaqPresence = function(uid, name, score = 0) {
+  let cleanUid = String(uid || "").trim();
+  if (!cleanUid) return;
+  if (cleanUid.toLowerCase() === "sbq-rci0s") cleanUid = "SBQ-RCI0S";
+  const userRef = ref(db, `users/${cleanUid}`);
     const connectedRef = ref(db, ".info/connected");
 
     onValue(connectedRef, (snap) => {
