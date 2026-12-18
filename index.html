@@ -1406,5 +1406,55 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
   </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import {
+    getDatabase, ref, set, update, onValue, onDisconnect, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD6ZF_EEcsSPECbA8oHzov1uOUloQ-LMU8",
+    authDomain: "sabaq-app-434b4.firebaseapp.com",
+    databaseURL: "https://sabaq-app-434b4-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "sabaq-app-434b4",
+    storageBucket: "sabaq-app-434b4.firebasestorage.app",
+    messagingSenderId: "56276229810",
+    appId: "1:56276229810:web:bf54f219353be94365b3ab",
+    measurementId: "G-8F753ZS2T5"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // تسجيل حضور المستخدم (أون لاين) وتحديثه عند قفل الصفحة
+  window.sabaqPresence = function(uid, name, score = 0) {
+    if (!uid) return;
+    const userRef = ref(db, `users/${uid}`);
+    const connectedRef = ref(db, ".info/connected");
+
+    onValue(connectedRef, (snap) => {
+      if (snap.val() === true) {
+        onDisconnect(userRef).update({ online: false, lastSeen: serverTimestamp() });
+        update(userRef, {
+          name: name || "مستخدم",
+          score: Number(score) || 0,
+          online: true,
+          lastSeen: serverTimestamp()
+        });
+      }
+    });
+  };
+
+  // قراءة لوحة المتصدرين لحظياً
+  window.watchLeaderboard = function(callback) {
+    onValue(ref(db, "users"), (snap) => {
+      const data = snap.val() || {};
+      const list = Object.entries(data)
+        .map(([id, v]) => ({ id, ...v }))
+        .sort((a, b) => (b.score || 0) - (a.score || 0));
+      callback(list);
+    });
+  };
+</script>
 </body>
 </html>
