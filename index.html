@@ -1165,72 +1165,95 @@ function acceptChallengeForTest() {
   pendingChallenge.status = "accepted";
   startQuiz();
 }
-    function renderChallengeLobby() {
-      const area = document.getElementById("quiz-area");
-      if (!area) return;
-      if (quizSession) { renderQuizQuestion(); return; }
-      const opponents = getOpponents();
-      if (!opponents.length) {
-        area.innerHTML = `
-          <div style="text-align:center;padding:18px 12px;border:1.5px dashed var(--gold);border-radius:14px;background:var(--gold-soft);">
-            <div style="font-size:34px;margin-bottom:6px;">🤝</div>
-            <h3 style="margin-bottom:6px;">لا يوجد منافس متاح الآن</h3>
-            <p class="muted" style="line-height:1.7;margin-bottom:10px;">
-              لا يمكن بدء التحدي بمفردك؛ يجب أن يكون هناك متسابق آخر مسجّل أمامك لبدء المواجهة.<br/>
-              شارك المنصة مع صديق أو سجّل متسابقاً آخر للمنافسة!
-            </p>
-            <button class="btn" disabled>ابدأ التحدي (بانتظار منافس)</button>
-          </div>
-        `;
-        return;
-      }
-      if (!selectedOpponentId || !opponents.some((o) => o.uid === selectedOpponentId)) {
-        selectedOpponentId = opponents[0].uid;
-      }
-      const listHtml = opponents.map((o) => {
-        const isSel = o.uid === selectedOpponentId;
-        const onlineBadge = o.online ? `<span class="status-badge"><span class="status-dot"></span>أون لاين</span>` : `<span class="muted">غير متصل</span>`;
-        return `
-          <div class="opponent-card ${isSel ? "selected" : ""}" onclick="selectOpponent('${o.uid}')">
-            <div class="leader-left">
-              <span class="avatar-wrap">
-                ${renderAvatarHTML(o.name, o.avatar, "")}
-                ${o.online ? '<span class="online-dot"></span>' : ''}
-              </span>
-              <div>
-                <strong>${o.name}</strong>
-                <div>${onlineBadge}</div>
-              </div>
-            </div>
-            <span class="pill">${Number(o.points || 0)} نقطة</span>
-          </div>
-        `;
-      }).join("");
-      const selectedOpp = opponents.find((o) => (o.uid || o.id) === selectedOpponentId) || opponents[0];
-const oppLabel = selectedOpp?.name || "المنافس";
-const isSelectedBusy = Boolean(selectedOpp?.busyWith && selectedOpp.busyWith !== state.uid);
-const isWaitingThisOpp = pendingChallenge && pendingChallenge.opponentId === selectedOpponentId && pendingChallenge.status === "waiting";
+    function escapeHtmlAttr(val) {
+  return String(val ?? "")
+    .replace(/&/g, "&")
+    .replace(/"/g, """)
+    .replace(/'/g, "'")
+    .replace(/</g, "<")
+    .replace(/>/g, ">");
+}
 
-area.innerHTML = `
-  <p class="muted" style="margin-bottom:8px;">اختر منافسك لبدء التحدي (5 أسئلة):</p>
-  ${listHtml}
-  ${
-    isWaitingThisOpp
-      ? `
-        <div style="margin-top:10px;padding:12px;border-radius:12px;border:1px dashed var(--gold);text-align:center;">
-          <div style="margin-bottom:8px;">⏳ في انتظار قبول <strong>${oppLabel}</strong> للتحدي...</div>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button class="btn" onclick="cancelChallengeWait()">إلغاء الطلب</button>
-            <button class="btn btn-gold" onclick="acceptChallengeForTest()">تأكيد بدء (تجربة)</button>
-          </div>
-        </div>
-      `
-      : isSelectedBusy
-        ? `<button class="btn" style="width:100%;margin-top:8px;" disabled>هذا اللاعب في تحدي الآن</button>`
-        : `<button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="startQuiz()">إرسال طلب التحدي</button>`
+function challengeOpponentNow(uid) {
+  const opponents = getOpponents();
+  const opp = opponents.find((o) => String(o.uid || o.id) === String(uid));
+  if (!opp) return;
+
+  const oppId = opp.uid || opp.id;
+  const oppName = opp.name || opp.displayName || "منافس";
+
+  if (pendingChallenge && String(pendingChallenge.opponentId) === String(oppId)) {
+    cancelChallengeWait();
+    return;
   }
-`;
+
+  selectedOpponentId = oppId;
+  pendingChallenge = { opponentId: oppId, opponentName: oppName, status: "waiting" };
+
+  if (typeof window.sabaqSetBusy === "function" && state?.uid) {
+    window.sabaqSetBusy(state.uid, oppId);
+    window.sabaqSetBusy(oppId, state.uid);
+  }
+  if (typeof window.sabaqSendChallenge === "function" && state?.uid) {
+    window.sabaqSendChallenge(oppId, state.uid, state.name || state.displayName || "منافس");
+  }
+  renderChallengeLobby();
+}
+
+function renderChallengeLobby() {
+  const area = document.getElementById("quiz-area");
+  if (!area) return;
+  if (quizSession) { renderQuizQuestion(); return; }
+
+  const opponents = getOpponents();
+  if (!opponents.length) {
+    area.innerHTML = `
+      <div style="text-align:center;padding:18px 12px;border:1.5px dashed var(--gold);border-radius:14px;background:var(--gold-soft);">
+        <div style="font-size:34px;margin-bottom:6px;">🤝</div>
+        <h3 style="margin-bottom:6px;">لا يوجد منافس متاح الآن</h3>
+        <p class="muted" style="line-height:1.7;margin-bottom:10px;">
+          لا يمكن بدء التحدي بمفردك؛ يجب أن يكون هناك متسابق آخر مسجّل أمامك لبدء المواجهة.
+        </p>
+        <button class="btn disabled">ابدأ التحدي (بانتظار منافس)</button>
+      </div>`;
+    return;
+  }
+
+  const rowsHtml = opponents.map((opp) => {
+    const oppId = String(opp.uid || opp.id || "");
+    const oppName = opp.name || opp.displayName || "منافس";
+    const points = Number(opp.points ?? opp.score ?? 0);
+    const isOnline = Boolean(opp.online);
+    const isBusy = Boolean(opp.busyWith);
+    const isWaitingMe = pendingChallenge && String(pendingChallenge.opponentId) === oppId;
+    const safeUid = escapeHtmlAttr(oppId);
+    const safeName = escapeHtmlAttr(oppName);
+
+    let btnHtml = `<button class="btn" onclick="challengeOpponentNow('${safeUid}')">⚔️ طلب تحدي</button>`;
+    if (isWaitingMe) {
+      btnHtml = `<button class="btn btn-gold" onclick="challengeOpponentNow('${safeUid}')">⏳ إلغاء الطلب</button>`;
+    } else if (isBusy) {
+      btnHtml = `<button class="btn disabled" disabled>في تحدي الآن</button>`;
     }
+
+    return `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border,rgba(0,0,0,0.12));border-radius:12px;margin-bottom:10px;background:var(--card-bg,#fff);">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <strong style="font-size:15px;">${safeName}</strong>
+          <span class="muted" style="font-size:12px;">
+            ${isOnline ? "🟢 أون لاين" : "⚪ غير متصل"} • ${points} نقطة
+          </span>
+        </div>
+        <div>${btnHtml}</div>
+      </div>`;
+  }).join("");
+
+  area.innerHTML = `
+    <div>
+      <p class="muted" style="margin-bottom:10px;">اختر منافسك واضغط «طلب تحدي» بجانب اسمه مباشرة.</p>
+      ${rowsHtml}
+    </div>`;
+}
 
     // Quiz (Head-to-Head)
     function startQuiz() {
@@ -1565,7 +1588,7 @@ async function enableQiblaCompass() {
   <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
   import {
-    getDatabase, ref, set, update, onValue, onDisconnect, serverTimestamp
+    getDatabase, ref, set, update, onValue, onDisconnect, serverTimestamp,remove
   } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
 
   const firebaseConfig = {
@@ -1674,6 +1697,53 @@ function bindRemoteLeaderboard() {
   });
 }
 bindRemoteLeaderboard();
+const safeChallengeKey = (id) => String(id || "").trim().replace(/[^A-Za-z0-9_-]/g, "_");
+
+window.sabaqSendChallenge = function (toUid, fromUid, fromName) {
+  const targetKey = safeChallengeKey(toUid);
+  const senderKey = safeChallengeKey(fromUid);
+  if (!targetKey || !senderKey) return;
+  const challengeRef = ref(db, `challenges/${targetKey}`);
+  set(challengeRef, {
+    fromUid: senderKey,
+    fromName: String(fromName || "منافس"),
+    status: "pending",
+    updatedAt: serverTimestamp()
+  }).catch(() => {});
+  onDisconnect(challengeRef).remove().catch(() => {});
+};
+
+window.sabaqRespondChallenge = function (ownerUid, status) {
+  const ownerKey = safeChallengeKey(ownerUid);
+  if (!ownerKey) return;
+  const challengeRef = ref(db, `challenges/${ownerKey}`);
+  if (status === "rejected" || status === "cancelled" || status === "clear") {
+    remove(challengeRef).catch(() => {});
+  } else {
+    update(challengeRef, { status, updatedAt: serverTimestamp() }).catch(() => {});
+  }
+};
+
+window.sabaqWatchChallenges = function (myUid, onIncoming, onOutgoing) {
+  const myKey = safeChallengeKey(myUid);
+  if (!myKey) return;
+
+  onValue(ref(db, `challenges/${myKey}`), (snap) => {
+    const val = snap.val();
+    if (val && val.status === "pending" && typeof onIncoming === "function") {
+      onIncoming({ ...val, ownerUid: myKey });
+    }
+  });
+
+  onValue(ref(db, "challenges"), (snap) => {
+    const all = snap.val() || {};
+    Object.entries(all).forEach(([targetUid, item]) => {
+      if (item && item.fromUid === myKey && typeof onOutgoing === "function") {
+        onOutgoing({ ...item, targetUid });
+      }
+    });
+  });
+};
 </script>
 </body>
 </html>
