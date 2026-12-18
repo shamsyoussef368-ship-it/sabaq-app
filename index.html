@@ -1253,19 +1253,19 @@
       quizSession.idx += 1;
       renderQuizQuestion();
     }
-
+let remoteLeaderboardUsers = [];
     // Leaderboard (ONLY real registered users, with Avatar + Online status)
     function renderLeaderboard() {
-      const users = getRealUsers();
+      const users = remoteLeaderboardUsers.length ? remoteLeaderboardUsers : getRealUsers();
       const container = document.getElementById("leaderboard-list");
       if (!users.length) {
         container.innerHTML = `<p class="muted">لا يوجد متسابقون مسجلون بعد (0 نقطة).</p>`;
         renderChallengeLobby();
         return;
       }
-      const sorted = [...users].sort((a, b) => (b.points || 0) - (a.points || 0));
+      const sorted = [...users].sort((a, b) => (Number(b.points ?? b.score ?? 0)) - (Number(a.points ?? a.score ?? 0)));
       container.innerHTML = sorted.map((u, i) => {
-        const isMe = u.uid === state.uid;
+        const isMe = (u.uid || u.id) === state.uid;
         const isOnline = isMe ? (navigator.onLine !== false) : !!u.online;
         const statusHtml = isOnline
           ? `<span class="status-badge"><span class="status-dot"></span>أون لاين</span>`
@@ -1498,6 +1498,17 @@
     window.sabaqPresence(safeUid, displayName, score);
   }
 };
+function bindRemoteLeaderboard() {
+  if (typeof window.watchLeaderboard !== "function") {
+    setTimeout(bindRemoteLeaderboard, 300);
+    return;
+  }
+  window.watchLeaderboard((rows) => {
+    remoteLeaderboardUsers = Array.isArray(rows) ? rows : [];
+    if (typeof renderLeaderboard === "function") renderLeaderboard();
+  });
+}
+bindRemoteLeaderboard();
 </script>
 </body>
 </html>
