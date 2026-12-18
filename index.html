@@ -1136,8 +1136,11 @@
       try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch { return []; }
     }
     function getOpponents() {
-      return getRealUsers().filter((u) => u.uid !== state.uid);
-    }
+  const source = (typeof remoteLeaderboardUsers !== "undefined" && remoteLeaderboardUsers.length)
+    ? remoteLeaderboardUsers
+    : getRealUsers();
+  return source.filter((u) => (u.uid || u.id) !== state.uid);
+}
     function selectOpponent(uid) {
       selectedOpponentId = uid;
       renderChallengeLobby();
@@ -1286,7 +1289,7 @@ let remoteLeaderboardUsers = [];
                 </div>
               </div>
             </div>
-            <span class="pill">${Number(u.points || 0)} نقطة</span>
+            <span class="pill">${Number(u.points ?? u.score ?? (isMe ? (state.points ?? state.score ?? 0) : 0))} نقطة</span>
           </div>
         `;
       }).join("");
