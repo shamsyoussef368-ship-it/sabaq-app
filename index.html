@@ -89,7 +89,6 @@
 
     .app-shell { position: relative; z-index: 1; display: flex; width: 100%; min-height: 100vh; }
 
-    /* Sidebar with Quran + Mosque + Mihrab pattern */
     .sidebar {
       width: 248px; flex-shrink: 0; color: #fff; padding: 20px 14px;
       display: flex; flex-direction: column; gap: 8px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
@@ -115,13 +114,11 @@
     }
     .nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,.16); color: #f5d76e; }
 
-    /* Focus Mode during Quiz */
     body.focus-mode .sidebar,
     body.focus-mode .bottom-nav,
     body.focus-mode .topbar { display: none !important; }
     body.focus-mode .main { max-width: 760px; padding-top: 28px; }
 
-    /* Main */
     .main { flex: 1; min-width: 0; padding: 20px; max-width: 1320px; margin: 0 auto; width: 100%; }
     .topbar {
       background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--border);
@@ -162,7 +159,7 @@
 
     .btn {
       background: var(--primary); color: #fff; border: none; border-radius: 10px;
-      padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; transition: .2s;
+      padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; transition: .2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn:hover { background: var(--primary-light); }
     .btn:disabled { background: #a8b3ad; cursor: not-allowed; opacity: .85; }
@@ -170,16 +167,9 @@
     .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
     body.dark .btn-outline { color: #f5d76e; border-color: #f5d76e; }
 
-    /* Quiz answer feedback colors */
-    .quiz-opt.correct {
-      background: var(--success) !important; color: #fff !important; border-color: var(--success) !important;
-    }
-    .quiz-opt.wrong {
-      background: var(--danger) !important; color: #fff !important; border-color: var(--danger) !important;
-    }
-    .quiz-feedback {
-      margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-weight: 800; text-align: center;
-    }
+    .quiz-opt.correct { background: var(--success) !important; color: #fff !important; border-color: var(--success) !important; }
+    .quiz-opt.wrong { background: var(--danger) !important; color: #fff !important; border-color: var(--danger) !important; }
+    .quiz-feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-weight: 800; text-align: center; }
     .quiz-feedback.bad { background: rgba(176, 42, 55, 0.14); color: var(--danger); border: 1px solid var(--danger); }
     .quiz-feedback.good { background: rgba(21, 115, 71, 0.14); color: var(--success); border: 1px solid var(--success); }
     .timer-bar-wrap { width: 100%; height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; margin: 8px 0 12px; }
@@ -194,7 +184,6 @@
     .leader-top1 { border-color: var(--gold) !important; background: linear-gradient(90deg, var(--gold-soft), transparent); }
     .muted { color: var(--muted); font-size: 13px; }
 
-    /* Mushaf */
     .mushaf-frame {
       background: #fbf7eb; color: #1b221e; border: 3px solid var(--gold); border-radius: 18px;
       padding: 20px; margin: 12px 0; box-shadow: inset 0 0 0 4px rgba(201, 162, 39, .18);
@@ -210,7 +199,6 @@
     .page-img-box { margin-top: 12px; text-align: center; }
     .page-img-box img { max-width: 100%; border-radius: 12px; border: 1px solid var(--border); }
 
-    /* Dhikr & Realistic Rosary */
     .dhikr-item { border: 1px solid var(--border); background: var(--bg); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
     .dhikr-item .ar { font-family: 'Amiri', serif; font-size: 20px; line-height: 1.9; }
     .dhikr-item .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 12px; color: var(--muted); }
@@ -245,7 +233,6 @@
       background: var(--bg); color: var(--text); margin: 6px 0 12px; font-size: 14px;
     }
 
-    /* Avatar & Arena */
     .avatar {
       width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold);
       background: var(--gold-soft); color: var(--primary); display: inline-flex; align-items: center;
@@ -271,7 +258,6 @@
       padding: 12px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
 
-    /* Toast & Auth */
     .toast-wrap { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 10000; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: 92vw; }
     .toast { background: var(--primary); color: #fff; border: 1.5px solid var(--gold); padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.18); opacity: 0; transform: translateY(-8px); transition: .22s ease; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateY(0); }
@@ -294,11 +280,15 @@
   <div class="bg-mosque-silhouette" aria-hidden="true"></div>
   <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
 
-  <!-- Mandatory Auth Gate -->
+  <!-- Auth Gate (Google Auth + Name Fallback) -->
   <div id="auth-gate" class="auth-gate">
     <div class="modal">
       <h2 style="color:var(--primary);text-align:center;">تسجيل الدخول إلى «سَبْق»</h2>
-      <p class="muted" style="text-align:center;margin:6px 0 14px;">إدخال الاسم إلزامي للبدء؛ «سَبْق» أمانة أمام الله.</p>
+      <p class="muted" style="text-align:center;margin:6px 0 14px;">احفظ نقاطك وسجلك على حسابك بين الموبايل والكمبيوتر.</p>
+      <button id="google-signin-btn" class="btn btn-gold" style="width:100%;margin-bottom:12px;" type="button">
+        🔐 الدخول بحساب Google (موصى به)
+      </button>
+      <div style="text-align:center;margin-bottom:10px;" class="muted">— أو أكمل بيانات الحساب —</div>
       <label for="ob-name">اسمك (إلزامي)</label>
       <input id="ob-name" type="text" required autocomplete="name" />
       <p id="ob-error" style="color:var(--danger);font-size:13px;font-weight:700;margin:-6px 0 10px;" class="hidden"></p>
@@ -411,7 +401,7 @@
           <p class="muted" id="prayer-sync-status" style="margin-top:8px;">مواقيت القاهرة الافتراضية (اضغط تحديث لمزامنة موقعك)</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <button class="btn btn-outline" onclick="loadPrayerTimes()">🔄 تحديث المواقيت حسب موقعي</button>
-            <button class="btn btn-outline" onclick="enablePrayerAlerts()">🔔 تفعيل تنبيهات الأذان</button>
+            <button class="btn btn-outline" onclick="enableSmartReminders()">🔔 تفعيل التنبيهات الذكية</button>
           </div>
         </div>
       </section>
@@ -495,7 +485,7 @@
         <div class="grid">
           <div class="card">
             <h2>💛 سجل الصدقات اليومية (بنظام الخفاء)</h2>
-            <p class="muted" style="margin-bottom:10px;">الأصل في الصدقة الإخلاص والسر؛ التسجيل هنا لتشجيعك فقط.</p>
+            <p class="muted" style="margin-bottom:10px;">الأصل في الصدقة الإخلاص والسر؛ التسجيل هنا لتشجيعك فقط (سقف يومي 60 نقطة للعدالة).</p>
             <div style="display:flex;flex-direction:column;gap:8px;">
               <button class="btn btn-outline" onclick="logCharity('money', 10)">صدقة مالية (+10 نقاط)</button>
               <button class="btn btn-outline" onclick="logCharity('food', 15)">إطعام مسكين / سقيا ماء (+15 نقطة)</button>
@@ -577,6 +567,7 @@
             <p>الاسم الظاهر: <strong id="prof-name">-</strong></p>
             <p>معرف الحساب (ID): <strong id="prof-id">-</strong></p>
             <p>الغرفة: <strong id="prof-room">-</strong></p>
+            <p>حالة المزامنة السحابية: <strong id="auth-sync-status">محلي فقط</strong></p>
 
             <label style="margin-top:10px;display:block;">نمط الخلفية (في كل الصفحات)</label>
             <select id="bg-style-select" onchange="setBgStyle(this.value)">
@@ -603,7 +594,7 @@
               <button class="btn" onclick="exportBackup()">💾 نسخ احتياطي (JSON)</button>
               <button class="btn btn-gold" onclick="shareProgressCard()">📤 بطاقة مشاركة الإنجاز</button>
               <button class="btn btn-outline" onclick="resetDemo()">تصفير اليوم</button>
-              <button class="btn btn-outline" onclick="logoutToNameGate()">✏️ تغيير الاسم</button>
+              <button class="btn btn-outline" onclick="logoutToNameGate()">✏️ تغيير الاسم / الخروج</button>
             </div>
             <div id="share-card-preview" class="hidden" style="margin-top:12px;"></div>
           </div>
@@ -613,15 +604,15 @@
             <p class="muted" style="line-height:1.8;">
               - «سَبْق» أداة عون على الطاعة لا رقيب؛ النقطة أمانة أمام الله.<br />
               - الفرض في وقته = +1 نقطة | القضاء = +0.5 نقطة.<br />
-              - الصدقة لها سقف يومي لضمان عدالة التنافس.<br />
+              - الصدقة لها سقف يومي (60 نقطة) لضمان عدالة التنافس.<br />
               - تتم مراجعة السجل من المشرف قبل توزيع جائزة الـ 500 جنيه ليلة رمضان.
             </p>
             <div style="margin-top:14px;padding:12px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold);">
-              <strong>📞 التواصل مع المطور:</strong>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;">
-                <a href="tel:01275992105" style="font-weight:800;color:var(--primary);text-decoration:none;direction:ltr;">01275992105</a>
-                <button class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="copyDeveloperPhone()">نسخ الرقم</button>
-              </div>
+              <strong>💬 مجتمع سَبْق على واتساب:</strong>
+              <p class="muted" style="margin:4px 0 8px;">للتواصل مع المشرف والمطور والانضمام للتحديات الجماعية.</p>
+              <a class="btn btn-gold" href="https://chat.whatsapp.com/FseN4kkDx2KBQthOWAIERv?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+                الانضمام إلى مجموعة واتساب
+              </a>
             </div>
             <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);text-align:center;direction:ltr;">
               <span class="muted" style="font-size:12px;letter-spacing:.3px;">Developed by <strong style="color:var(--primary);">Youssef Mohamed</strong></span>
@@ -650,6 +641,7 @@
     const UID_BACKUP_KEY = "sabaq_uid_v2";
     const USERS_KEY = "sabaq_registered_users_v2_auth";
     const RAMADAN_START_ISO = "2027-02-09T00:00:00+02:00";
+    const CHARITY_DAILY_CAP = 60;
 
     const DEFAULT_TIMES = { Fajr: "05:13", Dhuhr: "12:04", Asr: "14:55", Maghrib: "17:08", Isha: "18:28" };
     const PRAYER_NAMES = { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
@@ -677,7 +669,8 @@
     let pendingChallenge = null;
     let incomingChallenge = null;
     let challengesBoundUid = "";
-    let notifiedPrayersToday = {};
+    let notifiedRemindersToday = {};
+    let cloudStateUnsub = null;
 
     function todayKey() {
       const d = new Date();
@@ -688,21 +681,23 @@
       const savedUid = localStorage.getItem(UID_BACKUP_KEY);
       const base = {
         uid: savedUid || ("SBQ-" + Math.random().toString(36).slice(2, 7).toUpperCase()),
+        authUid: "",
         name: "", email: "", room: "اللوحة العامة",
         points: 0, streak: 0, lastStreakDay: "",
         claimedMatches: {}, lastMatchSummary: null,
         hijriOffset: 0, dark: false, lastSurah: 1, lastDay: todayKey(),
         bgPhoto: "",
-        daily: { prayers: {}, quran: false, dhikr: false, charity: {}, counts: {} },
+        daily: { prayers: {}, quran: false, dhikr: false, charity: {}, charityPoints: 0, counts: {} },
         updatedAt: Date.now()
       };
-      let raw = localStorage.getItem(STATE_KEY) || localStorage.getItem(STATE_BACKUP_KEY);
+      const raw = localStorage.getItem(STATE_KEY) || localStorage.getItem(STATE_BACKUP_KEY);
       if (!raw) return base;
       try {
         const parsed = { ...base, ...JSON.parse(raw) };
+        parsed.daily = { prayers: {}, quran: false, dhikr: false, charity: {}, charityPoints: 0, counts: {}, ...(parsed.daily || {}) };
         if (parsed.lastDay !== todayKey()) {
           parsed.lastDay = todayKey();
-          parsed.daily = { prayers: {}, quran: false, dhikr: false, charity: {}, counts: {} };
+          parsed.daily = { prayers: {}, quran: false, dhikr: false, charity: {}, charityPoints: 0, counts: {} };
         }
         const blocked = ["زائر", "guest", "متسابق سَبْق", "متسابق سبق", "مسابق سبق", "مسابق سَبْق"];
         if (typeof parsed.name === "string" && blocked.includes(parsed.name.trim().toLowerCase())) parsed.name = "";
@@ -771,10 +766,8 @@
             startQuiz();
           } else if (out.status === "rejected") {
             pendingChallenge = null;
-            if (typeof window.sabaqSetBusy === "function") {
-              window.sabaqSetBusy(state.uid, "");
-              if (out.targetUid) window.sabaqSetBusy(out.targetUid, "");
-            }
+            window.sabaqSetBusy?.(state.uid, "");
+            if (out.targetUid) window.sabaqSetBusy?.(out.targetUid, "");
             showToast("تم رفض طلب التحدي.");
             renderChallengeLobby();
           }
@@ -782,7 +775,7 @@
       );
     }
 
-    function saveState() {
+    function saveState(skipCloud = false) {
       state.updatedAt = Date.now();
       window.state = state;
       const payload = JSON.stringify(state);
@@ -790,16 +783,57 @@
       localStorage.setItem(STATE_KEY, payload);
       localStorage.setItem(STATE_BACKUP_KEY, payload);
       syncRegisteredUser();
-      if (typeof window.syncSabaqUser === "function" && state && state.uid && hasValidName()) {
+      if (!skipCloud && typeof window.syncSabaqUser === "function" && state && state.uid && hasValidName()) {
         window.syncSabaqUser({
-          uid: state.uid, name: state.name || state.email || "متسابق",
-          score: Number(state.points ?? state.score ?? 0), streak: Number(state.streak || 0)
+          uid: state.uid,
+          authUid: state.authUid || "",
+          name: state.name || state.email || "متسابق",
+          score: Number(state.points ?? state.score ?? 0),
+          streak: Number(state.streak || 0),
+          stateSnapshot: {
+            name: state.name,
+            room: state.room,
+            points: Number(state.points || 0),
+            streak: Number(state.streak || 0),
+            lastStreakDay: state.lastStreakDay || "",
+            claimedMatches: state.claimedMatches || {},
+            lastMatchSummary: state.lastMatchSummary || null,
+            lastSurah: state.lastSurah || 1,
+            lastDay: state.lastDay || todayKey(),
+            daily: state.daily || {},
+            tasbih: state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 },
+            updatedAt: state.updatedAt
+          }
         });
       }
       bindFirebaseChallengesIfReady();
       renderHeaderAndSummary();
       renderLeaderboard();
     }
+
+    window.applyCloudUserState = function(authUid, cloud) {
+      if (!cloud) return;
+      state.authUid = authUid || state.authUid;
+      const cloudPts = Number(cloud.points ?? cloud.score ?? 0);
+      const localPts = Number(state.points || 0);
+      if (cloudPts > localPts || Number(cloud.updatedAt || 0) > Number(state.updatedAt || 0)) {
+        state.points = Math.max(cloudPts, localPts);
+        state.streak = Math.max(Number(cloud.streak || 0), Number(state.streak || 0));
+        if (cloud.lastStreakDay) state.lastStreakDay = cloud.lastStreakDay;
+        if (cloud.name && !hasValidName()) state.name = cloud.name;
+        if (cloud.room) state.room = cloud.room;
+        if (cloud.claimedMatches) state.claimedMatches = { ...(state.claimedMatches || {}), ...cloud.claimedMatches };
+        if (cloud.lastMatchSummary) state.lastMatchSummary = cloud.lastMatchSummary;
+        if (cloud.lastDay === todayKey() && cloud.daily) {
+          state.daily = { ...state.daily, ...cloud.daily };
+        }
+        if (cloud.tasbih) state.tasbih = cloud.tasbih;
+        saveState(true);
+        enforceAuthGate();
+      }
+      const stEl = document.getElementById("auth-sync-status");
+      if (stEl) stEl.textContent = authUid ? "متصل بـ Google Auth ✅" : "محلي + سحابي";
+    };
 
     function switchPage(id) {
       document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
@@ -843,6 +877,17 @@
     }
     window.completeOnboarding = completeOnboarding;
     document.getElementById("ob-submit-btn").addEventListener("click", completeOnboarding);
+    document.getElementById("google-signin-btn").addEventListener("click", async () => {
+      if (typeof window.sabaqSignInGoogle !== "function") {
+        showToast("جاري تجهيز خدمة Google...");
+        return;
+      }
+      try {
+        await window.sabaqSignInGoogle();
+      } catch {
+        showToast("تعذر تسجيل الدخول بحساب Google");
+      }
+    });
 
     function rotateHomeEncouragement(manual = false) {
       if (HOME_ENCOURAGEMENTS.length > 1) {
@@ -874,27 +919,36 @@
       document.getElementById("cd-hours").textContent = Math.floor((diff % 86400000) / 3600000);
       document.getElementById("cd-mins").textContent = Math.floor((diff % 3600000) / 60000);
 
-      checkPrayerAlerts(now);
+      checkSmartReminders(now);
     }
 
-    function checkPrayerAlerts(now) {
-      const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-      const day = todayKey();
-      Object.entries(prayerTimes).forEach(([key, t]) => {
-        const alertKey = `${day}_${key}`;
-        if (t === hhmm && !notifiedPrayersToday[alertKey]) {
-          notifiedPrayersToday[alertKey] = true;
-          showToast(`🕌 حان الآن وقت صلاة ${PRAYER_NAMES[key]}`);
-          if ("Notification" in window && Notification.permission === "granted") {
-            new Notification("سَبْق — مواقيت الصلاة", { body: `حان الآن وقت صلاة ${PRAYER_NAMES[key]}` });
-          }
-        }
-      });
+    function fireReminder(key, title, body) {
+      const fullKey = `${todayKey()}_${key}`;
+      if (notifiedRemindersToday[fullKey]) return;
+      notifiedRemindersToday[fullKey] = true;
+      showToast(body);
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body });
+      }
     }
-    async function enablePrayerAlerts() {
+
+    function checkSmartReminders(now) {
+      const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      Object.entries(prayerTimes).forEach(([key, t]) => {
+        if (t === hhmm) fireReminder(`prayer_${key}`, "سَبْق — مواقيت الصلاة", `🕌 حان الآن وقت صلاة ${PRAYER_NAMES[key]}`);
+      });
+      if (hhmm === "08:00" && !state.daily.dhikr) {
+        fireReminder("dhikr_am", "سَبْق — أذكار الصباح", "☀️ لا تنسَ أذكار الصباح اليوم.");
+      }
+      if (hhmm === "20:30" && !state.daily.quran) {
+        fireReminder("quran_pm", "سَبْق — الورد القرآني", "📖 خصّص دقائق لقراءة وردك القرآني اليوم.");
+      }
+    }
+
+    async function enableSmartReminders() {
       if (!("Notification" in window)) { showToast("المتصفح لا يدعم الإشعارات"); return; }
       const perm = await Notification.requestPermission();
-      showToast(perm === "granted" ? "تم تفعيل تنبيهات الأذان 🔔" : "تم رفض إذن الإشعارات");
+      showToast(perm === "granted" ? "تم تفعيل التنبيهات الذكية 🔔" : "تم رفض إذن الإشعارات");
     }
 
     function showToast(msg) {
@@ -906,7 +960,6 @@
       setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 250); }, 2300);
     }
 
-    // Prayers
     function parseMinutes(hhmm) { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; }
     function renderPrayers() {
       const now = new Date();
@@ -954,7 +1007,6 @@
       }, () => { status.textContent = "تم رفض إذن الموقع؛ يتم استخدام مواقيت القاهرة."; });
     }
 
-    // Quran
     async function initQuran() {
       const sel = document.getElementById("surah-select");
       try {
@@ -1004,7 +1056,6 @@
       document.getElementById("khatmah-result").textContent = `تحتاج قراءة ${perDay} صفحة يومياً (≈ ${Math.ceil(perDay / 5)} صفحات بعد كل صلاة).`;
     }
 
-    // Dhikr & Rosary
     const TASBIH_PHRASES = ["سُبْحَانَ اللَّهِ", "الْحَمْدُ لِلَّهِ", "اللَّهُ أَكْبَرُ", "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ"];
     const DHIKR_BANK = {
       morning: [
@@ -1065,11 +1116,11 @@
         state.tasbih.phraseIdx = (state.tasbih.phraseIdx + 1) % TASBIH_PHRASES.length;
         state.points = Number((state.points + 1).toFixed(1));
         touchDailyStreak(); saveState(); showToast("أتممت 33 تسبيحة • +1 نقطة");
-      } else { saveState(); }
+      } else { saveState(true); }
       syncTasbihUI();
     }
-    function nextTasbihPhrase() { state.tasbih = state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 }; state.tasbih.phraseIdx = (state.tasbih.phraseIdx + 1) % TASBIH_PHRASES.length; state.tasbih.count = 0; saveState(); syncTasbihUI(); }
-    function resetTasbih() { state.tasbih = { count: 0, phraseIdx: 0, cycles: state.tasbih?.cycles || 0 }; saveState(); syncTasbihUI(); }
+    function nextTasbihPhrase() { state.tasbih = state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 }; state.tasbih.phraseIdx = (state.tasbih.phraseIdx + 1) % TASBIH_PHRASES.length; state.tasbih.count = 0; saveState(true); syncTasbihUI(); }
+    function resetTasbih() { state.tasbih = { count: 0, phraseIdx: 0, cycles: state.tasbih?.cycles || 0 }; saveState(true); syncTasbihUI(); }
 
     function renderDhikrList(category = "morning") {
       const list = document.getElementById("dhikr-list");
@@ -1085,15 +1136,25 @@
     }
     function logCharity(type, pts) {
       if (!requireAuth()) return;
-      state.daily.charity[type] = true; state.daily.counts = state.daily.counts || {}; state.daily.counts[type] = (state.daily.counts[type] || 0) + 1;
-      state.points = Number((state.points + pts).toFixed(1)); touchDailyStreak(); saveState(); updateActionButtons(); showToast(`تقبل الله • +${pts} نقطة`);
+      const used = Number(state.daily.charityPoints || 0);
+      if (used >= CHARITY_DAILY_CAP) {
+        showToast("بلغت الحد اليومي للصدقة (60 نقطة) لضمان العدالة");
+        return;
+      }
+      const allowed = Math.min(pts, CHARITY_DAILY_CAP - used);
+      state.daily.charityPoints = Number((used + allowed).toFixed(1));
+      state.daily.charity[type] = true;
+      state.daily.counts = state.daily.counts || {};
+      state.daily.counts[type] = (state.daily.counts[type] || 0) + 1;
+      state.points = Number((state.points + allowed).toFixed(1));
+      touchDailyStreak(); saveState(); updateActionButtons();
+      showToast(`تقبل الله • +${allowed} نقطة`);
     }
     function calcZakat() {
       const val = Number(document.getElementById("zakat-input").value) || 0;
       document.getElementById("zakat-output").textContent = val > 0 ? `قيمة الزكاة التقديرية (2.5%): ${(val * 0.025).toLocaleString("ar-EG")} ج.م` : "أدخل مبلغاً صحيحاً.";
     }
 
-    // Avatar & BG Photo
     function renderAvatarHTML(name, avatarData, sizeClass = "") {
       const initial = ((name || "؟").trim()[0] || "؟").toUpperCase();
       return avatarData ? `<img class="avatar ${sizeClass}" src="${avatarData}" alt="${name || ""}" />` : `<span class="avatar ${sizeClass}">${initial}</span>`;
@@ -1118,11 +1179,6 @@
     }
     function clearBgPhoto() { state.bgPhoto = ""; saveState(); showToast("تمت إزالة صورة الخلفية"); }
 
-    function copyDeveloperPhone() {
-      navigator.clipboard?.writeText("01275992105").catch(() => {});
-      showToast("تم نسخ الرقم: 01275992105");
-    }
-
     function shareProgressCard() {
       const box = document.getElementById("share-card-preview");
       if (!box) return;
@@ -1133,7 +1189,6 @@
       box.innerHTML = `<div class="card" style="border-color:var(--gold);background:var(--gold-soft);"><strong>بطاقة الإنجاز</strong><p style="white-space:pre-line;margin:8px 0;font-weight:700;">${text}</p><button class="btn" style="padding:6px 12px;font-size:12px;" onclick="navigator.clipboard?.writeText(${JSON.stringify(text)});showToast('تم نسخ البطاقة');">نسخ النص للمشاركة</button></div>`;
     }
 
-    // Challenge Lobby + Firebase Match Scoring
     function getRealUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch { return []; } }
     function getOpponents() {
       const remote = Array.isArray(window.remoteLeaderboardUsers) ? window.remoteLeaderboardUsers : [];
@@ -1405,7 +1460,6 @@
       renderChallengeLobby();
     }
 
-    // Leaderboard
     function renderLeaderboard() {
       const remote = Array.isArray(window.remoteLeaderboardUsers) ? window.remoteLeaderboardUsers : [];
       const users = remote.length ? remote : getRealUsers();
@@ -1492,11 +1546,15 @@
       updateActionButtons();
     }
 
-    function toggleDarkMode() { state.dark = !state.dark; saveState(); }
-    function adjustHijri(delta) { state.hijriOffset += delta; saveState(); updateClockAndDates(); }
+    function toggleDarkMode() { state.dark = !state.dark; saveState(true); }
+    function adjustHijri(delta) { state.hijriOffset += delta; saveState(true); updateClockAndDates(); }
     function exportBackup() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sabaq-backup.json"; a.click(); }
-    function resetDemo() { state.daily = { prayers: {}, quran: false, dhikr: false, charity: {}, counts: {} }; saveState(); renderPrayers(); showToast("تم تصفير سجل اليوم"); }
-    function logoutToNameGate() { state.name = ""; challengesBoundUid = ""; saveState(); document.getElementById("ob-name").value = ""; enforceAuthGate(); }
+    function resetDemo() { state.daily = { prayers: {}, quran: false, dhikr: false, charity: {}, charityPoints: 0, counts: {} }; saveState(); renderPrayers(); showToast("تم تصفير سجل اليوم"); }
+    function logoutToNameGate() {
+      state.name = ""; challengesBoundUid = ""; saveState(true);
+      window.sabaqSignOutGoogle?.().catch(() => {});
+      document.getElementById("ob-name").value = ""; enforceAuthGate();
+    }
 
     function buildWatermark() {
       const box = document.getElementById("bg-watermark");
@@ -1513,9 +1571,8 @@
       else if (style === "clean") document.body.classList.add("bg-clean");
       const sel = document.getElementById("bg-style-select"); if (sel) sel.value = style;
     }
-    function setBgStyle(style) { state.bgStyle = style; saveState(); showToast("تم تغيير نمط الخلفية"); }
+    function setBgStyle(style) { state.bgStyle = style; saveState(true); showToast("تم تغيير نمط الخلفية"); }
 
-    // Qibla
     let qiblaBearing = 136, qiblaSmoothHeading = null, qiblaListenerAttached = false;
     function computeQiblaBearing(lat, lon) {
       const kaabaLat = 21.4225 * Math.PI / 180, kaabaLon = 39.8262 * Math.PI / 180;
@@ -1559,7 +1616,6 @@
       } catch { if (statusEl) statusEl.textContent = "حساس البوصلة غير متاح على هذا المتصفح."; }
     }
 
-    // Init
     enforceAuthGate();
     rotateHomeEncouragement(false);
     updateClockAndDates();
@@ -1575,6 +1631,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
     import { getDatabase, ref, set, update, onValue, onDisconnect, serverTimestamp, remove } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
 
     const firebaseConfig = {
@@ -1589,8 +1646,47 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
     const db = getDatabase(app);
     const safeKey = (id) => String(id || "").trim().replace(/[^A-Za-z0-9_-]/g, "_");
+
+    window.sabaqSignInGoogle = async function() {
+      const cred = await signInWithPopup(auth, provider);
+      const u = cred.user;
+      const st = window.state || {};
+      st.authUid = u.uid;
+      if (!st.name || st.name.trim().length < 2) st.name = u.displayName || "متسابق";
+      if (!st.email && u.email) st.email = u.email;
+      if (!st.avatar && u.photoURL) st.avatar = u.photoURL;
+      saveState();
+      enforceAuthGate();
+      showToast(`أهلاً بك يا ${st.name}`);
+    };
+
+    window.sabaqSignOutGoogle = async function() {
+      await signOut(auth);
+    };
+
+    onAuthStateChanged(auth, (u) => {
+      if (!u) return;
+      const st = window.state || {};
+      st.authUid = u.uid;
+      if (!st.name || st.name.trim().length < 2) st.name = u.displayName || "متسابق";
+      if (!st.email && u.email) st.email = u.email;
+      if (!st.avatar && u.photoURL) st.avatar = u.photoURL;
+      saveState();
+      enforceAuthGate();
+
+      if (cloudStateUnsub) cloudStateUnsub();
+      const stateRef = ref(db, `userStates/${u.uid}`);
+      cloudStateUnsub = onValue(stateRef, (snap) => {
+        const cloud = snap.val();
+        if (cloud && typeof window.applyCloudUserState === "function") {
+          window.applyCloudUserState(u.uid, cloud);
+        }
+      });
+    });
 
     window.sabaqPresence = function(uid, name, score = 0, streak = 0) {
       const cleanUid = safeKey(uid);
@@ -1635,7 +1731,12 @@
       if (!user) return;
       const rawId = user.uid || user.email || user.id || user.name;
       if (!rawId) return;
-      window.sabaqPresence(safeKey(rawId), String(user.name || "متسابق").trim(), Number(user.score || user.points || 0), Number(user.streak || 0));
+      const cleanUid = safeKey(rawId);
+      window.sabaqPresence(cleanUid, String(user.name || "متسابق").trim(), Number(user.score || user.points || 0), Number(user.streak || 0));
+      const authId = auth.currentUser?.uid || user.authUid;
+      if (authId && user.stateSnapshot) {
+        update(ref(db, `userStates/${authId}`), { ...user.stateSnapshot, profileUid: cleanUid }).catch(() => {});
+      }
     };
 
     window.sabaqSendChallenge = function(toUid, fromUid, fromName) {
