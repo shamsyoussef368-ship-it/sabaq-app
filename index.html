@@ -1,5 +1,5 @@
-
-  <!DOCTYPE html>
+ 
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -701,6 +701,7 @@
             <p>معرف الحساب (ID): <strong id="prof-id">-</strong></p>
             <p>الغرفة: <strong id="prof-room">-</strong></p>
             <p>حالة المزامنة السحابية: <strong id="auth-sync-status">محلي فقط</strong></p>
+            <p>مرات التوبة والخصم (-1): <strong id="prof-repent-count">0</strong></p>
 
             <label style="margin-top:10px;display:block;">نمط الخلفية (في كل الصفحات)</label>
             <select id="bg-style-select" onchange="setBgStyle(this.value)">
@@ -732,7 +733,7 @@
             <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn" onclick="exportBackup()">💾 نسخ احتياطي (JSON)</button>
               <button class="btn btn-gold" onclick="shareProgressCard()">📤 بطاقة مشاركة الإنجاز</button>
-              <button class="btn btn-outline" onclick="deductRepentPoint()">📉 خصم نقطة (توبة / تصحيح)</button>
+              <button class="btn btn-outline" onclick="deductRepentPoint()">📉 توبة وتصحيح (-1 نقطة)</button>
               <button class="btn btn-outline" onclick="logoutToNameGate()">✏️ تغيير الاسم / الخروج</button>
             </div>
             <p id="repent-status" class="muted" style="margin-top:8px;" aria-live="polite"></p>
@@ -744,6 +745,7 @@
             <p class="muted" style="line-height:1.8;">
 - «سَبْق» أداة عون على الطاعة لا رقيب؛ النقطة أمانة أمام الله.<br />
 - الفرض في وقته = +1 نقطة | القضاء = +0.5 نقطة.<br />
+- توبة وتصحيح = -1 نقطة عند الخطأ أو التوبة.<br />
 - الصدقة لها سقف يومي (60 نقطة) لضمان عدالة التنافس.<br />
 - تتم مراجعة السجل من المشرف قبل توزيع جائزة الـ 500 جنيه ليلة رمضان.
             </p>
@@ -833,7 +835,7 @@
       timestamps: [],
       blockedUntil: 0,
       inFlight: false,
-      check(actionLabel = "action") {
+      check() {
         const now = Date.now();
         if (this.inFlight) return false;
         if (now < this.blockedUntil) {
@@ -892,6 +894,16 @@
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
       }
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&",
+        "<": "<",
+        ">": ">",
+        '"': """,
+        "'": "'"
+      }[m]));
     }
 
     function loadSoundConfig() {
@@ -979,9 +991,6 @@
       const list = loadInboxAlerts();
       if (!list.length) { box.innerHTML = `<p class="muted">لا توجد تنبيهات أو رسائل بعد.</p>`; return; }
       box.innerHTML = list.slice(0, 8).map((a) => `<div class="prayer-row" style="margin-bottom:8px;padding:10px 12px;"><div><strong>${escapeHtml(a.title)}</strong><div class="muted">${escapeHtml(a.body)}</div></div><span class="pill">${escapeHtml(a.time)}</span></div>`).join("");
-    }
-    function escapeHtml(s) {
-      return String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[m]));
     }
     function loadSalawatConfig() {
       try { return { enabled: true, intervalHours: 2, lastSentAt: 0, phraseIdx: 0, ...(JSON.parse(localStorage.getItem(SALAWAT_KEY) || "{}")) }; }
@@ -1171,18 +1180,20 @@
       localStorage.setItem(UID_BACKUP_KEY, state.uid); localStorage.setItem(STATE_KEY, payload); localStorage.setItem(STATE_BACKUP_KEY, payload);
       syncRegisteredUser();
       if (!skipCloud && typeof window.syncSabaqUser === "function" && state && state.uid && hasValidName()) {
-        window.syncSabaqUser({
-          uid: state.uid, authUid: state.authUid || "", name: state.name || state.email || "متسابق",
-          score: Number(state.points || 0), streak: Number(state.streak || 0),
-          stateSnapshot: {
-            name: state.name, room: state.room, reciter: state.reciter || "afs", points: Number(state.points || 0),
-            streak: Number(state.streak || 0), lastStreakDay: state.lastStreakDay || "",
-            claimedMatches: state.claimedMatches || {}, claimedActions: state.claimedActions || {},
-            repentCount: Number(state.repentCount || 0), recentQuestions: state.recentQuestions || {},
-            lastMatchSummary: state.lastMatchSummary || null, lastSurah: state.lastSurah || 1, lastDay: state.lastDay || todayKey(),
-            daily: state.daily || {}, tasbih: state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 }, updatedAt: state.updatedAt
-          }
-        });
+        try {
+          window.syncSabaqUser({
+            uid: state.uid, authUid: state.authUid || "", name: state.name || state.email || "متسابق",
+            score: Number(state.points || 0), streak: Number(state.streak || 0),
+            stateSnapshot: {
+              name: state.name, room: state.room, reciter: state.reciter || "afs", points: Number(state.points || 0),
+              streak: Number(state.streak || 0), lastStreakDay: state.lastStreakDay || "",
+              claimedMatches: state.claimedMatches || {}, claimedActions: state.claimedActions || {},
+              repentCount: Number(state.repentCount || 0), recentQuestions: state.recentQuestions || {},
+              lastMatchSummary: state.lastMatchSummary || null, lastSurah: state.lastSurah || 1, lastDay: state.lastDay || todayKey(),
+              daily: state.daily || {}, tasbih: state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 }, updatedAt: state.updatedAt
+            }
+          });
+        } catch {}
       }
       bindFirebaseChallengesIfReady(); renderHeaderAndSummary(); renderLeaderboard();
     }
@@ -1209,10 +1220,10 @@
       const stEl = document.getElementById("auth-sync-status"); if (stEl) stEl.textContent = authUid ? "متصل بـ Google Auth ✅" : "محلي + سحابي";
     };
 
-    // زر خصم نقطة واحدة (توبة / تصحيح) — لا يزوّد ولا يلمس حالة الفروض أو القضاء
+    // توبة وتصحيح (-1 نقطة): ينقص نقطة واحدة فقط عند الخطأ أو التوبة
     function deductRepentPoint() {
       if (!requireAuth()) return;
-      if (!antiSpamGuard.check("repent")) return;
+      if (!antiSpamGuard.check()) return;
       const statusEl = document.getElementById("repent-status");
       if (Number(state.points || 0) <= 0) {
         if (statusEl) statusEl.textContent = "رصيدك بالفعل 0 نقطة — لا يوجد ما يُخصم.";
@@ -1222,8 +1233,8 @@
       state.points = Math.max(0, Number((Number(state.points || 0) - 1).toFixed(1)));
       state.repentCount = Number(state.repentCount || 0) + 1;
       saveState();
-      if (statusEl) statusEl.textContent = `تم خصم 1 نقطة للتصحيح/التوبة (إجمالي مرات التصحيح: ${state.repentCount}).`;
-      showToast("تم خصم 1 نقطة (توبة / تصحيح)");
+      if (statusEl) statusEl.textContent = `تم خصم 1 نقطة للتوبة/التصحيح (إجمالي مرات التوبة: ${state.repentCount}).`;
+      showToast("توبة وتصحيح • -1 نقطة");
     }
 
     function switchPage(id) {
@@ -1235,21 +1246,44 @@
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchPage(btn.dataset.page)));
 
     function enforceAuthGate() {
-      const gate = document.getElementById("auth-gate"), shell = document.querySelector(".app-shell"), bnav = document.querySelector(".bottom-nav"), locked = !hasValidName();
-      gate.classList.toggle("hidden", !locked);
-      if (shell) { shell.style.filter = locked ? "blur(8px)" : ""; shell.style.pointerEvents = locked ? "none" : ""; }
+      const gate = document.getElementById("auth-gate");
+      const shell = document.querySelector(".app-shell");
+      const bnav = document.querySelector(".bottom-nav");
+      const locked = !hasValidName();
+      if (gate) gate.classList.toggle("hidden", !locked);
+      if (shell) {
+        shell.style.filter = locked ? "blur(8px)" : "none";
+        shell.style.pointerEvents = locked ? "none" : "auto";
+      }
       if (bnav) bnav.classList.toggle("hidden", locked);
     }
+    window.enforceAuthGate = enforceAuthGate;
     function requireAuth() { if (!hasValidName()) { enforceAuthGate(); return false; } return true; }
 
     document.getElementById("ob-room-type").addEventListener("change", (e) => { document.getElementById("ob-room-code").classList.toggle("hidden", e.target.value !== "private"); });
     function completeOnboarding() {
-      const nameInput = document.getElementById("ob-name"), errEl = document.getElementById("ob-error"), name = (nameInput.value || "").trim();
-      if (name.length < 2) { errEl.textContent = "لا يمكنك الدخول بدون كتابة اسمك (حرفان على الأقل)."; errEl.classList.remove("hidden"); nameInput.focus(); return; }
-      errEl.classList.add("hidden"); state.name = name; state.email = document.getElementById("ob-email").value.trim();
-      const type = document.getElementById("ob-room-type").value, code = document.getElementById("ob-room-code").value.trim().toUpperCase();
+      const nameInput = document.getElementById("ob-name");
+      const errEl = document.getElementById("ob-error");
+      const name = (nameInput?.value || "").trim();
+      if (name.length < 2) {
+        if (errEl) { errEl.textContent = "لا يمكنك الدخول بدون كتابة اسمك (حرفان على الأقل)."; errEl.classList.remove("hidden"); }
+        nameInput?.focus();
+        return;
+      }
+      if (errEl) errEl.classList.add("hidden");
+      state.name = name;
+      state.email = (document.getElementById("ob-email")?.value || "").trim();
+      const type = document.getElementById("ob-room-type")?.value || "public";
+      const code = (document.getElementById("ob-room-code")?.value || "").trim().toUpperCase();
       state.room = type === "private" && code ? code : "اللوحة العامة";
-      saveState(); enforceAuthGate(); showToast(`أهلاً بك يا ${state.name}`);
+      saveState(true);
+      enforceAuthGate();
+      showToast(`أهلاً بك يا ${state.name}`);
+      try {
+        if (typeof window.syncSabaqUser === "function") {
+          window.syncSabaqUser({ uid: state.uid, authUid: state.authUid || "", name: state.name, score: Number(state.points || 0), streak: Number(state.streak || 0) });
+        }
+      } catch {}
     }
     window.completeOnboarding = completeOnboarding;
     document.getElementById("ob-submit-btn").addEventListener("click", completeOnboarding);
@@ -1332,7 +1366,7 @@
     }
     function markPrayer(key, mode) {
       if (!requireAuth()) return;
-      if (!antiSpamGuard.check("prayer")) return;
+      if (!antiSpamGuard.check()) return;
       const claimKey = `${todayKey()}_prayer_${key}`;
       state.claimedActions = state.claimedActions || {};
       if (state.daily.prayers[key] || state.claimedActions[claimKey]) {
@@ -1428,7 +1462,7 @@
     function togglePageImage() { showPageImage = !showPageImage; document.getElementById("mushaf-img-wrap").classList.toggle("hidden", !showPageImage); }
     function completeDailyQuran() {
       if (!requireAuth()) return;
-      if (!antiSpamGuard.check("quran")) return;
+      if (!antiSpamGuard.check()) return;
       const claimKey = `${todayKey()}_quran`;
       state.claimedActions = state.claimedActions || {};
       if (state.daily.quran || state.claimedActions[claimKey]) {
@@ -1486,7 +1520,6 @@
       if (roundsEl) roundsEl.innerHTML = `الدورة ${(state.tasbih.cycles || 0) + 1} • كل 33 تسبيحة = +1 نقطة (الدورات المكتملة: <strong>${state.tasbih.cycles}</strong>)`;
       renderRosaryBeads(state.tasbih.count);
     }
-    // المسبحة والأذكار تظل طبيعية بدون قفل تكرار أو رسائل غش
     function tapTasbih() {
       if (!requireAuth()) return; state.tasbih = state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 }; state.tasbih.count += 1;
       if (state.tasbih.count >= 33) { state.tasbih.count = 0; state.tasbih.cycles = (state.tasbih.cycles || 0) + 1; state.tasbih.phraseIdx = (state.tasbih.phraseIdx + 1) % TASBIH_PHRASES.length; state.points = Number((Number(state.points || 0) + 1).toFixed(1)); touchDailyStreak(); saveState(); showToast("أتممت 33 تسبيحة • +1 نقطة"); }
@@ -1513,7 +1546,7 @@
     }
     function logCharity(type, pts) {
       if (!requireAuth()) return;
-      if (!antiSpamGuard.check("charity")) return;
+      if (!antiSpamGuard.check()) return;
       const used = Number(state.daily.charityPoints || 0);
       if (used >= CHARITY_DAILY_CAP) { showToast("بلغت الحد اليومي للصدقة (60 نقطة) لضمان العدالة"); return; }
       const allowed = Math.min(Number(pts) || 0, CHARITY_DAILY_CAP - used);
@@ -1738,6 +1771,7 @@
       document.getElementById("prof-name").textContent = hasValidName() ? state.name : "-";
       const profNameTop = document.getElementById("prof-name-top"); if (profNameTop) profNameTop.textContent = hasValidName() ? state.name : "-";
       const profRank = document.getElementById("prof-rank-badge"); if (profRank) profRank.textContent = rank;
+      const repentEl = document.getElementById("prof-repent-count"); if (repentEl) repentEl.textContent = String(Number(state.repentCount || 0));
       const topAv = document.getElementById("top-avatar"); if (topAv) topAv.outerHTML = state.avatar ? `<img id="top-avatar" class="avatar avatar-sm" src="${escapeHtml(state.avatar)}" alt="${escapeHtml(state.name)}" />` : `<span id="top-avatar" class="avatar avatar-sm">${escapeHtml(((state.name || "؟").trim()[0] || "؟").toUpperCase())}</span>`;
       const profAv = document.getElementById("prof-avatar"); if (profAv) profAv.outerHTML = state.avatar ? `<img id="prof-avatar" class="avatar avatar-lg" src="${escapeHtml(state.avatar)}" alt="${escapeHtml(state.name)}" />` : `<span id="prof-avatar" class="avatar avatar-lg">${escapeHtml(((state.name || "؟").trim()[0] || "؟").toUpperCase())}</span>`;
       document.getElementById("prof-id").textContent = state.uid; document.getElementById("prof-room").textContent = state.room;
@@ -1796,13 +1830,33 @@
     const app = initializeApp(firebaseConfig), auth = getAuth(app), provider = new GoogleAuthProvider(), db = getDatabase(app);
     const safeKey = (id) => String(id || "").trim().replace(/[^A-Za-z0-9_-]/g, "_");
 
-    window.sabaqSignInGoogle = async function() { const cred = await signInWithPopup(auth, provider); const u = cred.user, st = window.state || {}; st.authUid = u.uid; if (!st.name || st.name.trim().length < 2) st.name = u.displayName || "متسابق"; if (!st.email && u.email) st.email = u.email; if (!st.avatar && u.photoURL) st.avatar = u.photoURL; saveState(); enforceAuthGate(); showToast(`أهلاً بك يا ${st.name}`); };
+    window.sabaqSignInGoogle = async function() {
+      const cred = await signInWithPopup(auth, provider);
+      const u = cred.user, st = window.state || {};
+      st.authUid = u.uid;
+      if (!st.name || st.name.trim().length < 2) st.name = u.displayName || "متسابق";
+      if (!st.email && u.email) st.email = u.email;
+      if (!st.avatar && u.photoURL) st.avatar = u.photoURL;
+      saveState();
+      enforceAuthGate();
+      showToast(`أهلاً بك يا ${st.name}`);
+    };
     window.sabaqSignOutGoogle = async function() { await signOut(auth); };
 
     onAuthStateChanged(auth, (u) => {
-      if (!u) return; const st = window.state || {}; st.authUid = u.uid; if (!st.name || st.name.trim().length < 2) st.name = u.displayName || "متسابق"; if (!st.email && u.email) st.email = u.email; if (!st.avatar && u.photoURL) st.avatar = u.photoURL; saveState(); enforceAuthGate();
+      if (!u) return;
+      const st = window.state || {};
+      st.authUid = u.uid;
+      if (!st.name || st.name.trim().length < 2) st.name = u.displayName || "متسابق";
+      if (!st.email && u.email) st.email = u.email;
+      if (!st.avatar && u.photoURL) st.avatar = u.photoURL;
+      saveState();
+      enforceAuthGate();
       if (cloudStateUnsub) cloudStateUnsub();
-      cloudStateUnsub = onValue(ref(db, `userStates/${u.uid}`), (snap) => { const cloud = snap.val(); if (cloud && typeof window.applyCloudUserState === "function") window.applyCloudUserState(u.uid, cloud); });
+      cloudStateUnsub = onValue(ref(db, `userStates/${u.uid}`), (snap) => {
+        const cloud = snap.val();
+        if (cloud && typeof window.applyCloudUserState === "function") window.applyCloudUserState(u.uid, cloud);
+      });
     });
 
     window.sabaqPresence = function(uid, name, score = 0, streak = 0) { const cleanUid = safeKey(uid); if (!cleanUid) return; const userRef = ref(db, `users/${cleanUid}`); onValue(ref(db, ".info/connected"), (snap) => { if (snap.val() === true) { onDisconnect(userRef).update({ online: false, busyWith: "", lastSeen: serverTimestamp() }); update(userRef, { name: String(name || "مستخدم").slice(0, 40), score: Math.max(0, Number(score) || 0), streak: Math.max(0, Number(streak) || 0), online: true, lastSeen: serverTimestamp() }).catch(() => {}); } }); };
@@ -1829,3 +1883,6 @@
   </script>
 </body>
 </html>
+
+```
+  
