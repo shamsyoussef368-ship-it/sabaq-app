@@ -1,10 +1,18 @@
 
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سَبْق — رفيقك في الطاعات</title>
+  <meta name="description" content="سَبْق — رفيقك في الطاعات: مواقيت الصلاة، المصحف والتلاوة، الأذكار والمسبحة، الصدقة، بوصلة القبلة، وتحديات الأسئلة." />
+  <meta name="keywords" content="سَبْق, سَبْق للطاعات, تطبيق إسلامي, المصحف, مواقيت الصلاة, الأذكار, تحدي الأسئلة" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sabaq-app-434b4.web.app/" />
+  <meta property="og:title" content="سَبْق — رفيقك في الطاعات" />
+  <meta property="og:description" content="مصحف وتلاوة، أذكار ومسبحة، صلوات، ومنافسات إيمانية." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sabaq-app-434b4.web.app/" />
   <meta name="theme-color" content="#0f5132" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,25 +72,11 @@
       body.has-bg-photo { background-attachment: scroll; }
     }
 
-    /* ===== Animated Real Mosque Backgrounds per Page ===== */
-    .bg-photo-container {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      overflow: hidden;
-      pointer-events: none;
-    }
+    .bg-photo-container { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
     .bg-photo-layer {
-      position: absolute;
-      top: -6%;
-      left: -6%;
-      width: 112%;
-      height: 112%;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transition: opacity 1.1s ease-in-out;
-      transform: scale(1.02);
+      position: absolute; top: -6%; left: -6%; width: 112%; height: 112%;
+      background-size: cover; background-position: center; opacity: 0;
+      transition: opacity 1.1s ease-in-out; transform: scale(1.02);
       animation: slowPan 36s ease-in-out infinite alternate;
     }
     .bg-photo-layer.active { opacity: 0.34; }
@@ -90,9 +84,7 @@
     body.has-bg-photo .bg-photo-container { display: none; }
 
     .bg-overlay-tint {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
+      position: fixed; inset: 0; z-index: -1;
       background: linear-gradient(180deg, rgba(239, 233, 220, 0.88), rgba(239, 233, 220, 0.94));
       pointer-events: none;
     }
@@ -158,44 +150,21 @@
     }
     .nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,.16); color: #f5d76e; }
 
-    /* ===== Lamp & Candle Nav Buttons ===== */
     .nav-lamp {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      position: relative;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(245, 215, 110, 0.3);
+      width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; position: relative; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(245, 215, 110, 0.3);
       transition: box-shadow .35s ease, background .35s ease, border-color .35s ease;
     }
-    .nav-lamp::before {
-      content: "";
-      width: 5px;
-      height: 8px;
-      background: #fff7dc;
-      border-radius: 1.5px;
-      position: absolute;
-      bottom: 4px;
-    }
+    .nav-lamp::before { content: ""; width: 5px; height: 8px; background: #fff7dc; border-radius: 1.5px; position: absolute; bottom: 4px; }
     .nav-lamp::after {
-      content: "";
-      width: calc(4px + (var(--flame-power, 0.25) * 4px));
-      height: calc(5px + (var(--flame-power, 0.25) * 7px));
-      border-radius: 50% 50% 45% 45%;
-      position: absolute;
-      bottom: 11px;
+      content: ""; width: calc(4px + (var(--flame-power, 0.25) * 4px)); height: calc(5px + (var(--flame-power, 0.25) * 7px));
+      border-radius: 50% 50% 45% 45%; position: absolute; bottom: 11px;
       background: radial-gradient(circle at 50% 70%, #fffdf0 0%, #ffd54f 45%, #ff8f00 100%);
       opacity: calc(0.35 + (var(--flame-power, 0.25) * 0.65));
       filter: drop-shadow(0 0 calc(2px + var(--flame-power, 0.25) * 8px) rgba(255, 213, 79, 0.95));
-      transform-origin: bottom center;
-      animation: candleFlicker 2.2s ease-in-out infinite alternate;
+      transform-origin: bottom center; animation: candleFlicker 2.2s ease-in-out infinite alternate;
     }
-    .nav-btn.active .nav-lamp,
-    .nav-btn:hover .nav-lamp {
+    .nav-btn.active .nav-lamp, .nav-btn:hover .nav-lamp {
       border-color: #f5d76e;
       box-shadow: 0 0 calc(6px + var(--flame-power, 0.25) * 16px) rgba(245, 215, 110, calc(0.25 + var(--flame-power, 0.25) * 0.55));
       background: rgba(245, 215, 110, calc(0.1 + var(--flame-power, 0.25) * 0.16));
@@ -206,9 +175,7 @@
       100% { transform: scale(0.97, 1.08) rotate(-1deg); }
     }
 
-    body.focus-mode .sidebar,
-    body.focus-mode .bottom-nav,
-    body.focus-mode .topbar { display: none !important; }
+    body.focus-mode .sidebar, body.focus-mode .bottom-nav, body.focus-mode .topbar { display: none !important; }
     body.focus-mode .main { max-width: 760px; padding-top: 28px; }
 
     .main { flex: 1; min-width: 0; padding: 20px; max-width: 1320px; margin: 0 auto; width: 100%; }
@@ -287,6 +254,10 @@
       display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px;
       padding: 0 6px; margin: 0 3px; border-radius: 50%; border: 1px solid var(--gold); color: var(--primary);
       font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 800; background: var(--gold-soft);
+    }
+    .page-nav-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin: 10px 0 4px; padding: 10px 12px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--gold);
     }
     .page-img-box { margin-top: 12px; text-align: center; }
     .page-img-box img { max-width: 100%; border-radius: 12px; border: 1px solid var(--border); }
@@ -490,7 +461,6 @@
           </div>
         </div>
 
-        <!-- مربع المتصدرين والنقاط + الغرف الخاصة -->
         <div class="card" style="margin-top:16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
             <div>
@@ -506,7 +476,6 @@
           <div id="home-leaders-list"></div>
         </div>
 
-        <!-- صندوق التنبيهات والرسائل + الصلاة على النبي ﷺ -->
         <div class="card" style="margin-top:16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <h3 style="margin:0;">🔔 صندوق التنبيهات والرسائل</h3>
@@ -541,7 +510,7 @@
       <!-- 3. المصحف والختمة -->
       <section id="page-quran" class="page">
         <div class="card">
-          <h2>📖 المصحف الشريف (قراءة كاملة + صور الصفحات)</h2>
+          <h2>📖 المصحف الشريف (قراءة مقسّمة بالصفحات + صور الصفحات)</h2>
           <div class="grid" style="margin-bottom:12px;">
             <div>
               <label>اختر السورة</label>
@@ -585,6 +554,13 @@
             <button class="btn btn-outline" onclick="togglePageImage()">🖼️ عرض/إخفاء صورة صفحة المصحف</button>
             <button class="btn" onclick="completeDailyQuran()">✅ أتممت ورد اليوم (+1 نقطة)</button>
           </div>
+
+          <div class="page-nav-bar">
+            <button id="quran-prev-page" class="btn btn-outline" type="button" onclick="stepSurahPage(-1)">⬅️ الصفحة السابقة</button>
+            <strong id="quran-page-indicator">صفحة — من —</strong>
+            <button id="quran-next-page" class="btn btn-outline" type="button" onclick="stepSurahPage(1)">الصفحة التالية ➡️</button>
+          </div>
+
           <div class="mushaf-frame">
             <div class="mushaf-header">
               <span id="mushaf-title">جاري تحميل السورة...</span>
@@ -833,7 +809,7 @@
     };
 
     const SALAWAT_PHRASES = [
-      "﴿ إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ﴾ ✨ ﷺ",
+      "﴿ إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ﴾ ✨ ﷺ",
       "✿ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ ﷺ ✿",
       "🕌 صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ • أَطِبْ لِسَانَكَ وَقَلْبَكَ 🌙",
       "✦ اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ ✦",
@@ -859,6 +835,9 @@
     let quizTimerId = null;
     let quizAnswerLocked = false;
     let surahsList = [];
+    let currentSurahData = null;
+    let currentSurahPages = [];
+    let currentSurahPageIdx = 0;
     let showPageImage = false;
     let selectedOpponentId = null;
     let pendingChallenge = null;
@@ -875,13 +854,9 @@
       timerId: null
     };
 
-    /* ===== Sound System (Offline Web Audio) ===== */
     function loadSoundConfig() {
-      try {
-        return { uiClicks: true, alertSound: true, toneStyle: "chime", ...(JSON.parse(localStorage.getItem(SOUND_CFG_KEY) || "{}")) };
-      } catch {
-        return { uiClicks: true, alertSound: true, toneStyle: "chime" };
-      }
+      try { return { uiClicks: true, alertSound: true, toneStyle: "chime", ...(JSON.parse(localStorage.getItem(SOUND_CFG_KEY) || "{}")) }; }
+      catch { return { uiClicks: true, alertSound: true, toneStyle: "chime" }; }
     }
     function saveSoundConfig(cfg) { localStorage.setItem(SOUND_CFG_KEY, JSON.stringify(cfg)); }
     function getAudioContext() {
@@ -935,19 +910,10 @@
       if (key === "uiClicks") showToast(cfg.uiClicks ? "صوت الأزرار مفعّل" : "صوت الأزرار مكتوم");
       else showToast(cfg.alertSound ? "صوت الرسائل الديني مفعّل" : "صوت الرسائل الديني مكتوم");
     }
-    document.addEventListener("click", (e) => {
-      if (e.target.closest("button, .nav-btn")) playButtonSound();
-    }, { passive: true });
+    document.addEventListener("click", (e) => { if (e.target.closest("button, .nav-btn")) playButtonSound(); }, { passive: true });
 
-    /* ===== Alerts & Salawat Scheduler ===== */
-    function loadInboxAlerts() {
-      try { return JSON.parse(localStorage.getItem(ALERTS_KEY) || "[]"); } catch { return []; }
-    }
-    function clearInboxAlerts() {
-      localStorage.removeItem(ALERTS_KEY);
-      renderInboxAlertsUI();
-      showToast("تم مسح التنبيهات");
-    }
+    function loadInboxAlerts() { try { return JSON.parse(localStorage.getItem(ALERTS_KEY) || "[]"); } catch { return []; } }
+    function clearInboxAlerts() { localStorage.removeItem(ALERTS_KEY); renderInboxAlertsUI(); showToast("تم مسح التنبيهات"); }
     function pushInboxAlert({ id, title, body, kind = "info", offlineSafe = true }) {
       const list = loadInboxAlerts();
       if (id && list.some((item) => item.id === id)) return;
@@ -964,27 +930,15 @@
       showToast(`${title}: ${body}`);
       if (kind === "message" || kind === "challenge" || kind === "offline") playReligiousAlertSound();
       if ("Notification" in window && Notification.permission === "granted") {
-        if (navigator.serviceWorker?.controller) {
-          navigator.serviceWorker.controller.postMessage({ type: "SABAQ_NOTIFY", title, body });
-        } else {
-          try { new Notification(title, { body }); } catch {}
-        }
+        if (navigator.serviceWorker?.controller) navigator.serviceWorker.controller.postMessage({ type: "SABAQ_NOTIFY", title, body });
+        else { try { new Notification(title, { body }); } catch {} }
       }
     }
     function renderInboxAlertsUI() {
-      const box = document.getElementById("alerts-inbox-list");
-      if (!box) return;
+      const box = document.getElementById("alerts-inbox-list"); if (!box) return;
       const list = loadInboxAlerts();
-      if (!list.length) {
-        box.innerHTML = `<p class="muted">لا توجد تنبيهات أو رسائل بعد.</p>`;
-        return;
-      }
-      box.innerHTML = list.slice(0, 8).map((a) => `
-        <div class="prayer-row" style="margin-bottom:8px;padding:10px 12px;">
-          <div><strong>${a.title}</strong><div class="muted">${a.body}</div></div>
-          <span class="pill">${a.time}</span>
-        </div>
-      `).join("");
+      if (!list.length) { box.innerHTML = `<p class="muted">لا توجد تنبيهات أو رسائل بعد.</p>`; return; }
+      box.innerHTML = list.slice(0, 8).map((a) => `<div class="prayer-row" style="margin-bottom:8px;padding:10px 12px;"><div><strong>${a.title}</strong><div class="muted">${a.body}</div></div><span class="pill">${a.time}</span></div>`).join("");
     }
     function loadSalawatConfig() {
       try { return { enabled: true, intervalHours: 2, lastSentAt: 0, phraseIdx: 0, ...(JSON.parse(localStorage.getItem(SALAWAT_KEY) || "{}")) }; }
@@ -994,51 +948,26 @@
     function sendSalawatReminder(force = false) {
       const cfg = loadSalawatConfig();
       if (!cfg.enabled && !force) return;
-      const now = Date.now();
-      const intervalMs = Math.max(2, Number(cfg.intervalHours) || 2) * 60 * 60 * 1000;
+      const now = Date.now(), intervalMs = Math.max(2, Number(cfg.intervalHours) || 2) * 60 * 60 * 1000;
       if (!force && cfg.lastSentAt && (now - cfg.lastSentAt) < intervalMs) return;
       const phrase = SALAWAT_PHRASES[cfg.phraseIdx % SALAWAT_PHRASES.length];
-      cfg.phraseIdx = (cfg.phraseIdx + 1) % SALAWAT_PHRASES.length;
-      cfg.lastSentAt = now;
-      saveSalawatConfig(cfg);
+      cfg.phraseIdx = (cfg.phraseIdx + 1) % SALAWAT_PHRASES.length; cfg.lastSentAt = now; saveSalawatConfig(cfg);
       pushInboxAlert({ id: `salawat_${Math.floor(now / 60000)}`, title: "ﷺ صَلِّ عَلَى النَّبِيِّ", body: phrase, kind: "offline", offlineSafe: true });
     }
-    function setSalawatInterval(hours) {
-      const cfg = loadSalawatConfig();
-      cfg.intervalHours = Number(hours) === 3 ? 3 : 2;
-      cfg.enabled = true;
-      saveSalawatConfig(cfg);
-      syncSalawatUI();
-      showToast(`تم ضبط تذكير الصلاة على النبي كل ${cfg.intervalHours} ساعات`);
-    }
-    function toggleSalawatEnabled() {
-      const cfg = loadSalawatConfig();
-      cfg.enabled = !cfg.enabled;
-      saveSalawatConfig(cfg);
-      syncSalawatUI();
-      showToast(cfg.enabled ? "تم تفعيل تذكير الصلاة على النبي ﷺ" : "تم إيقاف تذكير الصلاة على النبي");
-    }
+    function setSalawatInterval(hours) { const cfg = loadSalawatConfig(); cfg.intervalHours = Number(hours) === 3 ? 3 : 2; cfg.enabled = true; saveSalawatConfig(cfg); syncSalawatUI(); showToast(`تم ضبط تذكير الصلاة على النبي كل ${cfg.intervalHours} ساعات`); }
+    function toggleSalawatEnabled() { const cfg = loadSalawatConfig(); cfg.enabled = !cfg.enabled; saveSalawatConfig(cfg); syncSalawatUI(); showToast(cfg.enabled ? "تم تفعيل تذكير الصلاة على النبي ﷺ" : "تم إيقاف تذكير الصلاة على النبي"); }
     function syncSalawatUI() {
-      const cfg = loadSalawatConfig();
-      const sel = document.getElementById("salawat-interval-select");
-      const btn = document.getElementById("salawat-toggle-btn");
+      const cfg = loadSalawatConfig(), sel = document.getElementById("salawat-interval-select"), btn = document.getElementById("salawat-toggle-btn");
       if (sel) sel.value = String(cfg.intervalHours);
       if (btn) btn.textContent = cfg.enabled ? "⏸️ إيقاف التذكير" : "▶️ تفعيل التذكير";
     }
 
-    /* ===== Private Rooms (No Public Points) ===== */
-    function isPrivateRoomActive() {
-      const r = String(state.room || "اللوحة العامة").trim();
-      return r !== "" && r !== "اللوحة العامة" && r !== "public";
-    }
-    function getPrivateRoomsStore() {
-      try { return JSON.parse(localStorage.getItem(PRIVATE_ROOMS_KEY) || "{}"); } catch { return {}; }
-    }
+    function isPrivateRoomActive() { const r = String(state.room || "اللوحة العامة").trim(); return r !== "" && r !== "اللوحة العامة" && r !== "public"; }
+    function getPrivateRoomsStore() { try { return JSON.parse(localStorage.getItem(PRIVATE_ROOMS_KEY) || "{}"); } catch { return {}; } }
     function savePrivateRoomsStore(store) { localStorage.setItem(PRIVATE_ROOMS_KEY, JSON.stringify(store)); }
     function addPrivateRoomScore(roomCode, uid, name, delta) {
       if (!roomCode || !uid) return;
-      const store = getPrivateRoomsStore();
-      store[roomCode] = store[roomCode] || {};
+      const store = getPrivateRoomsStore(); store[roomCode] = store[roomCode] || {};
       const prev = store[roomCode][uid] || { uid, name, score: 0 };
       store[roomCode][uid] = { uid, name: name || prev.name || "متسابق", score: Number((Number(prev.score || 0) + Number(delta || 0)).toFixed(1)), updatedAt: Date.now() };
       savePrivateRoomsStore(store);
@@ -1046,39 +975,24 @@
     }
     function joinPrivateRoomFromHome() {
       if (!requireAuth()) return;
-      const input = document.getElementById("home-room-code-input");
-      const code = (input?.value || "").trim().toUpperCase();
+      const input = document.getElementById("home-room-code-input"), code = (input?.value || "").trim().toUpperCase();
       if (code.length < 2) { showToast("اكتب كود الغرفة الخاصة أولاً"); return; }
-      state.room = code;
-      addPrivateRoomScore(code, state.uid, state.name, 0);
-      saveState();
-      renderHomeLeadersBox();
+      state.room = code; addPrivateRoomScore(code, state.uid, state.name, 0); saveState(); renderHomeLeadersBox();
       showToast(`دخلت غرفة ${code} (منافسة فقط - لا تُحسب في الرصيد العام)`);
     }
     function leavePrivateRoom() {
-      state.room = "اللوحة العامة";
-      const input = document.getElementById("home-room-code-input");
-      if (input) input.value = "";
-      saveState();
-      renderHomeLeadersBox();
-      showToast("رجعت إلى اللوحة العامة");
+      state.room = "اللوحة العامة"; const input = document.getElementById("home-room-code-input"); if (input) input.value = "";
+      saveState(); renderHomeLeadersBox(); showToast("رجعت إلى اللوحة العامة");
     }
     function renderHomeLeadersBox(opts = {}) {
-      const box = document.getElementById("home-leaders-list");
-      const modeEl = document.getElementById("home-leaders-mode");
-      const input = document.getElementById("home-room-code-input");
+      const box = document.getElementById("home-leaders-list"), modeEl = document.getElementById("home-leaders-mode"), input = document.getElementById("home-room-code-input");
       if (!box) return;
       const inPrivate = isPrivateRoomActive();
       if (input && inPrivate && document.activeElement !== input) input.value = state.room;
-
       if (inPrivate) {
         if (modeEl) modeEl.textContent = `غرفة خاصة (${state.room}) • منافسة فقط بدون احتساب نقاط للرصيد العام`;
-        const store = getPrivateRoomsStore();
-        const roomMap = { ...(store[state.room] || {}) };
-        const remoteRoom = window.remotePrivateRoomScores?.[state.room];
-        if (remoteRoom && typeof remoteRoom === "object") {
-          Object.entries(remoteRoom).forEach(([uid, row]) => { roomMap[uid] = { ...(roomMap[uid] || {}), ...(row || {}), uid }; });
-        }
+        const store = getPrivateRoomsStore(), roomMap = { ...(store[state.room] || {}) }, remoteRoom = window.remotePrivateRoomScores?.[state.room];
+        if (remoteRoom && typeof remoteRoom === "object") Object.entries(remoteRoom).forEach(([uid, row]) => { roomMap[uid] = { ...(roomMap[uid] || {}), ...(row || {}), uid }; });
         const members = Object.values(roomMap).sort((a, b) => Number(b.score || 0) - Number(a.score || 0)).slice(0, 5);
         if (!members.length) { box.innerHTML = `<p class="muted">لا توجد نتائج داخل الغرفة بعد.</p>`; return; }
         box.innerHTML = members.map((u, i) => {
@@ -1087,12 +1001,10 @@
         }).join("");
         return;
       }
-
       if (modeEl) modeEl.textContent = "اللوحة العامة (محتسبة للرصيد)";
       const remote = Array.isArray(window.remoteLeaderboardUsers) ? window.remoteLeaderboardUsers : null;
       if (opts.loadingOrWeak || navigator.onLine === false || networkSyncState.status === "slow" || !remote) {
-        box.innerHTML = `<p class="muted">⚠️ نتك ضعيف يا عم — جاري انتظار اللوحة الكاملة...</p>`;
-        return;
+        box.innerHTML = `<p class="muted">⚠️ نتك ضعيف يا عم — جاري انتظار اللوحة الكاملة...</p>`; return;
       }
       if (!remote.length) { box.innerHTML = `<p class="muted">لا توجد نقاط مسجلة بعد.</p>`; return; }
       const topUsers = [...remote].sort((a, b) => Number(b.points ?? b.score ?? 0) - Number(a.points ?? a.score ?? 0)).slice(0, 5);
@@ -1103,87 +1015,53 @@
       }).join("");
     }
 
-    /* ===== Lamp Navigation Power ===== */
     function updateNavLamps() {
-      const pts = Number(state.points || 0);
-      const power = Math.min(1, Math.max(0.15, pts / 120));
+      const pts = Number(state.points || 0), power = Math.min(1, Math.max(0.15, pts / 120));
       document.querySelectorAll(".nav-btn").forEach((btn) => {
-        if (!btn.querySelector(".nav-lamp")) {
-          const lamp = document.createElement("span");
-          lamp.className = "nav-lamp";
-          lamp.setAttribute("aria-hidden", "true");
-          btn.prepend(lamp);
-        }
+        if (!btn.querySelector(".nav-lamp")) { const lamp = document.createElement("span"); lamp.className = "nav-lamp"; lamp.setAttribute("aria-hidden", "true"); btn.prepend(lamp); }
         btn.style.setProperty("--flame-power", power.toFixed(2));
         btn.title = `قوة نور المصباح: ${Math.round(power * 100)}% (${pts} نقطة)`;
       });
     }
-
-    /* ===== Page Backgrounds ===== */
     function updatePageBackground(pageId) {
-      const layer = document.getElementById("bg-layer-active");
-      if (!layer) return;
+      const layer = document.getElementById("bg-layer-active"); if (!layer) return;
       const imgUrl = PAGE_BACKGROUNDS[pageId] || PAGE_BACKGROUNDS.home;
       layer.style.opacity = "0";
-      setTimeout(() => {
-        layer.style.backgroundImage = `url('${imgUrl}')`;
-        layer.style.opacity = document.body.classList.contains("dark") ? "0.18" : "0.34";
-      }, 280);
+      setTimeout(() => { layer.style.backgroundImage = `url('${imgUrl}')`; layer.style.opacity = document.body.classList.contains("dark") ? "0.18" : "0.34"; }, 280);
     }
 
-    /* ===== Quran Audio Player ===== */
     function getSurahAudioUrl(surahNum, reciterKey) {
       const base = RECITERS[reciterKey] || RECITERS.afs;
-      const padded = String(Number(surahNum) || 1).padStart(3, "0");
-      return `${base}${padded}.mp3`;
+      return `${base}${String(Number(surahNum) || 1).padStart(3, "0")}.mp3`;
     }
     function syncQuranAudioSource(autoPlay = false) {
-      const audio = document.getElementById("quran-audio");
-      const status = document.getElementById("audio-status");
-      const sel = document.getElementById("reciter-select");
+      const audio = document.getElementById("quran-audio"), status = document.getElementById("audio-status"), sel = document.getElementById("reciter-select");
       if (!audio) return;
-      const reciter = state.reciter || "afs";
-      if (sel) sel.value = reciter;
+      const reciter = state.reciter || "afs"; if (sel) sel.value = reciter;
       const newUrl = getSurahAudioUrl(state.lastSurah || 1, reciter);
-      if (audio.src !== newUrl) {
-        audio.src = newUrl;
-        if (status) status.textContent = "جاهز للتشغيل";
-      }
-      if (autoPlay) {
-        audio.play().then(() => { if (status) status.textContent = "🔊 جاري التلاوة..."; }).catch(() => { if (status) status.textContent = "اضغط زر التشغيل داخل المشغّل"; });
-      }
+      if (audio.src !== newUrl) { audio.src = newUrl; if (status) status.textContent = "جاهز للتشغيل"; }
+      if (autoPlay) audio.play().then(() => { if (status) status.textContent = "🔊 جاري التلاوة..."; }).catch(() => { if (status) status.textContent = "اضغط زر التشغيل داخل المشغّل"; });
     }
     function changeReciter(key) { state.reciter = key; saveState(true); syncQuranAudioSource(false); }
     function toggleQuranAudio() {
-      const audio = document.getElementById("quran-audio");
-      const status = document.getElementById("audio-status");
-      if (!audio) return;
-      if (!audio.src) syncQuranAudioSource(false);
+      const audio = document.getElementById("quran-audio"), status = document.getElementById("audio-status");
+      if (!audio) return; if (!audio.src) syncQuranAudioSource(false);
       if (audio.paused) audio.play().then(() => { if (status) status.textContent = "🔊 جاري التلاوة..."; }).catch(() => { if (status) status.textContent = "تعذر التشغيل، جرّب الضغط مباشرة على المشغّل"; });
       else { audio.pause(); if (status) status.textContent = "⏸️ متوقف مؤقتاً"; }
     }
     function stopQuranAudio() {
-      const audio = document.getElementById("quran-audio");
-      const status = document.getElementById("audio-status");
-      if (!audio) return;
-      audio.pause(); audio.currentTime = 0;
-      if (status) status.textContent = "تم الإيقاف";
+      const audio = document.getElementById("quran-audio"), status = document.getElementById("audio-status");
+      if (!audio) return; audio.pause(); audio.currentTime = 0; if (status) status.textContent = "تم الإيقاف";
     }
 
-    /* ===== Core State & Auth ===== */
-    function todayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
+    function todayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
     function loadState() {
       const savedUid = localStorage.getItem(UID_BACKUP_KEY);
       const base = {
         uid: savedUid || ("SBQ-" + Math.random().toString(36).slice(2, 7).toUpperCase()),
         authUid: "", name: "", email: "", room: "اللوحة العامة", reciter: "afs",
-        points: 0, streak: 0, lastStreakDay: "",
-        claimedMatches: {}, lastMatchSummary: null,
-        hijriOffset: 0, dark: false, lastSurah: 1, lastDay: todayKey(),
-        bgPhoto: "",
+        points: 0, streak: 0, lastStreakDay: "", claimedMatches: {}, lastMatchSummary: null,
+        hijriOffset: 0, dark: false, lastSurah: 1, lastDay: todayKey(), bgPhoto: "",
         daily: { prayers: {}, quran: false, dhikr: false, charity: {}, charityPoints: 0, counts: {} },
         updatedAt: Date.now()
       };
@@ -1192,19 +1070,14 @@
       try {
         const parsed = { ...base, ...JSON.parse(raw) };
         parsed.daily = { prayers: {}, quran: false, dhikr: false, charity: {}, charityPoints: 0, counts: {}, ...(parsed.daily || {}) };
-        if (parsed.lastDay !== todayKey()) {
-          parsed.lastDay = todayKey();
-          parsed.daily = { prayers: {}, quran: false, dhikr: false, charity: {}, charityPoints: 0, counts: {} };
-        }
+        if (parsed.lastDay !== todayKey()) { parsed.lastDay = todayKey(); parsed.daily = { prayers: {}, quran: false, dhikr: false, charity: {}, charityPoints: 0, counts: {} }; }
         const blocked = ["زائر", "guest", "متسابق سَبْق", "متسابق سبق", "مسابق سبق", "مسابق سَبْق"];
         if (typeof parsed.name === "string" && blocked.includes(parsed.name.trim().toLowerCase())) parsed.name = "";
         return parsed;
       } catch { return base; }
     }
     function hasValidName() {
-      if (typeof state.name !== "string") return false;
-      const n = state.name.trim();
-      if (n.length < 2) return false;
+      if (typeof state.name !== "string") return false; const n = state.name.trim(); if (n.length < 2) return false;
       const blocked = ["زائر", "guest", "متسابق سَبْق", "متسابق سبق", "مسابق سبق", "مسابق سَبْق"];
       return !blocked.includes(n.toLowerCase());
     }
@@ -1216,149 +1089,89 @@
       return "🌱 مبتدئ";
     }
     function touchDailyStreak() {
-      const today = todayKey();
-      if (state.lastStreakDay === today) return;
+      const today = todayKey(); if (state.lastStreakDay === today) return;
       const y = new Date(Date.now() - 86400000);
       const yKey = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, "0")}-${String(y.getDate()).padStart(2, "0")}`;
-      state.streak = state.lastStreakDay === yKey ? Number(state.streak || 0) + 1 : 1;
-      state.lastStreakDay = today;
+      state.streak = state.lastStreakDay === yKey ? Number(state.streak || 0) + 1 : 1; state.lastStreakDay = today;
     }
     function syncRegisteredUser() {
-      if (!hasValidName()) return;
-      let users = [];
+      if (!hasValidName()) return; let users = [];
       try { users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch { users = []; }
-      const entry = {
-        uid: state.uid, name: state.name.trim(), room: state.room,
-        points: Number(state.points || 0), streak: Number(state.streak || 0),
-        avatar: state.avatar || "", online: navigator.onLine !== false, lastSeen: Date.now()
-      };
-      const idx = users.findIndex((u) => u.uid === state.uid);
-      if (idx >= 0) users[idx] = entry; else users.push(entry);
+      const entry = { uid: state.uid, name: state.name.trim(), room: state.room, points: Number(state.points || 0), streak: Number(state.streak || 0), avatar: state.avatar || "", online: navigator.onLine !== false, lastSeen: Date.now() };
+      const idx = users.findIndex((u) => u.uid === state.uid); if (idx >= 0) users[idx] = entry; else users.push(entry);
       localStorage.setItem(USERS_KEY, JSON.stringify(users));
     }
     function bindFirebaseChallengesIfReady() {
-      if (!hasValidName() || !state.uid) return;
-      if (typeof window.sabaqWatchChallenges !== "function") return;
-      if (challengesBoundUid === state.uid) return;
+      if (!hasValidName() || !state.uid || typeof window.sabaqWatchChallenges !== "function" || challengesBoundUid === state.uid) return;
       challengesBoundUid = state.uid;
-
       window.sabaqWatchChallenges(
         state.uid,
-        (inc) => {
-          incomingChallenge = inc;
-          renderIncomingChallenge();
-          pushInboxAlert({
-            id: `ch_${inc.fromUid}_${inc.updatedAt || "now"}`,
-            title: "⚔️ رسالة تحدٍ جديدة",
-            body: `طلب تحدٍ وارد من ${inc.fromName || "منافس"}`,
-            kind: "challenge",
-            offlineSafe: false
-          });
-        },
+        (inc) => { incomingChallenge = inc; renderIncomingChallenge(); pushInboxAlert({ id: `ch_${inc.fromUid}_${inc.updatedAt || "now"}`, title: "⚔️ رسالة تحدٍ جديدة", body: `طلب تحدٍ وارد من ${inc.fromName || "منافس"}`, kind: "challenge", offlineSafe: false }); },
         (out) => {
           if (!pendingChallenge) return;
-          if (out.status === "accepted" && pendingChallenge.status !== "accepted") {
-            pendingChallenge.status = "accepted";
-            showToast("تم قبول التحدي! جاري بدء المواجهة...");
-            startQuiz();
-          } else if (out.status === "rejected") {
-            pendingChallenge = null;
-            window.sabaqSetBusy?.(state.uid, "");
-            if (out.targetUid) window.sabaqSetBusy?.(out.targetUid, "");
-            showToast("تم رفض طلب التحدي.");
-            renderChallengeLobby();
-          }
+          if (out.status === "accepted" && pendingChallenge.status !== "accepted") { pendingChallenge.status = "accepted"; showToast("تم قبول التحدي! جاري بدء المواجهة..."); startQuiz(); }
+          else if (out.status === "rejected") { pendingChallenge = null; window.sabaqSetBusy?.(state.uid, ""); if (out.targetUid) window.sabaqSetBusy?.(out.targetUid, ""); showToast("تم رفض طلب التحدي."); renderChallengeLobby(); }
         }
       );
     }
     function saveState(skipCloud = false) {
-      state.updatedAt = Date.now();
-      window.state = state;
-      const payload = JSON.stringify(state);
-      localStorage.setItem(UID_BACKUP_KEY, state.uid);
-      localStorage.setItem(STATE_KEY, payload);
-      localStorage.setItem(STATE_BACKUP_KEY, payload);
+      state.updatedAt = Date.now(); window.state = state; const payload = JSON.stringify(state);
+      localStorage.setItem(UID_BACKUP_KEY, state.uid); localStorage.setItem(STATE_KEY, payload); localStorage.setItem(STATE_BACKUP_KEY, payload);
       syncRegisteredUser();
       if (!skipCloud && typeof window.syncSabaqUser === "function" && state && state.uid && hasValidName()) {
         window.syncSabaqUser({
-          uid: state.uid, authUid: state.authUid || "",
-          name: state.name || state.email || "متسابق",
-          score: Number(state.points ?? state.score ?? 0),
-          streak: Number(state.streak || 0),
+          uid: state.uid, authUid: state.authUid || "", name: state.name || state.email || "متسابق",
+          score: Number(state.points ?? state.score ?? 0), streak: Number(state.streak || 0),
           stateSnapshot: {
-            name: state.name, room: state.room, reciter: state.reciter || "afs",
-            points: Number(state.points || 0), streak: Number(state.streak || 0),
-            lastStreakDay: state.lastStreakDay || "", claimedMatches: state.claimedMatches || {},
-            lastMatchSummary: state.lastMatchSummary || null, lastSurah: state.lastSurah || 1,
-            lastDay: state.lastDay || todayKey(), daily: state.daily || {},
-            tasbih: state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 }, updatedAt: state.updatedAt
+            name: state.name, room: state.room, reciter: state.reciter || "afs", points: Number(state.points || 0),
+            streak: Number(state.streak || 0), lastStreakDay: state.lastStreakDay || "", claimedMatches: state.claimedMatches || {},
+            lastMatchSummary: state.lastMatchSummary || null, lastSurah: state.lastSurah || 1, lastDay: state.lastDay || todayKey(),
+            daily: state.daily || {}, tasbih: state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 }, updatedAt: state.updatedAt
           }
         });
       }
-      bindFirebaseChallengesIfReady();
-      renderHeaderAndSummary();
-      renderLeaderboard();
+      bindFirebaseChallengesIfReady(); renderHeaderAndSummary(); renderLeaderboard();
     }
     window.applyCloudUserState = function(authUid, cloud) {
-      if (!cloud) return;
-      state.authUid = authUid || state.authUid;
-      const cloudPts = Number(cloud.points ?? cloud.score ?? 0);
-      const localPts = Number(state.points || 0);
+      if (!cloud) return; state.authUid = authUid || state.authUid;
+      const cloudPts = Number(cloud.points ?? cloud.score ?? 0), localPts = Number(state.points || 0);
       if (cloudPts > localPts || Number(cloud.updatedAt || 0) > Number(state.updatedAt || 0)) {
-        state.points = Math.max(cloudPts, localPts);
-        state.streak = Math.max(Number(cloud.streak || 0), Number(state.streak || 0));
-        if (cloud.lastStreakDay) state.lastStreakDay = cloud.lastStreakDay;
-        if (cloud.name && !hasValidName()) state.name = cloud.name;
-        if (cloud.room) state.room = cloud.room;
-        if (cloud.reciter) state.reciter = cloud.reciter;
+        state.points = Math.max(cloudPts, localPts); state.streak = Math.max(Number(cloud.streak || 0), Number(state.streak || 0));
+        if (cloud.lastStreakDay) state.lastStreakDay = cloud.lastStreakDay; if (cloud.name && !hasValidName()) state.name = cloud.name;
+        if (cloud.room) state.room = cloud.room; if (cloud.reciter) state.reciter = cloud.reciter;
         if (cloud.claimedMatches) state.claimedMatches = { ...(state.claimedMatches || {}), ...cloud.claimedMatches };
         if (cloud.lastMatchSummary) state.lastMatchSummary = cloud.lastMatchSummary;
         if (cloud.lastDay === todayKey() && cloud.daily) state.daily = { ...state.daily, ...cloud.daily };
         if (cloud.tasbih) state.tasbih = cloud.tasbih;
-        saveState(true);
-        enforceAuthGate();
+        saveState(true); enforceAuthGate();
       }
-      const stEl = document.getElementById("auth-sync-status");
-      if (stEl) stEl.textContent = authUid ? "متصل بـ Google Auth ✅" : "محلي + سحابي";
+      const stEl = document.getElementById("auth-sync-status"); if (stEl) stEl.textContent = authUid ? "متصل بـ Google Auth ✅" : "محلي + سحابي";
     };
 
     function switchPage(id) {
-      currentPageId = id;
-      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
-      const target = document.getElementById("page-" + id);
-      if (target) target.classList.add("active");
+      currentPageId = id; document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById("page-" + id); if (target) target.classList.add("active");
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.page === id));
       updatePageBackground(id);
     }
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchPage(btn.dataset.page)));
 
     function enforceAuthGate() {
-      const gate = document.getElementById("auth-gate");
-      const shell = document.querySelector(".app-shell");
-      const bnav = document.querySelector(".bottom-nav");
-      const locked = !hasValidName();
+      const gate = document.getElementById("auth-gate"), shell = document.querySelector(".app-shell"), bnav = document.querySelector(".bottom-nav"), locked = !hasValidName();
       gate.classList.toggle("hidden", !locked);
       if (shell) { shell.style.filter = locked ? "blur(8px)" : ""; shell.style.pointerEvents = locked ? "none" : ""; }
       if (bnav) bnav.classList.toggle("hidden", locked);
     }
     function requireAuth() { if (!hasValidName()) { enforceAuthGate(); return false; } return true; }
 
-    document.getElementById("ob-room-type").addEventListener("change", (e) => {
-      document.getElementById("ob-room-code").classList.toggle("hidden", e.target.value !== "private");
-    });
+    document.getElementById("ob-room-type").addEventListener("change", (e) => { document.getElementById("ob-room-code").classList.toggle("hidden", e.target.value !== "private"); });
     function completeOnboarding() {
-      const nameInput = document.getElementById("ob-name");
-      const errEl = document.getElementById("ob-error");
-      const name = (nameInput.value || "").trim();
+      const nameInput = document.getElementById("ob-name"), errEl = document.getElementById("ob-error"), name = (nameInput.value || "").trim();
       if (name.length < 2) { errEl.textContent = "لا يمكنك الدخول بدون كتابة اسمك (حرفان على الأقل)."; errEl.classList.remove("hidden"); nameInput.focus(); return; }
-      errEl.classList.add("hidden");
-      state.name = name;
-      state.email = document.getElementById("ob-email").value.trim();
-      const type = document.getElementById("ob-room-type").value;
-      const code = document.getElementById("ob-room-code").value.trim().toUpperCase();
+      errEl.classList.add("hidden"); state.name = name; state.email = document.getElementById("ob-email").value.trim();
+      const type = document.getElementById("ob-room-type").value, code = document.getElementById("ob-room-code").value.trim().toUpperCase();
       state.room = type === "private" && code ? code : "اللوحة العامة";
-      saveState(); enforceAuthGate();
-      showToast(`أهلاً بك يا ${state.name}`);
+      saveState(); enforceAuthGate(); showToast(`أهلاً بك يا ${state.name}`);
     }
     window.completeOnboarding = completeOnboarding;
     document.getElementById("ob-submit-btn").addEventListener("click", completeOnboarding);
@@ -1368,13 +1181,8 @@
     });
 
     function rotateHomeEncouragement(manual = false) {
-      if (HOME_ENCOURAGEMENTS.length > 1) {
-        let next = Math.floor(Math.random() * HOME_ENCOURAGEMENTS.length);
-        if (next === homeQuoteIdx) next = (homeQuoteIdx + 1) % HOME_ENCOURAGEMENTS.length;
-        homeQuoteIdx = next;
-      }
-      const el = document.getElementById("home-encouragement");
-      if (el) el.textContent = HOME_ENCOURAGEMENTS[homeQuoteIdx];
+      if (HOME_ENCOURAGEMENTS.length > 1) { let next = Math.floor(Math.random() * HOME_ENCOURAGEMENTS.length); if (next === homeQuoteIdx) next = (homeQuoteIdx + 1) % HOME_ENCOURAGEMENTS.length; homeQuoteIdx = next; }
+      const el = document.getElementById("home-encouragement"); if (el) el.textContent = HOME_ENCOURAGEMENTS[homeQuoteIdx];
       if (manual) showToast("تم تغيير العبارة التشجيعية");
     }
 
@@ -1384,32 +1192,25 @@
       const hijriDate = new Date(now.getTime() + state.hijriOffset * 86400000);
       try { document.getElementById("today-hijri").textContent = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", { day: "numeric", month: "long", year: "numeric" }).format(hijriDate); }
       catch { document.getElementById("today-hijri").textContent = "التقويم الهجري"; }
-
       const dow = now.getDay();
       let eventTxt = "واظب على الفروض الخمس والورد اليومي للحفاظ على الـ Streak.";
       if (dow === 5) eventTxt = "يوم الجمعة 🌟: لا تنسَ قراءة سورة الكهف والإكثار من الصلاة على النبي ﷺ.";
       else if (dow === 1 || dow === 4) eventTxt = "سنة الصيام 🌙: اليوم يُستحب فيه صيام الاثنين/الخميس.";
       document.getElementById("event-text").textContent = eventTxt;
-
       const diff = Math.max(0, new Date(RAMADAN_START_ISO).getTime() - now.getTime());
       document.getElementById("cd-days").textContent = Math.floor(diff / 86400000);
       document.getElementById("cd-hours").textContent = Math.floor((diff % 86400000) / 3600000);
       document.getElementById("cd-mins").textContent = Math.floor((diff % 3600000) / 60000);
-
       checkSmartReminders(now);
     }
 
     function fireReminder(key, title, body) {
-      const fullKey = `${todayKey()}_${key}`;
-      if (notifiedRemindersToday[fullKey]) return;
-      notifiedRemindersToday[fullKey] = true;
-      pushInboxAlert({ id: fullKey, title, body, kind: "offline", offlineSafe: true });
+      const fullKey = `${todayKey()}_${key}`; if (notifiedRemindersToday[fullKey]) return;
+      notifiedRemindersToday[fullKey] = true; pushInboxAlert({ id: fullKey, title, body, kind: "offline", offlineSafe: true });
     }
     function checkSmartReminders(now) {
       const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-      Object.entries(prayerTimes).forEach(([key, t]) => {
-        if (t === hhmm) fireReminder(`prayer_${key}`, "سَبْق — مواقيت الصلاة", `🕌 حان الآن وقت صلاة ${PRAYER_NAMES[key]}`);
-      });
+      Object.entries(prayerTimes).forEach(([key, t]) => { if (t === hhmm) fireReminder(`prayer_${key}`, "سَبْق — مواقيت الصلاة", `🕌 حان الآن وقت صلاة ${PRAYER_NAMES[key]}`); });
       if (hhmm === "08:00" && !state.daily.dhikr) fireReminder("dhikr_am", "سَبْق — أذكار الصباح", "☀️ لا تنسَ أذكار الصباح اليوم.");
       if (hhmm === "20:30" && !state.daily.quran) fireReminder("quran_pm", "سَبْق — الورد القرآني", "📖 خصّص دقائق لقراءة وردك القرآني اليوم.");
     }
@@ -1419,36 +1220,27 @@
       showToast(perm === "granted" ? "تم تفعيل التنبيهات الذكية 🔔" : "تم رفض إذن الإشعارات");
     }
     window.addEventListener("offline", () => {
-      networkSyncState.status = "offline";
-      renderLeaderboard();
+      networkSyncState.status = "offline"; renderLeaderboard();
       pushInboxAlert({ id: `off_${todayKey()}`, title: "📵 وضع بدون نت", body: "تنبيهات الصلاة والأذكار شغالة محلياً، والرسائل المباشرة هترجع مع النت.", kind: "offline", offlineSafe: true });
     });
     window.addEventListener("online", () => {
-      networkSyncState.status = "checking";
-      renderLeaderboard();
-      startLeaderboardSyncWatch();
+      networkSyncState.status = "checking"; renderLeaderboard(); startLeaderboardSyncWatch();
       if (typeof window.sabaqRetryLeaderboardSync === "function") window.sabaqRetryLeaderboardSync();
     });
 
     function showToast(msg) {
-      const wrap = document.getElementById("toast-wrap");
-      if (!wrap) return;
-      const el = document.createElement("div");
-      el.className = "toast"; el.textContent = msg; wrap.appendChild(el);
+      const wrap = document.getElementById("toast-wrap"); if (!wrap) return;
+      const el = document.createElement("div"); el.className = "toast"; el.textContent = msg; wrap.appendChild(el);
       requestAnimationFrame(() => el.classList.add("show"));
       setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 250); }, 2300);
     }
 
     function parseMinutes(hhmm) { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; }
     function renderPrayers() {
-      const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
-      const order = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-      const container = document.getElementById("prayers-list");
+      const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes(), order = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"], container = document.getElementById("prayers-list");
       container.innerHTML = "";
       order.forEach((key, idx) => {
-        const startMin = parseMinutes(prayerTimes[key]);
-        const nextMin = idx < order.length - 1 ? parseMinutes(prayerTimes[order[idx + 1]]) : 24 * 60;
-        const doneStatus = state.daily.prayers[key];
+        const startMin = parseMinutes(prayerTimes[key]), nextMin = idx < order.length - 1 ? parseMinutes(prayerTimes[order[idx + 1]]) : 24 * 60, doneStatus = state.daily.prayers[key];
         const row = document.createElement("div"); row.className = "prayer-row";
         let actionHtml = "";
         if (doneStatus === "on_time") actionHtml = `<span class="pill">✅ في وقتها (+1)</span>`;
@@ -1462,21 +1254,15 @@
     }
     function markPrayer(key, mode) {
       if (!requireAuth() || state.daily.prayers[key]) return;
-      state.daily.prayers[key] = mode;
-      state.points = Number((state.points + (mode === "on_time" ? 1 : 0.5)).toFixed(1));
-      touchDailyStreak(); saveState(); renderPrayers();
-      showToast(mode === "on_time" ? "تقبل الله • +1 نقطة" : "تقبل الله • +0.5 نقطة");
+      state.daily.prayers[key] = mode; state.points = Number((state.points + (mode === "on_time" ? 1 : 0.5)).toFixed(1));
+      touchDailyStreak(); saveState(); renderPrayers(); showToast(mode === "on_time" ? "تقبل الله • +1 نقطة" : "تقبل الله • +0.5 نقطة");
     }
     async function loadPrayerTimes() {
-      const status = document.getElementById("prayer-sync-status");
-      if (!navigator.geolocation) { status.textContent = "المتصفح لا يدعم تحديد الموقع."; return; }
+      const status = document.getElementById("prayer-sync-status"); if (!navigator.geolocation) { status.textContent = "المتصفح لا يدعم تحديد الموقع."; return; }
       status.textContent = "جاري جلب المواقيت...";
       navigator.geolocation.getCurrentPosition(async (pos) => {
         try {
-          const { latitude, longitude } = pos.coords;
-          const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${latitude}&longitude=${longitude}&method=5`);
-          const data = await res.json();
-          const t = data.data.timings;
+          const { latitude, longitude } = pos.coords, res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${latitude}&longitude=${longitude}&method=5`), data = await res.json(), t = data.data.timings;
           prayerTimes = { Fajr: t.Fajr.slice(0, 5), Dhuhr: t.Dhuhr.slice(0, 5), Asr: t.Asr.slice(0, 5), Maghrib: t.Maghrib.slice(0, 5), Isha: t.Isha.slice(0, 5) };
           status.textContent = "تم تحديث المواقيت بنجاح حسب موقعك."; renderPrayers();
         } catch { status.textContent = "تعذر الاتصال؛ يتم استخدام المواقيت المحفوظة."; }
@@ -1491,23 +1277,60 @@
       sel.value = String(state.lastSurah || 1);
       loadSurah(sel.value);
     }
+
+    function renderCurrentSurahPage() {
+      if (!currentSurahData || !currentSurahPages.length) return;
+      currentSurahPageIdx = Math.max(0, Math.min(currentSurahPageIdx, currentSurahPages.length - 1));
+      const pageNum = currentSurahPages[currentSurahPageIdx];
+      const pageAyahs = (currentSurahData.ayahs || []).filter((a) => Number(a.page) === Number(pageNum));
+      const titleEl = document.getElementById("mushaf-title");
+      const metaEl = document.getElementById("mushaf-meta");
+      const textEl = document.getElementById("mushaf-text");
+      const indEl = document.getElementById("quran-page-indicator");
+      const prevBtn = document.getElementById("quran-prev-page");
+      const nextBtn = document.getElementById("quran-next-page");
+
+      titleEl.textContent = `سورة ${currentSurahData.name.replace(/^سورة\s*/, "")}`;
+      metaEl.textContent = `إجمالي الآيات: ${currentSurahData.numberOfAyahs} • مصحف صفحة ${pageNum}`;
+      textEl.innerHTML = pageAyahs.map((a) => `${a.text} <span class="ayah-num">${a.numberInSurah}</span>`).join(" ");
+      if (indEl) indEl.textContent = `صفحة ${currentSurahPageIdx + 1} من ${currentSurahPages.length} (مصحف ${pageNum})`;
+      if (prevBtn) prevBtn.disabled = currentSurahPageIdx <= 0;
+      if (nextBtn) nextBtn.disabled = currentSurahPageIdx >= currentSurahPages.length - 1;
+      document.getElementById("mushaf-page-img").src = `https://cdn.islamic.network/quran/images/high-resolution/${pageNum}.png`;
+    }
+
+    function stepSurahPage(delta) {
+      if (!currentSurahPages.length) return;
+      currentSurahPageIdx = Math.max(0, Math.min(currentSurahPages.length - 1, currentSurahPageIdx + delta));
+      renderCurrentSurahPage();
+      document.querySelector(".mushaf-frame")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
     async function loadSurah(num) {
       state.lastSurah = Number(num) || 1;
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
-      const titleEl = document.getElementById("mushaf-title"), metaEl = document.getElementById("mushaf-meta"), textEl = document.getElementById("mushaf-text");
+      const titleEl = document.getElementById("mushaf-title"), textEl = document.getElementById("mushaf-text");
       titleEl.textContent = "جاري التحميل...";
       try {
         const res = await fetch(`https://api.alquran.cloud/v1/surah/${state.lastSurah}/quran-uthmani`);
         const data = await res.json();
-        const s = data.data;
-        titleEl.textContent = `سورة ${s.name.replace(/^سورة\s*/, "")}`;
-        metaEl.textContent = `عدد الآيات: ${s.numberOfAyahs} • صفحة ${s.ayahs[0]?.page || 1}`;
-        textEl.innerHTML = s.ayahs.map((a) => `${a.text} <span class="ayah-num">${a.numberInSurah}</span>`).join(" ");
-        const pageNum = s.ayahs[0]?.page || 1;
-        document.getElementById("mushaf-page-img").src = `https://cdn.islamic.network/quran/images/high-resolution/${pageNum}.png`;
-      } catch { titleEl.textContent = "تعذر جلب السورة"; textEl.textContent = "يرجى المحاولة مرة أخرى عند توفر الإنترنت."; }
+        currentSurahData = data.data;
+        const pageSet = [];
+        (currentSurahData.ayahs || []).forEach((a) => {
+          const p = Number(a.page || 1);
+          if (!pageSet.includes(p)) pageSet.push(p);
+        });
+        currentSurahPages = pageSet.length ? pageSet : [1];
+        currentSurahPageIdx = 0;
+        renderCurrentSurahPage();
+      } catch {
+        currentSurahData = null; currentSurahPages = [];
+        titleEl.textContent = "تعذر جلب السورة";
+        textEl.textContent = "يرجى المحاولة مرة أخرى عند توفر الإنترنت.";
+      }
       syncQuranAudioSource(false);
     }
+
     function updateQuranFont() { document.getElementById("mushaf-text").style.fontSize = document.getElementById("quran-font-size").value; }
     function togglePageImage() { showPageImage = !showPageImage; document.getElementById("mushaf-img-wrap").classList.toggle("hidden", !showPageImage); }
     function completeDailyQuran() {
@@ -1516,8 +1339,7 @@
       state.points = Number((state.points + 1).toFixed(1)); touchDailyStreak(); saveState(); updateActionButtons(); showToast("تقبل الله • +1 نقطة");
     }
     function calcKhatmah() {
-      const days = Math.max(1, Number(document.getElementById("khatmah-days").value) || 30);
-      const perDay = Math.ceil(604 / days);
+      const days = Math.max(1, Number(document.getElementById("khatmah-days").value) || 30), perDay = Math.ceil(604 / days);
       document.getElementById("khatmah-result").textContent = `تحتاج قراءة ${perDay} صفحة يومياً (≈ ${Math.ceil(perDay / 5)} صفحات بعد كل صلاة).`;
     }
 
@@ -1541,13 +1363,8 @@
     };
 
     function renderRosaryBeads(currentCount = 0) {
-      const box = document.getElementById("rosary-beads");
-      if (!box) return;
-      if (!box.dataset.ready) {
-        const frag = document.createDocumentFragment();
-        for (let i = 0; i < 33; i++) { const bead = document.createElement("span"); bead.className = "rosary-bead"; frag.appendChild(bead); }
-        box.appendChild(frag); box.dataset.ready = "1";
-      }
+      const box = document.getElementById("rosary-beads"); if (!box) return;
+      if (!box.dataset.ready) { const frag = document.createDocumentFragment(); for (let i = 0; i < 33; i++) { const bead = document.createElement("span"); bead.className = "rosary-bead"; frag.appendChild(bead); } box.appendChild(frag); box.dataset.ready = "1"; }
       const activeIdx = currentCount % 33;
       box.querySelectorAll(".rosary-bead").forEach((bead, i) => { bead.classList.toggle("done", i < activeIdx); bead.classList.toggle("active", i === activeIdx); });
     }
@@ -1560,133 +1377,85 @@
       renderRosaryBeads(state.tasbih.count);
     }
     function tapTasbih() {
-      if (!requireAuth()) return;
-      state.tasbih = state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 };
-      state.tasbih.count += 1;
-      if (state.tasbih.count >= 33) {
-        state.tasbih.count = 0; state.tasbih.cycles = (state.tasbih.cycles || 0) + 1;
-        state.tasbih.phraseIdx = (state.tasbih.phraseIdx + 1) % TASBIH_PHRASES.length;
-        state.points = Number((state.points + 1).toFixed(1)); touchDailyStreak(); saveState(); showToast("أتممت 33 تسبيحة • +1 نقطة");
-      } else { saveState(true); }
+      if (!requireAuth()) return; state.tasbih = state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 }; state.tasbih.count += 1;
+      if (state.tasbih.count >= 33) { state.tasbih.count = 0; state.tasbih.cycles = (state.tasbih.cycles || 0) + 1; state.tasbih.phraseIdx = (state.tasbih.phraseIdx + 1) % TASBIH_PHRASES.length; state.points = Number((state.points + 1).toFixed(1)); touchDailyStreak(); saveState(); showToast("أتممت 33 تسبيحة • +1 نقطة"); }
+      else { saveState(true); }
       syncTasbihUI();
     }
     function nextTasbihPhrase() { state.tasbih = state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 }; state.tasbih.phraseIdx = (state.tasbih.phraseIdx + 1) % TASBIH_PHRASES.length; state.tasbih.count = 0; saveState(true); syncTasbihUI(); }
     function resetTasbih() { state.tasbih = { count: 0, phraseIdx: 0, cycles: state.tasbih?.cycles || 0 }; saveState(true); syncTasbihUI(); }
 
     function renderDhikrList(category = "morning") {
-      const list = document.getElementById("dhikr-list");
-      if (!list) return;
+      const list = document.getElementById("dhikr-list"); if (!list) return;
       ["morning", "evening", "prayer"].forEach((k) => { const btn = document.getElementById("tab-" + k); if (btn) btn.classList.toggle("btn-gold", k === category); });
       const items = DHIKR_BANK[category] || DHIKR_BANK.morning;
       list.innerHTML = items.map((item) => `<div class="dhikr-item"><div class="ar">${item.text}</div><div class="meta"><span>${item.count}</span></div></div>`).join("");
     }
     function completeDhikr() {
-      if (!requireAuth()) return;
-      state.daily.dhikr = true; state.daily.counts = state.daily.counts || {}; state.daily.counts.dhikr = (state.daily.counts.dhikr || 0) + 1;
+      if (!requireAuth()) return; state.daily.dhikr = true; state.daily.counts = state.daily.counts || {}; state.daily.counts.dhikr = (state.daily.counts.dhikr || 0) + 1;
       state.points = Number((state.points + 1).toFixed(1)); touchDailyStreak(); saveState(); updateActionButtons(); showToast("تقبل الله • +1 نقطة");
     }
     function logCharity(type, pts) {
-      if (!requireAuth()) return;
-      const used = Number(state.daily.charityPoints || 0);
+      if (!requireAuth()) return; const used = Number(state.daily.charityPoints || 0);
       if (used >= CHARITY_DAILY_CAP) { showToast("بلغت الحد اليومي للصدقة (60 نقطة) لضمان العدالة"); return; }
       const allowed = Math.min(pts, CHARITY_DAILY_CAP - used);
-      state.daily.charityPoints = Number((used + allowed).toFixed(1));
-      state.daily.charity[type] = true; state.daily.counts = state.daily.counts || {}; state.daily.counts[type] = (state.daily.counts[type] || 0) + 1;
-      state.points = Number((state.points + allowed).toFixed(1)); touchDailyStreak(); saveState(); updateActionButtons();
-      showToast(`تقبل الله • +${allowed} نقطة`);
+      state.daily.charityPoints = Number((used + allowed).toFixed(1)); state.daily.charity[type] = true; state.daily.counts = state.daily.counts || {}; state.daily.counts[type] = (state.daily.counts[type] || 0) + 1;
+      state.points = Number((state.points + allowed).toFixed(1)); touchDailyStreak(); saveState(); updateActionButtons(); showToast(`تقبل الله • +${allowed} نقطة`);
     }
-    function calcZakat() {
-      const val = Number(document.getElementById("zakat-input").value) || 0;
-      document.getElementById("zakat-output").textContent = val > 0 ? `قيمة الزكاة التقديرية (2.5%): ${(val * 0.025).toLocaleString("ar-EG")} ج.م` : "أدخل مبلغاً صحيحاً.";
-    }
+    function calcZakat() { const val = Number(document.getElementById("zakat-input").value) || 0; document.getElementById("zakat-output").textContent = val > 0 ? `قيمة الزكاة التقديرية (2.5%): ${(val * 0.025).toLocaleString("ar-EG")} ج.م` : "أدخل مبلغاً صحيحاً."; }
 
-    function renderAvatarHTML(name, avatarData, sizeClass = "") {
-      const initial = ((name || "؟").trim()[0] || "؟").toUpperCase();
-      return avatarData ? `<img class="avatar ${sizeClass}" src="${avatarData}" alt="${name || ""}" />` : `<span class="avatar ${sizeClass}">${initial}</span>`;
-    }
-    function handleAvatarUpload(event) {
-      const file = event.target.files?.[0]; if (!file) return;
-      if (file.size > 2 * 1024 * 1024) { showToast("حجم الصورة كبير (الحد الأقصى 2MB)"); return; }
-      const reader = new FileReader();
-      reader.onload = (e) => { state.avatar = e.target.result; saveState(); showToast("تم تحديث صورتك الشخصية"); };
-      reader.readAsDataURL(file);
-    }
+    function renderAvatarHTML(name, avatarData, sizeClass = "") { const initial = ((name || "؟").trim()[0] || "؟").toUpperCase(); return avatarData ? `<img class="avatar ${sizeClass}" src="${avatarData}" alt="${name || ""}" />` : `<span class="avatar ${sizeClass}">${initial}</span>`; }
+    function handleAvatarUpload(event) { const file = event.target.files?.[0]; if (!file) return; if (file.size > 2 * 1024 * 1024) { showToast("حجم الصورة كبير (الحد الأقصى 2MB)"); return; } const reader = new FileReader(); reader.onload = (e) => { state.avatar = e.target.result; saveState(); showToast("تم تحديث صورتك الشخصية"); }; reader.readAsDataURL(file); }
     function removeAvatar() { state.avatar = ""; saveState(); showToast("تم حذف الصورة الشخصية"); }
-    function handleBgPhotoUpload(event) {
-      const file = event.target.files?.[0]; if (!file) return;
-      if (file.size > 3 * 1024 * 1024) { showToast("حجم صورة الخلفية كبير (الحد الأقصى 3MB)"); return; }
-      const reader = new FileReader();
-      reader.onload = (e) => { state.bgPhoto = e.target.result; saveState(); showToast("تم تعيين صورة الخلفية"); };
-      reader.readAsDataURL(file);
-    }
+    function handleBgPhotoUpload(event) { const file = event.target.files?.[0]; if (!file) return; if (file.size > 3 * 1024 * 1024) { showToast("حجم صورة الخلفية كبير (الحد الأقصى 3MB)"); return; } const reader = new FileReader(); reader.onload = (e) => { state.bgPhoto = e.target.result; saveState(); showToast("تم تعيين صورة الخلفية"); }; reader.readAsDataURL(file); }
     function clearBgPhoto() { state.bgPhoto = ""; saveState(); showToast("تمت إزالة صورة الخلفية"); }
 
     function shareProgressCard() {
       const box = document.getElementById("share-card-preview"); if (!box) return;
-      const rank = getRankBadge(state.points, state.streak);
-      const lastMatch = state.lastMatchSummary ? `آخر مواجهة: ${state.lastMatchSummary.myScore} - ${state.lastMatchSummary.oppScore} أمام ${state.lastMatchSummary.oppName}` : "جاهز لأول تحدٍ";
+      const rank = getRankBadge(state.points, state.streak), lastMatch = state.lastMatchSummary ? `آخر مواجهة: ${state.lastMatchSummary.myScore} - ${state.lastMatchSummary.oppScore} أمام ${state.lastMatchSummary.oppName}` : "جاهز لأول تحدٍ";
       const text = `🏆 سَبْق\nالاسم: ${state.name || "متسابق"}\nالرتبة: ${rank}\nالنقاط: ${state.points}\nالـ Streak: ${state.streak} يوم\n${lastMatch}`;
       box.classList.remove("hidden");
       box.innerHTML = `<div class="card" style="border-color:var(--gold);background:var(--gold-soft);"><strong>بطاقة الإنجاز</strong><p style="white-space:pre-line;margin:8px 0;font-weight:700;">${text}</p><button class="btn" style="padding:6px 12px;font-size:12px;" onclick="navigator.clipboard?.writeText(${JSON.stringify(text)});showToast('تم نسخ البطاقة');">نسخ النص للمشاركة</button></div>`;
     }
 
     function getRealUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch { return []; } }
-    function getOpponents() {
-      const remote = Array.isArray(window.remoteLeaderboardUsers) ? window.remoteLeaderboardUsers : [];
-      const source = remote.length ? remote : getRealUsers();
-      const myKey = String(state.uid || "").trim().toLowerCase();
-      return source.filter((u) => String(u.uid || u.id || "").trim().toLowerCase() !== myKey);
-    }
+    function getOpponents() { const remote = Array.isArray(window.remoteLeaderboardUsers) ? window.remoteLeaderboardUsers : []; const source = remote.length ? remote : getRealUsers(); const myKey = String(state.uid || "").trim().toLowerCase(); return source.filter((u) => String(u.uid || u.id || "").trim().toLowerCase() !== myKey); }
     function buildMatchId(uidA, uidB) { return [String(uidA || ""), String(uidB || "")].map((x) => x.trim().replace(/[^A-Za-z0-9_-]/g, "_")).sort().join("__"); }
     function toggleFocusMode() { document.body.classList.toggle("focus-mode"); }
 
     function cancelChallengeWait() {
-      const oppId = pendingChallenge?.opponentId;
-      pendingChallenge = null;
+      const oppId = pendingChallenge?.opponentId; pendingChallenge = null;
       if (typeof window.sabaqSetBusy === "function" && state?.uid) { window.sabaqSetBusy(state.uid, ""); if (oppId) window.sabaqSetBusy(oppId, ""); }
       if (typeof window.sabaqRespondChallenge === "function" && oppId) window.sabaqRespondChallenge(oppId, "cancelled");
       renderChallengeLobby();
     }
     function renderIncomingChallenge() {
-      const box = document.getElementById("incoming-challenge-area"); if (!box) return;
-      box.innerHTML = ""; if (!incomingChallenge) return;
+      const box = document.getElementById("incoming-challenge-area"); if (!box) return; box.innerHTML = ""; if (!incomingChallenge) return;
       const wrap = document.createElement("div"); wrap.className = "incoming-box";
       const txt = document.createElement("div"); txt.innerHTML = `<strong>⚔️ طلب تحدٍ من ${incomingChallenge.fromName || "منافس"}</strong><div class="muted">هل تقبل المواجهة الآن؟</div>`;
       const actions = document.createElement("div"); actions.style.display = "flex"; actions.style.gap = "8px";
       const acceptBtn = document.createElement("button"); acceptBtn.className = "btn"; acceptBtn.textContent = "قبول";
-      acceptBtn.addEventListener("click", () => {
-        const opp = { uid: incomingChallenge.fromUid, name: incomingChallenge.fromName || "منافس", online: true };
-        window.sabaqRespondChallenge?.(state.uid, "accepted"); window.sabaqSetBusy?.(state.uid, opp.uid);
-        incomingChallenge = null; renderIncomingChallenge(); selectedOpponentId = opp.uid; startQuizWithOpponent(opp);
-      });
+      acceptBtn.addEventListener("click", () => { const opp = { uid: incomingChallenge.fromUid, name: incomingChallenge.fromName || "منافس", online: true }; window.sabaqRespondChallenge?.(state.uid, "accepted"); window.sabaqSetBusy?.(state.uid, opp.uid); incomingChallenge = null; renderIncomingChallenge(); selectedOpponentId = opp.uid; startQuizWithOpponent(opp); });
       const rejectBtn = document.createElement("button"); rejectBtn.className = "btn btn-outline"; rejectBtn.textContent = "رفض";
       rejectBtn.addEventListener("click", () => { window.sabaqRespondChallenge?.(state.uid, "rejected"); window.sabaqSetBusy?.(state.uid, ""); incomingChallenge = null; renderIncomingChallenge(); });
       actions.append(acceptBtn, rejectBtn); wrap.append(txt, actions); box.appendChild(wrap);
     }
     function challengeOpponentNow(uid) {
-      if (!requireAuth()) return;
-      const opp = getOpponents().find((o) => String(o.uid || o.id) === String(uid)); if (!opp) return;
+      if (!requireAuth()) return; const opp = getOpponents().find((o) => String(o.uid || o.id) === String(uid)); if (!opp) return;
       const oppId = opp.uid || opp.id, oppName = opp.name || opp.displayName || "منافس";
       if (pendingChallenge && String(pendingChallenge.opponentId) === String(oppId)) { cancelChallengeWait(); return; }
       selectedOpponentId = oppId; pendingChallenge = { opponentId: oppId, opponentName: oppName, status: "waiting" };
-      window.sabaqSetBusy?.(state.uid, oppId); window.sabaqSetBusy?.(oppId, state.uid);
-      window.sabaqSendChallenge?.(oppId, state.uid, state.name || "منافس");
+      window.sabaqSetBusy?.(state.uid, oppId); window.sabaqSetBusy?.(oppId, state.uid); window.sabaqSendChallenge?.(oppId, state.uid, state.name || "منافس");
       showToast(`تم إرسال طلب التحدي إلى ${oppName}`); renderChallengeLobby();
     }
     function renderChallengeLobby() {
-      const area = document.getElementById("quiz-area"); if (!area) return;
-      if (quizSession) { renderQuizQuestion(); return; }
+      const area = document.getElementById("quiz-area"); if (!area) return; if (quizSession) { renderQuizQuestion(); return; }
       const opponents = getOpponents(); area.innerHTML = "";
-      if (!opponents.length) {
-        area.innerHTML = `<div style="text-align:center;padding:18px 12px;border:1.5px dashed var(--gold);border-radius:14px;background:var(--gold-soft);"><div style="font-size:34px;margin-bottom:6px;">🤝</div><h3 style="margin-bottom:6px;">لا يوجد منافس متاح الآن</h3><p class="muted" style="line-height:1.7;margin-bottom:10px;">لا يمكن بدء التحدي بمفردك؛ يجب أن يكون هناك متسابق آخر مسجّل أمامك لبدء المواجهة.</p><button class="btn" disabled>ابدأ التحدي (بانتظار منافس)</button></div>`;
-        return;
-      }
+      if (!opponents.length) { area.innerHTML = `<div style="text-align:center;padding:18px 12px;border:1.5px dashed var(--gold);border-radius:14px;background:var(--gold-soft);"><div style="font-size:34px;margin-bottom:6px;">🤝</div><h3 style="margin-bottom:6px;">لا يوجد منافس متاح الآن</h3><p class="muted" style="line-height:1.7;margin-bottom:10px;">لا يمكن بدء التحدي بمفردك؛ يجب أن يكون هناك متسابق آخر مسجّل أمامك لبدء المواجهة.</p><button class="btn" disabled>ابدأ التحدي (بانتظار منافس)</button></div>`; return; }
       const intro = document.createElement("p"); intro.className = "muted"; intro.style.marginBottom = "10px"; intro.textContent = "اختر منافسك واضغط «طلب تحدي» بجانب اسمه مباشرة."; area.appendChild(intro);
       opponents.forEach((opp) => {
-        const oppId = String(opp.uid || opp.id || ""), oppName = String(opp.name || opp.displayName || "منافس");
-        const points = Number(opp.points ?? opp.score ?? 0), isOnline = Boolean(opp.online);
-        const isBusy = Boolean(opp.busyWith) && String(opp.busyWith) !== String(state.uid);
-        const isWaitingMe = Boolean(pendingChallenge && String(pendingChallenge.opponentId) === oppId);
+        const oppId = String(opp.uid || opp.id || ""), oppName = String(opp.name || opp.displayName || "منافس"), points = Number(opp.points ?? opp.score ?? 0), isOnline = Boolean(opp.online);
+        const isBusy = Boolean(opp.busyWith) && String(opp.busyWith) !== String(state.uid), isWaitingMe = Boolean(pendingChallenge && String(pendingChallenge.opponentId) === oppId);
         const row = document.createElement("div"); row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--bg);";
         const info = document.createElement("div"); info.style.cssText = "display:flex;flex-direction:column;gap:4px;min-width:0;";
         const title = document.createElement("strong"); title.style.fontSize = "15px"; title.textContent = oppName;
@@ -1700,8 +1469,7 @@
       });
     }
     function startQuiz() {
-      if (!requireAuth()) return;
-      const opponents = getOpponents();
+      if (!requireAuth()) return; const opponents = getOpponents();
       const opp = opponents.find((o) => String(o.uid || o.id) === String(selectedOpponentId)) || (pendingChallenge ? { uid: pendingChallenge.opponentId, name: pendingChallenge.opponentName, online: true } : opponents[0]);
       if (!opp) { showToast("لا يمكن بدء التحدي بدون منافس"); renderChallengeLobby(); return; }
       startQuizWithOpponent(opp);
@@ -1711,71 +1479,34 @@
       pendingChallenge = null; quizAnswerLocked = false;
       quizSession = { matchId, questions: SabaqQuizEngine.drawChallenge(5), idx: 0, score: 0, answers: [], opponent: opp, remoteScores: {}, rewardClaimed: false };
       window.sabaqCreateOrJoinMatch?.(matchId, state.uid, oppId, quizSession.questions);
-      window.sabaqWatchMatch?.(matchId, (matchData) => {
-        if (!quizSession || quizSession.matchId !== matchId || !matchData) return;
-        quizSession.remoteScores = matchData.scores || {};
-        if (quizSession.idx >= quizSession.questions.length) renderMatchResult();
-      });
+      window.sabaqWatchMatch?.(matchId, (matchData) => { if (!quizSession || quizSession.matchId !== matchId || !matchData) return; quizSession.remoteScores = matchData.scores || {}; if (quizSession.idx >= quizSession.questions.length) renderMatchResult(); });
       renderQuizQuestion();
     }
     function clearQuizTimer() { if (quizTimerId) { clearInterval(quizTimerId); quizTimerId = null; } }
     function renderQuizQuestion() {
-      clearQuizTimer();
-      const area = document.getElementById("quiz-area"); if (!area || !quizSession) { renderChallengeLobby(); return; }
+      clearQuizTimer(); const area = document.getElementById("quiz-area"); if (!area || !quizSession) { renderChallengeLobby(); return; }
       if (quizSession.idx >= quizSession.questions.length) { finalizeMatchPoints(); return; }
       const opp = quizSession.opponent, q = quizSession.questions[quizSession.idx]; let timeLeft = 20;
-      area.innerHTML = `
-        <div class="vs-arena">
-          <div class="vs-player">${renderAvatarHTML(state.name, state.avatar, "")}<strong>${state.name}</strong><span class="pill">${quizSession.score}</span></div>
-          <div class="vs-badge">VS</div>
-          <div class="vs-player">${renderAvatarHTML(opp.name, opp.avatar, "")}<strong>${opp.name}</strong><span class="muted">${opp.online ? "أون لاين" : "منافس"}</span></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;"><span class="muted">${q.cat} • سؤال ${quizSession.idx + 1} من 5</span><span class="pill" id="q-timer-text">⏱️ 20ث</span></div>
-        <div class="timer-bar-wrap"><div id="q-timer-bar" class="timer-bar"></div></div>
-        <h3 style="margin:8px 0;">${q.q}</h3>
-        <div id="quiz-options" style="display:flex;flex-direction:column;gap:8px;">${q.options.map((opt, i) => `<button class="btn btn-outline quiz-opt" data-idx="${i}">${opt}</button>`).join("")}</div>
-        <div id="quiz-feedback-box"></div>
-      `;
+      area.innerHTML = `<div class="vs-arena"><div class="vs-player">${renderAvatarHTML(state.name, state.avatar, "")}<strong>${state.name}</strong><span class="pill">${quizSession.score}</span></div><div class="vs-badge">VS</div><div class="vs-player">${renderAvatarHTML(opp.name, opp.avatar, "")}<strong>${opp.name}</strong><span class="muted">${opp.online ? "أون لاين" : "منافس"}</span></div></div><div style="display:flex;justify-content:space-between;align-items:center;"><span class="muted">${q.cat} • سؤال ${quizSession.idx + 1} من 5</span><span class="pill" id="q-timer-text">⏱️ 20ث</span></div><div class="timer-bar-wrap"><div id="q-timer-bar" class="timer-bar"></div></div><h3 style="margin:8px 0;">${q.q}</h3><div id="quiz-options" style="display:flex;flex-direction:column;gap:8px;">${q.options.map((opt, i) => `<button class="btn btn-outline quiz-opt" data-idx="${i}">${opt}</button>`).join("")}</div><div id="quiz-feedback-box"></div>`;
       area.querySelectorAll(".quiz-opt").forEach((btn) => btn.addEventListener("click", () => answerQuiz(Number(btn.dataset.idx))));
-      quizTimerId = setInterval(() => {
-        timeLeft -= 1;
-        const bar = document.getElementById("q-timer-bar"), txt = document.getElementById("q-timer-text");
-        if (bar) bar.style.width = `${Math.max(0, (timeLeft / 20) * 100)}%`;
-        if (txt) txt.textContent = `⏱️ ${Math.max(0, timeLeft)}ث`;
-        if (timeLeft <= 0) { clearQuizTimer(); answerQuiz(-1); }
-      }, 1000);
+      quizTimerId = setInterval(() => { timeLeft -= 1; const bar = document.getElementById("q-timer-bar"), txt = document.getElementById("q-timer-text"); if (bar) bar.style.width = `${Math.max(0, (timeLeft / 20) * 100)}%`; if (txt) txt.textContent = `⏱️ ${Math.max(0, timeLeft)}ث`; if (timeLeft <= 0) { clearQuizTimer(); answerQuiz(-1); } }, 1000);
     }
     function answerQuiz(i) {
-      if (!quizSession || quizAnswerLocked) return;
-      quizAnswerLocked = true; clearQuizTimer();
-      const q = quizSession.questions[quizSession.idx], isCorrect = Number(i) === Number(q.ans);
-      if (isCorrect) quizSession.score += 1;
+      if (!quizSession || quizAnswerLocked) return; quizAnswerLocked = true; clearQuizTimer();
+      const q = quizSession.questions[quizSession.idx], isCorrect = Number(i) === Number(q.ans); if (isCorrect) quizSession.score += 1;
       quizSession.answers.push({ qIndex: quizSession.idx, chosen: i, correct: q.ans, isCorrect });
-      document.querySelectorAll("#quiz-options .quiz-opt").forEach((btn) => {
-        btn.disabled = true; const idx = Number(btn.dataset.idx);
-        if (idx === Number(q.ans)) btn.classList.add("correct"); else if (idx === Number(i) && !isCorrect) btn.classList.add("wrong");
-      });
-      const fb = document.getElementById("quiz-feedback-box");
-      if (fb) { fb.className = `quiz-feedback ${isCorrect ? "good" : "bad"}`; fb.textContent = isCorrect ? "أحسنت! إجابة صحيحة ✅" : "أوه، ركّز في اللي بعدها"; }
-      const nextIdx = quizSession.idx + 1;
-      window.sabaqSubmitMatchScore?.(quizSession.matchId, state.uid, quizSession.score, nextIdx >= quizSession.questions.length);
+      document.querySelectorAll("#quiz-options .quiz-opt").forEach((btn) => { btn.disabled = true; const idx = Number(btn.dataset.idx); if (idx === Number(q.ans)) btn.classList.add("correct"); else if (idx === Number(i) && !isCorrect) btn.classList.add("wrong"); });
+      const fb = document.getElementById("quiz-feedback-box"); if (fb) { fb.className = `quiz-feedback ${isCorrect ? "good" : "bad"}`; fb.textContent = isCorrect ? "أحسنت! إجابة صحيحة ✅" : "أوه، ركّز في اللي بعدها"; }
+      const nextIdx = quizSession.idx + 1; window.sabaqSubmitMatchScore?.(quizSession.matchId, state.uid, quizSession.score, nextIdx >= quizSession.questions.length);
       setTimeout(() => { if (!quizSession) return; quizSession.idx = nextIdx; quizAnswerLocked = false; if (quizSession.idx >= quizSession.questions.length) finalizeMatchPoints(); else renderQuizQuestion(); }, 1350);
     }
     function finalizeMatchPoints() {
-      clearQuizTimer(); if (!quizSession) return;
-      state.claimedMatches = state.claimedMatches || {};
+      clearQuizTimer(); if (!quizSession) return; state.claimedMatches = state.claimedMatches || {};
       if (!quizSession.rewardClaimed && !state.claimedMatches[quizSession.matchId]) {
-        quizSession.rewardClaimed = true; state.claimedMatches[quizSession.matchId] = true;
-        const earned = Number(quizSession.score || 0);
-        if (isPrivateRoomActive()) {
-          addPrivateRoomScore(state.room, state.uid, state.name, earned);
-          showToast(`منافسة غرفة ${state.room}: +${earned} نقطة غرفة (لم تُضف للرصيد العام)`);
-        } else {
-          state.points = Number((Number(state.points || 0) + earned).toFixed(1));
-          touchDailyStreak();
-        }
-        state.lastMatchSummary = { oppName: quizSession.opponent.name, myScore: earned, oppScore: 0, room: state.room };
-        saveState();
+        quizSession.rewardClaimed = true; state.claimedMatches[quizSession.matchId] = true; const earned = Number(quizSession.score || 0);
+        if (isPrivateRoomActive()) { addPrivateRoomScore(state.room, state.uid, state.name, earned); showToast(`منافسة غرفة ${state.room}: +${earned} نقطة غرفة (لم تُضف للرصيد العام)`); }
+        else { state.points = Number((Number(state.points || 0) + earned).toFixed(1)); touchDailyStreak(); }
+        state.lastMatchSummary = { oppName: quizSession.opponent.name, myScore: earned, oppScore: 0, room: state.room }; saveState();
       }
       renderMatchResult();
     }
@@ -1783,63 +1514,34 @@
       const area = document.getElementById("quiz-area"); if (!area || !quizSession) return;
       const opp = quizSession.opponent, myKey = String(state.uid || "").replace(/[^A-Za-z0-9_-]/g, "_"), oppKey = String(opp.uid || opp.id || "").replace(/[^A-Za-z0-9_-]/g, "_");
       const scores = quizSession.remoteScores || {}, myScore = Number(scores[myKey]?.score ?? quizSession.score ?? 0), oppFinished = Boolean(scores[oppKey]?.finished), oppScore = Number(scores[oppKey]?.score ?? 0);
-      let headline = "⏳ بانتظار إنهاء المنافس";
-      if (oppFinished) { if (myScore > oppScore) headline = `🏆 فوز ${state.name}`; else if (myScore < oppScore) headline = `👏 فوز ${opp.name}`; else headline = "🤝 تعادل"; }
+      let headline = "⏳ بانتظار إنهاء المنافس"; if (oppFinished) { if (myScore > oppScore) headline = `🏆 فوز ${state.name}`; else if (myScore < oppScore) headline = `👏 فوز ${opp.name}`; else headline = "🤝 تعادل"; }
       const reviewHtml = quizSession.answers.map((a, idx) => { const q = quizSession.questions[a.qIndex]; return `<div style="font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);margin-bottom:6px;">سؤال ${idx + 1}: ${a.isCorrect ? "✅ صحيح" : `❌ خطأ — الصحيح: ${q.options[a.correct]}`}</div>`; }).join("");
       area.innerHTML = `<div style="text-align:center;margin-bottom:10px;"><h3>${headline}</h3><span class="muted">قائمة نقاط المواجهة النهائية</span></div><div class="vs-arena"><div class="vs-player"><strong>${state.name} (أنت)</strong><div style="font-size:26px;font-weight:800;color:var(--primary);">${myScore}</div><span class="muted">نقطة</span></div><div class="vs-badge">VS</div><div class="vs-player"><strong>${opp.name}</strong><div style="font-size:26px;font-weight:800;color:var(--primary);">${oppFinished ? oppScore : "—"}</div><span class="muted">${oppFinished ? "نقطة" : "يلعب..."}</span></div></div><div style="margin-bottom:10px;">${reviewHtml}</div><button class="btn btn-gold" style="width:100%;" onclick="finishQuizAndReturn()">العودة لقائمة المنافسين</button>`;
     }
     function finishQuizAndReturn() { clearQuizTimer(); document.body.classList.remove("focus-mode"); quizSession = null; window.sabaqSetBusy?.(state.uid, ""); renderChallengeLobby(); }
 
-    /* ===== Network & Leaderboard Guard ===== */
     function startLeaderboardSyncWatch() {
-      clearTimeout(networkSyncState.timerId);
-      if (navigator.onLine === false) { networkSyncState.status = "offline"; renderLeaderboard(); return; }
+      clearTimeout(networkSyncState.timerId); if (navigator.onLine === false) { networkSyncState.status = "offline"; renderLeaderboard(); return; }
       if (!networkSyncState.lastRemoteSync) { networkSyncState.status = "checking"; renderLeaderboard(); }
-      networkSyncState.timerId = setTimeout(() => {
-        const hasRemote = Array.isArray(window.remoteLeaderboardUsers) && window.remoteLeaderboardUsers.length > 0;
-        if (!hasRemote) { networkSyncState.status = "slow"; renderLeaderboard(); }
-      }, 4000);
+      networkSyncState.timerId = setTimeout(() => { const hasRemote = Array.isArray(window.remoteLeaderboardUsers) && window.remoteLeaderboardUsers.length > 0; if (!hasRemote) { networkSyncState.status = "slow"; renderLeaderboard(); } }, 4000);
     }
-    function retryLeaderboardNow() {
-      networkSyncState.status = navigator.onLine === false ? "offline" : "checking";
-      renderLeaderboard(); startLeaderboardSyncWatch();
-      if (typeof window.sabaqRetryLeaderboardSync === "function") window.sabaqRetryLeaderboardSync();
-    }
+    function retryLeaderboardNow() { networkSyncState.status = navigator.onLine === false ? "offline" : "checking"; renderLeaderboard(); startLeaderboardSyncWatch(); if (typeof window.sabaqRetryLeaderboardSync === "function") window.sabaqRetryLeaderboardSync(); }
     function renderNetworkBanner(isSlow) {
-      if (networkSyncState.status === "offline" || navigator.onLine === false) {
-        return `<div class="incoming-box" style="border-color:var(--danger);background:rgba(176,42,55,.1);"><div><strong>📵 مفيش نت دلوقتي</strong><div class="muted">مش قادرين نجيب باقي المتسابقين من السيرفر.</div></div><button class="btn btn-outline" type="button" onclick="retryLeaderboardNow()">إعادة المحاولة</button></div>`;
-      }
-      if (isSlow || networkSyncState.status === "slow") {
-        return `<div class="incoming-box" style="border-color:var(--gold);"><div><strong>⚠️ نتك ضعيف يا عم</strong><div class="muted">اللوحة الكاملة لسه بتحمل ومش عايزين نعرضك لوحدك كأنك فاضي.</div></div><button class="btn btn-gold" type="button" onclick="retryLeaderboardNow()">تحديث اللوحة</button></div>`;
-      }
+      if (networkSyncState.status === "offline" || navigator.onLine === false) return `<div class="incoming-box" style="border-color:var(--danger);background:rgba(176,42,55,.1);"><div><strong>📵 مفيش نت دلوقتي</strong><div class="muted">مش قادرين نجيب باقي المتسابقين من السيرفر.</div></div><button class="btn btn-outline" type="button" onclick="retryLeaderboardNow()">إعادة المحاولة</button></div>`;
+      if (isSlow || networkSyncState.status === "slow") return `<div class="incoming-box" style="border-color:var(--gold);"><div><strong>⚠️ نتك ضعيف يا عم</strong><div class="muted">اللوحة الكاملة لسه بتحمل ومش عايزين نعرضك لوحدك كأنك فاضي.</div></div><button class="btn btn-gold" type="button" onclick="retryLeaderboardNow()">تحديث اللوحة</button></div>`;
       return `<div class="muted" style="margin-bottom:8px;">⏳ جاري تحميل لوحة المتصدرين...</div>`;
     }
-
     function renderLeaderboard() {
       const container = document.getElementById("leaderboard-list"); if (!container) return;
-      const remote = Array.isArray(window.remoteLeaderboardUsers) ? window.remoteLeaderboardUsers : null;
-      const isOffline = navigator.onLine === false || networkSyncState.status === "offline";
-      const isSlow = networkSyncState.status === "slow";
-      if (isOffline || isSlow || !remote) {
-        container.innerHTML = renderNetworkBanner(isSlow);
-        renderHomeLeadersBox({ loadingOrWeak: true });
-        renderChallengeLobby();
-        return;
-      }
-      if (!remote.length) {
-        container.innerHTML = `<p class="muted">لا يوجد متسابقون مسجلون بعد (0 نقطة).</p>`;
-        renderHomeLeadersBox({ users: [] }); renderChallengeLobby(); return;
-      }
+      const remote = Array.isArray(window.remoteLeaderboardUsers) ? window.remoteLeaderboardUsers : null, isOffline = navigator.onLine === false || networkSyncState.status === "offline", isSlow = networkSyncState.status === "slow";
+      if (isOffline || isSlow || !remote) { container.innerHTML = renderNetworkBanner(isSlow); renderHomeLeadersBox({ loadingOrWeak: true }); renderChallengeLobby(); return; }
+      if (!remote.length) { container.innerHTML = `<p class="muted">لا يوجد متسابقون مسجلون بعد (0 نقطة).</p>`; renderHomeLeadersBox({ users: [] }); renderChallengeLobby(); return; }
       const sorted = [...remote].sort((a, b) => (Number(b.points ?? b.score ?? 0)) - (Number(a.points ?? a.score ?? 0)));
       container.innerHTML = sorted.map((u, i) => {
-        const isMe = String(u.uid || u.id || "").toLowerCase() === String(state.uid || "").toLowerCase();
-        const isOnline = isMe ? (navigator.onLine !== false) : !!u.online;
-        const pts = Number(u.points ?? u.score ?? (isMe ? (state.points ?? 0) : 0));
-        const rank = getRankBadge(pts, u.streak || (isMe ? state.streak : 0));
+        const isMe = String(u.uid || u.id || "").toLowerCase() === String(state.uid || "").toLowerCase(), isOnline = isMe ? (navigator.onLine !== false) : !!u.online, pts = Number(u.points ?? u.score ?? (isMe ? (state.points ?? 0) : 0)), rank = getRankBadge(pts, u.streak || (isMe ? state.streak : 0));
         return `<div class="prayer-row ${i === 0 ? "leader-top1" : ""}"><div class="leader-left"><strong>#${i + 1}</strong><span class="avatar-wrap">${renderAvatarHTML(u.name, isMe ? state.avatar : u.avatar, "")}${isOnline ? '<span class="online-dot"></span>' : ''}</span><div><strong>${u.name || "متسابق"}</strong> ${isMe ? '<span class="muted">(أنت)</span>' : ''}<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px;">${isOnline ? '<span class="status-badge"><span class="status-dot"></span>أون لاين</span>' : '<span class="muted">غير متصل</span>'}<span class="rank-badge">${rank}</span></div></div></div><span class="pill">${pts} نقطة</span></div>`;
       }).join("");
-      renderHomeLeadersBox({ users: sorted });
-      renderChallengeLobby();
+      renderHomeLeadersBox({ users: sorted }); renderChallengeLobby();
     }
     window.renderLeaderboard = renderLeaderboard;
 
@@ -1848,41 +1550,23 @@
       const qBtn = document.querySelector('button[onclick="completeDailyQuran()"]'); if (qBtn) qBtn.textContent = counts.quran ? `✅ أتممت ورد اليوم (+1 نقطة) • ${counts.quran}×` : "✅ أتممت ورد اليوم (+1 نقطة)";
       const dBtn = document.querySelector('button[onclick="completeDhikr()"]'); if (dBtn) dBtn.textContent = counts.dhikr ? `✅ أتممت أذكار اليوم (+1 نقطة) • ${counts.dhikr}×` : "✅ أتممت أذكار اليوم (+1 نقطة)";
       const map = { money: 10, food: 15, ongoing: 25, moral: 5 };
-      Object.keys(map).forEach((type) => {
-        const btn = document.querySelector(`button[onclick="logCharity('${type}', ${map[type]})"]`);
-        if (btn) { if (!btn.dataset.orig) btn.dataset.orig = btn.textContent; btn.textContent = counts[type] ? `${btn.dataset.orig} • ${counts[type]}×` : btn.dataset.orig; }
-      });
+      Object.keys(map).forEach((type) => { const btn = document.querySelector(`button[onclick="logCharity('${type}', ${map[type]})"]`); if (btn) { if (!btn.dataset.orig) btn.dataset.orig = btn.textContent; btn.textContent = counts[type] ? `${btn.dataset.orig} • ${counts[type]}×` : btn.dataset.orig; } });
     }
-
     function renderHeaderAndSummary() {
       const rank = getRankBadge(state.points, state.streak);
       document.getElementById("user-name-label").textContent = hasValidName() ? state.name : "-";
-      document.getElementById("user-rank-label").textContent = rank;
-      document.getElementById("user-points-label").textContent = state.points;
-      document.getElementById("user-streak-label").textContent = state.streak;
-      document.getElementById("home-score-value").textContent = String(state.points);
-      document.getElementById("home-rank-text").textContent = rank;
-      document.getElementById("sum-prayers").textContent = `${Object.keys(state.daily.prayers).length} / 5`;
-      document.getElementById("sum-quran").textContent = state.daily.quran ? "تم ✅" : "لم يتم بعد";
-      document.getElementById("sum-dhikr").textContent = state.daily.dhikr ? "تم ✅" : "لم يتم بعد";
+      document.getElementById("user-rank-label").textContent = rank; document.getElementById("user-points-label").textContent = state.points; document.getElementById("user-streak-label").textContent = state.streak;
+      document.getElementById("home-score-value").textContent = String(state.points); document.getElementById("home-rank-text").textContent = rank;
+      document.getElementById("sum-prayers").textContent = `${Object.keys(state.daily.prayers).length} / 5`; document.getElementById("sum-quran").textContent = state.daily.quran ? "تم ✅" : "لم يتم بعد"; document.getElementById("sum-dhikr").textContent = state.daily.dhikr ? "تم ✅" : "لم يتم بعد";
       document.getElementById("prof-name").textContent = hasValidName() ? state.name : "-";
       const profNameTop = document.getElementById("prof-name-top"); if (profNameTop) profNameTop.textContent = hasValidName() ? state.name : "-";
       const profRank = document.getElementById("prof-rank-badge"); if (profRank) profRank.textContent = rank;
-
-      const topAv = document.getElementById("top-avatar");
-      if (topAv) topAv.outerHTML = state.avatar ? `<img id="top-avatar" class="avatar avatar-sm" src="${state.avatar}" alt="${state.name}" />` : `<span id="top-avatar" class="avatar avatar-sm">${((state.name || "؟").trim()[0] || "؟").toUpperCase()}</span>`;
-      const profAv = document.getElementById("prof-avatar");
-      if (profAv) profAv.outerHTML = state.avatar ? `<img id="prof-avatar" class="avatar avatar-lg" src="${state.avatar}" alt="${state.name}" />` : `<span id="prof-avatar" class="avatar avatar-lg">${((state.name || "؟").trim()[0] || "؟").toUpperCase()}</span>`;
-
-      document.getElementById("prof-id").textContent = state.uid;
-      document.getElementById("prof-room").textContent = state.room;
+      const topAv = document.getElementById("top-avatar"); if (topAv) topAv.outerHTML = state.avatar ? `<img id="top-avatar" class="avatar avatar-sm" src="${state.avatar}" alt="${state.name}" />` : `<span id="top-avatar" class="avatar avatar-sm">${((state.name || "؟").trim()[0] || "؟").toUpperCase()}</span>`;
+      const profAv = document.getElementById("prof-avatar"); if (profAv) profAv.outerHTML = state.avatar ? `<img id="prof-avatar" class="avatar avatar-lg" src="${state.avatar}" alt="${state.name}" />` : `<span id="prof-avatar" class="avatar avatar-lg">${((state.name || "؟").trim()[0] || "؟").toUpperCase()}</span>`;
+      document.getElementById("prof-id").textContent = state.uid; document.getElementById("prof-room").textContent = state.room;
       document.body.classList.toggle("dark", !!state.dark);
-      if (state.bgPhoto) { document.body.style.setProperty("--bg-photo-url", `url("${state.bgPhoto}")`); document.body.classList.add("has-bg-photo"); }
-      else { document.body.classList.remove("has-bg-photo"); document.body.style.removeProperty("--bg-photo-url"); }
-      applyBgStyle(state.bgStyle || "combo");
-      updateActionButtons();
-      updateNavLamps();
-      updatePageBackground(currentPageId);
+      if (state.bgPhoto) { document.body.style.setProperty("--bg-photo-url", `url("${state.bgPhoto}")`); document.body.classList.add("has-bg-photo"); } else { document.body.classList.remove("has-bg-photo"); document.body.style.removeProperty("--bg-photo-url"); }
+      applyBgStyle(state.bgStyle || "combo"); updateActionButtons(); updateNavLamps(); updatePageBackground(currentPageId);
     }
 
     function toggleDarkMode() { state.dark = !state.dark; saveState(true); }
@@ -1893,71 +1577,27 @@
 
     function buildWatermark() {
       const box = document.getElementById("bg-watermark"); if (!box || box.dataset.built) return;
-      const items = [];
-      for (let i = 0; i < 24; i++) items.push(`<div class="bg-wm-item"><span class="mosque-ico">🕌</span><span class="word">سَبْق</span></div>`);
+      const items = []; for (let i = 0; i < 24; i++) items.push(`<div class="bg-wm-item"><span class="mosque-ico">🕌</span><span class="word">سَبْق</span></div>`);
       box.innerHTML = items.join(""); box.dataset.built = "1";
     }
     function applyBgStyle(style) {
-      buildWatermark();
-      document.body.classList.remove("bg-mosque-only", "bg-sabaq-only", "bg-clean");
-      if (style === "mosque") document.body.classList.add("bg-mosque-only");
-      else if (style === "sabaq") document.body.classList.add("bg-sabaq-only");
-      else if (style === "clean") document.body.classList.add("bg-clean");
+      buildWatermark(); document.body.classList.remove("bg-mosque-only", "bg-sabaq-only", "bg-clean");
+      if (style === "mosque") document.body.classList.add("bg-mosque-only"); else if (style === "sabaq") document.body.classList.add("bg-sabaq-only"); else if (style === "clean") document.body.classList.add("bg-clean");
       const sel = document.getElementById("bg-style-select"); if (sel) sel.value = style;
     }
     function setBgStyle(style) { state.bgStyle = style; saveState(true); showToast("تم تغيير نمط الخلفية"); }
 
     let qiblaBearing = 136, qiblaSmoothHeading = null, qiblaListenerAttached = false;
-    function computeQiblaBearing(lat, lon) {
-      const kaabaLat = 21.4225 * Math.PI / 180, kaabaLon = 39.8262 * Math.PI / 180, φ1 = lat * Math.PI / 180, Δλ = kaabaLon - lon * Math.PI / 180;
-      return ((Math.atan2(Math.sin(Δλ) * Math.cos(kaabaLat), Math.cos(φ1) * Math.sin(kaabaLat) - Math.sin(φ1) * Math.cos(kaabaLat) * Math.cos(Δλ)) * 180 / Math.PI) + 360) % 360;
-    }
-    function updateQiblaUI(heading = null) {
-      const degEl = document.getElementById("qibla-deg"), arrowEl = document.getElementById("qibla-arrow");
-      if (degEl) degEl.textContent = `${Math.round(qiblaBearing)}° اتجاه القبلة`;
-      if (!arrowEl) return;
-      const rot = heading === null ? qiblaBearing : (qiblaBearing - heading + 360) % 360;
-      arrowEl.style.transform = `rotate(${rot - 90}deg)`;
-    }
-    function locateQibla() {
-      const statusEl = document.getElementById("qibla-status");
-      if (!navigator.geolocation) { updateQiblaUI(); return; }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => { qiblaBearing = computeQiblaBearing(pos.coords.latitude, pos.coords.longitude); if (statusEl) statusEl.textContent = "تم تحديث زاوية القبلة حسب موقعك."; updateQiblaUI(); },
-        () => { if (statusEl) statusEl.textContent = "تعذر الوصول للموقع، تم استخدام الاتجاه الافتراضي."; updateQiblaUI(); },
-        { enableHighAccuracy: true, timeout: 8000 }
-      );
-    }
-    function handleQiblaOrientation(e) {
-      let heading = typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading) ? e.webkitCompassHeading : (typeof e.alpha === "number" ? (360 - e.alpha) % 360 : null);
-      if (heading === null) return;
-      qiblaSmoothHeading = qiblaSmoothHeading === null ? heading : (qiblaSmoothHeading + (((heading - qiblaSmoothHeading + 540) % 360) - 180) * 0.25 + 360) % 360;
-      updateQiblaUI(qiblaSmoothHeading);
-    }
-    async function enableQiblaCompass() {
-      const statusEl = document.getElementById("qibla-status");
-      try {
-        if (typeof DeviceOrientationEvent?.requestPermission === "function") { if ((await DeviceOrientationEvent.requestPermission()) !== "granted") { if (statusEl) statusEl.textContent = "تم رفض إذن البوصلة."; return; } }
-        if (!qiblaListenerAttached) { window.addEventListener("deviceorientationabsolute", handleQiblaOrientation, true); window.addEventListener("deviceorientation", handleQiblaOrientation, true); qiblaListenerAttached = true; }
-        if (statusEl) statusEl.textContent = "البوصلة الحية مفعّلة.";
-      } catch { if (statusEl) statusEl.textContent = "حساس البوصلة غير متاح على هذا المتصفح."; }
-    }
+    function computeQiblaBearing(lat, lon) { const kaabaLat = 21.4225 * Math.PI / 180, kaabaLon = 39.8262 * Math.PI / 180, φ1 = lat * Math.PI / 180, Δλ = kaabaLon - lon * Math.PI / 180; return ((Math.atan2(Math.sin(Δλ) * Math.cos(kaabaLat), Math.cos(φ1) * Math.sin(kaabaLat) - Math.sin(φ1) * Math.cos(kaabaLat) * Math.cos(Δλ)) * 180 / Math.PI) + 360) % 360; }
+    function updateQiblaUI(heading = null) { const degEl = document.getElementById("qibla-deg"), arrowEl = document.getElementById("qibla-arrow"); if (degEl) degEl.textContent = `${Math.round(qiblaBearing)}° اتجاه القبلة`; if (!arrowEl) return; const rot = heading === null ? qiblaBearing : (qiblaBearing - heading + 360) % 360; arrowEl.style.transform = `rotate(${rot - 90}deg)`; }
+    function locateQibla() { const statusEl = document.getElementById("qibla-status"); if (!navigator.geolocation) { updateQiblaUI(); return; } navigator.geolocation.getCurrentPosition((pos) => { qiblaBearing = computeQiblaBearing(pos.coords.latitude, pos.coords.longitude); if (statusEl) statusEl.textContent = "تم تحديث زاوية القبلة حسب موقعك."; updateQiblaUI(); }, () => { if (statusEl) statusEl.textContent = "تعذر الوصول للموقع، تم استخدام الاتجاه الافتراضي."; updateQiblaUI(); }, { enableHighAccuracy: true, timeout: 8000 }); }
+    function handleQiblaOrientation(e) { let heading = typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading) ? e.webkitCompassHeading : (typeof e.alpha === "number" ? (360 - e.alpha) % 360 : null); if (heading === null) return; qiblaSmoothHeading = qiblaSmoothHeading === null ? heading : (qiblaSmoothHeading + (((heading - qiblaSmoothHeading + 540) % 360) - 180) * 0.25 + 360) % 360; updateQiblaUI(qiblaSmoothHeading); }
+    async function enableQiblaCompass() { const statusEl = document.getElementById("qibla-status"); try { if (typeof DeviceOrientationEvent?.requestPermission === "function") { if ((await DeviceOrientationEvent.requestPermission()) !== "granted") { if (statusEl) statusEl.textContent = "تم رفض إذن البوصلة."; return; } } if (!qiblaListenerAttached) { window.addEventListener("deviceorientationabsolute", handleQiblaOrientation, true); window.addEventListener("deviceorientation", handleQiblaOrientation, true); qiblaListenerAttached = true; } if (statusEl) statusEl.textContent = "البوصلة الحية مفعّلة."; } catch { if (statusEl) statusEl.textContent = "حساس البوصلة غير متاح على هذا المتصفح."; } }
 
-    enforceAuthGate();
-    rotateHomeEncouragement(false);
-    updateClockAndDates();
-    setInterval(updateClockAndDates, 30000);
-    renderPrayers();
-    renderHeaderAndSummary();
-    renderLeaderboard();
-    renderInboxAlertsUI();
-    syncSalawatUI();
-    sendSalawatReminder(false);
-    setInterval(() => sendSalawatReminder(false), 60000);
-    syncTasbihUI();
-    renderDhikrList("morning");
-    initQuran();
-    startLeaderboardSyncWatch();
+    enforceAuthGate(); rotateHomeEncouragement(false); updateClockAndDates(); setInterval(updateClockAndDates, 30000);
+    renderPrayers(); renderHeaderAndSummary(); renderLeaderboard(); renderInboxAlertsUI(); syncSalawatUI();
+    sendSalawatReminder(false); setInterval(() => sendSalawatReminder(false), 60000);
+    syncTasbihUI(); renderDhikrList("morning"); initQuran(); startLeaderboardSyncWatch();
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(() => {});
   </script>
 
@@ -1977,154 +1617,39 @@
       measurementId: "G-8F753ZS2T5"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const provider = new GoogleAuthProvider();
-    const db = getDatabase(app);
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), provider = new GoogleAuthProvider(), db = getDatabase(app);
     const safeKey = (id) => String(id || "").trim().replace(/[^A-Za-z0-9_-]/g, "_");
 
-    window.sabaqSignInGoogle = async function() {
-      const cred = await signInWithPopup(auth, provider);
-      const u = cred.user, st = window.state || {};
-      st.authUid = u.uid;
-      if (!st.name || st.name.trim().length < 2) st.name = u.displayName || "متسابق";
-      if (!st.email && u.email) st.email = u.email;
-      if (!st.avatar && u.photoURL) st.avatar = u.photoURL;
-      saveState(); enforceAuthGate(); showToast(`أهلاً بك يا ${st.name}`);
-    };
+    window.sabaqSignInGoogle = async function() { const cred = await signInWithPopup(auth, provider); const u = cred.user, st = window.state || {}; st.authUid = u.uid; if (!st.name || st.name.trim().length < 2) st.name = u.displayName || "متسابق"; if (!st.email && u.email) st.email = u.email; if (!st.avatar && u.photoURL) st.avatar = u.photoURL; saveState(); enforceAuthGate(); showToast(`أهلاً بك يا ${st.name}`); };
     window.sabaqSignOutGoogle = async function() { await signOut(auth); };
 
     onAuthStateChanged(auth, (u) => {
-      if (!u) return;
-      const st = window.state || {};
-      st.authUid = u.uid;
-      if (!st.name || st.name.trim().length < 2) st.name = u.displayName || "متسابق";
-      if (!st.email && u.email) st.email = u.email;
-      if (!st.avatar && u.photoURL) st.avatar = u.photoURL;
-      saveState(); enforceAuthGate();
+      if (!u) return; const st = window.state || {}; st.authUid = u.uid; if (!st.name || st.name.trim().length < 2) st.name = u.displayName || "متسابق"; if (!st.email && u.email) st.email = u.email; if (!st.avatar && u.photoURL) st.avatar = u.photoURL; saveState(); enforceAuthGate();
       if (cloudStateUnsub) cloudStateUnsub();
-      cloudStateUnsub = onValue(ref(db, `userStates/${u.uid}`), (snap) => {
-        const cloud = snap.val();
-        if (cloud && typeof window.applyCloudUserState === "function") window.applyCloudUserState(u.uid, cloud);
-      });
+      cloudStateUnsub = onValue(ref(db, `userStates/${u.uid}`), (snap) => { const cloud = snap.val(); if (cloud && typeof window.applyCloudUserState === "function") window.applyCloudUserState(u.uid, cloud); });
     });
 
-    window.sabaqPresence = function(uid, name, score = 0, streak = 0) {
-      const cleanUid = safeKey(uid); if (!cleanUid) return;
-      const userRef = ref(db, `users/${cleanUid}`);
-      onValue(ref(db, ".info/connected"), (snap) => {
-        if (snap.val() === true) {
-          onDisconnect(userRef).update({ online: false, busyWith: "", lastSeen: serverTimestamp() });
-          update(userRef, { name: name || "مستخدم", score: Number(score) || 0, streak: Number(streak) || 0, online: true, lastSeen: serverTimestamp() }).catch(() => {});
-        }
-      });
-    };
-    window.sabaqSetBusy = function(uid, busyWith = "") {
-      const cleanUid = safeKey(uid); if (!cleanUid) return;
-      update(ref(db, `users/${cleanUid}`), { busyWith: busyWith || "", lastSeen: serverTimestamp() }).catch(() => {});
-    };
-
-    window.watchLeaderboard = function(callback) {
-      onValue(ref(db, "users"), (snap) => {
-        const data = snap.val() || {};
-        const merged = new Map();
-        for (const [id, v] of Object.entries(data)) {
-          const key = String(id || "").trim().toLowerCase(); if (!key) continue;
-          const item = { id, ...(v || {}) }, existing = merged.get(key);
-          if (!existing) merged.set(key, item);
-          else merged.set(key, { ...existing, ...item, score: Math.max(Number(existing.score) || 0, Number(item.score) || 0), streak: Math.max(Number(existing.streak) || 0, Number(item.streak) || 0), online: Boolean(existing.online || item.online) });
-        }
-        callback(Array.from(merged.values()).sort((a, b) => (b.score || 0) - (a.score || 0)));
-      });
-    };
-
-    window.sabaqRetryLeaderboardSync = function() {
-      const timeout = setTimeout(() => {
-        if (!Array.isArray(window.remoteLeaderboardUsers) || !window.remoteLeaderboardUsers.length) {
-          networkSyncState.status = "slow";
-          if (typeof window.renderLeaderboard === "function") window.renderLeaderboard();
-        }
-      }, 4000);
-      onValue(ref(db, "users"), (snap) => {
-        clearTimeout(timeout);
-        const data = snap.val() || {};
-        const list = Object.entries(data).map(([id, v]) => ({ id, ...(v || {}) }));
-        window.remoteLeaderboardUsers = list.sort((a, b) => (b.score || 0) - (a.score || 0));
-        networkSyncState.lastRemoteSync = Date.now();
-        networkSyncState.status = "online";
-        if (typeof window.renderLeaderboard === "function") window.renderLeaderboard();
-      }, { onlyOnce: true });
-    };
-
-    window.sabaqSyncPrivateRoomScore = function(roomCode, uid, name, score) {
-      const rKey = safeKey(roomCode), uKey = safeKey(uid);
-      if (!rKey || !uKey) return;
-      update(ref(db, `privateRooms/${rKey}/${uKey}`), { name: String(name || "متسابق").trim(), score: Number(score) || 0, updatedAt: serverTimestamp() }).catch(() => {});
-    };
-    onValue(ref(db, "privateRooms"), (snap) => {
-      window.remotePrivateRoomScores = snap.val() || {};
-      if (typeof renderHomeLeadersBox === "function") renderHomeLeadersBox();
-    });
-
-    window.syncSabaqUser = function(user) {
-      if (!user) return;
-      const rawId = user.uid || user.email || user.id || user.name; if (!rawId) return;
-      const cleanUid = safeKey(rawId);
-      window.sabaqPresence(cleanUid, String(user.name || "متسابق").trim(), Number(user.score || user.points || 0), Number(user.streak || 0));
-      const authId = auth.currentUser?.uid || user.authUid;
-      if (authId && user.stateSnapshot) update(ref(db, `userStates/${authId}`), { ...user.stateSnapshot, profileUid: cleanUid }).catch(() => {});
-    };
-
-    window.sabaqSendChallenge = function(toUid, fromUid, fromName) {
-      const targetKey = safeKey(toUid), senderKey = safeKey(fromUid); if (!targetKey || !senderKey) return;
-      const challengeRef = ref(db, `challenges/${targetKey}`);
-      set(challengeRef, { fromUid: senderKey, fromName: String(fromName || "منافس"), status: "pending", updatedAt: serverTimestamp() }).catch(() => {});
-      onDisconnect(challengeRef).remove().catch(() => {});
-    };
-    window.sabaqRespondChallenge = function(ownerUid, status) {
-      const ownerKey = safeKey(ownerUid); if (!ownerKey) return;
-      const challengeRef = ref(db, `challenges/${ownerKey}`);
-      if (status === "rejected" || status === "cancelled" || status === "clear") remove(challengeRef).catch(() => {});
-      else update(challengeRef, { status, updatedAt: serverTimestamp() }).catch(() => {});
-    };
-    window.sabaqWatchChallenges = function(myUid, onIncoming, onOutgoing) {
-      const myKey = safeKey(myUid); if (!myKey) return;
-      onValue(ref(db, `challenges/${myKey}`), (snap) => { const val = snap.val(); if (val && val.status === "pending" && typeof onIncoming === "function") onIncoming({ ...val, ownerUid: myKey }); });
-      onValue(ref(db, "challenges"), (snap) => { const all = snap.val() || {}; Object.entries(all).forEach(([targetUid, item]) => { if (item && item.fromUid === myKey && typeof onOutgoing === "function") onOutgoing({ ...item, targetUid }); }); });
-    };
-    window.sabaqCreateOrJoinMatch = async function(matchId, p1Uid, p2Uid, questions) {
-      const cleanId = safeKey(matchId); if (!cleanId) return;
-      await update(ref(db, `matches/${cleanId}`), { matchId: cleanId, players: { [safeKey(p1Uid)]: true, [safeKey(p2Uid)]: true }, questions: Array.isArray(questions) ? questions : [], status: "active", updatedAt: serverTimestamp() }).catch(() => {});
-    };
-    window.sabaqSubmitMatchScore = async function(matchId, uid, score, finished = false) {
-      const cleanId = safeKey(matchId), cleanUid = safeKey(uid); if (!cleanId || !cleanUid) return;
-      await update(ref(db, `matches/${cleanId}/scores/${cleanUid}`), { score: Number(score) || 0, finished: Boolean(finished), updatedAt: serverTimestamp() }).catch(() => {});
-    };
-    window.sabaqWatchMatch = function(matchId, callback) {
-      const cleanId = safeKey(matchId); if (!cleanId || typeof callback !== "function") return;
-      onValue(ref(db, `matches/${cleanId}`), (snap) => callback(snap.val() || null));
-    };
+    window.sabaqPresence = function(uid, name, score = 0, streak = 0) { const cleanUid = safeKey(uid); if (!cleanUid) return; const userRef = ref(db, `users/${cleanUid}`); onValue(ref(db, ".info/connected"), (snap) => { if (snap.val() === true) { onDisconnect(userRef).update({ online: false, busyWith: "", lastSeen: serverTimestamp() }); update(userRef, { name: name || "مستخدم", score: Number(score) || 0, streak: Number(streak) || 0, online: true, lastSeen: serverTimestamp() }).catch(() => {}); } }); };
+    window.sabaqSetBusy = function(uid, busyWith = "") { const cleanUid = safeKey(uid); if (!cleanUid) return; update(ref(db, `users/${cleanUid}`), { busyWith: busyWith || "", lastSeen: serverTimestamp() }).catch(() => {}); };
+    window.watchLeaderboard = function(callback) { onValue(ref(db, "users"), (snap) => { const data = snap.val() || {}, merged = new Map(); for (const [id, v] of Object.entries(data)) { const key = String(id || "").trim().toLowerCase(); if (!key) continue; const item = { id, ...(v || {}) }, existing = merged.get(key); if (!existing) merged.set(key, item); else merged.set(key, { ...existing, ...item, score: Math.max(Number(existing.score) || 0, Number(item.score) || 0), streak: Math.max(Number(existing.streak) || 0, Number(item.streak) || 0), online: Boolean(existing.online || item.online) }); } callback(Array.from(merged.values()).sort((a, b) => (b.score || 0) - (a.score || 0))); }); };
+    window.sabaqRetryLeaderboardSync = function() { const timeout = setTimeout(() => { if (!Array.isArray(window.remoteLeaderboardUsers) || !window.remoteLeaderboardUsers.length) { networkSyncState.status = "slow"; if (typeof window.renderLeaderboard === "function") window.renderLeaderboard(); } }, 4000); onValue(ref(db, "users"), (snap) => { clearTimeout(timeout); const data = snap.val() || {}, list = Object.entries(data).map(([id, v]) => ({ id, ...(v || {}) })); window.remoteLeaderboardUsers = list.sort((a, b) => (b.score || 0) - (a.score || 0)); networkSyncState.lastRemoteSync = Date.now(); networkSyncState.status = "online"; if (typeof window.renderLeaderboard === "function") window.renderLeaderboard(); }, { onlyOnce: true }); };
+    window.sabaqSyncPrivateRoomScore = function(roomCode, uid, name, score) { const rKey = safeKey(roomCode), uKey = safeKey(uid); if (!rKey || !uKey) return; update(ref(db, `privateRooms/${rKey}/${uKey}`), { name: String(name || "متسابق").trim(), score: Number(score) || 0, updatedAt: serverTimestamp() }).catch(() => {}); };
+    onValue(ref(db, "privateRooms"), (snap) => { window.remotePrivateRoomScores = snap.val() || {}; if (typeof renderHomeLeadersBox === "function") renderHomeLeadersBox(); });
+    window.syncSabaqUser = function(user) { if (!user) return; const rawId = user.uid || user.email || user.id || user.name; if (!rawId) return; const cleanUid = safeKey(rawId); window.sabaqPresence(cleanUid, String(user.name || "متسابق").trim(), Number(user.score || user.points || 0), Number(user.streak || 0)); const authId = auth.currentUser?.uid || user.authUid; if (authId && user.stateSnapshot) update(ref(db, `userStates/${authId}`), { ...user.stateSnapshot, profileUid: cleanUid }).catch(() => {}); };
+    window.sabaqSendChallenge = function(toUid, fromUid, fromName) { const targetKey = safeKey(toUid), senderKey = safeKey(fromUid); if (!targetKey || !senderKey) return; const challengeRef = ref(db, `challenges/${targetKey}`); set(challengeRef, { fromUid: senderKey, fromName: String(fromName || "منافس"), status: "pending", updatedAt: serverTimestamp() }).catch(() => {}); onDisconnect(challengeRef).remove().catch(() => {}); };
+    window.sabaqRespondChallenge = function(ownerUid, status) { const ownerKey = safeKey(ownerUid); if (!ownerKey) return; const challengeRef = ref(db, `challenges/${ownerKey}`); if (status === "rejected" || status === "cancelled" || status === "clear") remove(challengeRef).catch(() => {}); else update(challengeRef, { status, updatedAt: serverTimestamp() }).catch(() => {}); };
+    window.sabaqWatchChallenges = function(myUid, onIncoming, onOutgoing) { const myKey = safeKey(myUid); if (!myKey) return; onValue(ref(db, `challenges/${myKey}`), (snap) => { const val = snap.val(); if (val && val.status === "pending" && typeof onIncoming === "function") onIncoming({ ...val, ownerUid: myKey }); }); onValue(ref(db, "challenges"), (snap) => { const all = snap.val() || {}; Object.entries(all).forEach(([targetUid, item]) => { if (item && item.fromUid === myKey && typeof onOutgoing === "function") onOutgoing({ ...item, targetUid }); }); }); };
+    window.sabaqCreateOrJoinMatch = async function(matchId, p1Uid, p2Uid, questions) { const cleanId = safeKey(matchId); if (!cleanId) return; await update(ref(db, `matches/${cleanId}`), { matchId: cleanId, players: { [safeKey(p1Uid)]: true, [safeKey(p2Uid)]: true }, questions: Array.isArray(questions) ? questions : [], status: "active", updatedAt: serverTimestamp() }).catch(() => {}); };
+    window.sabaqSubmitMatchScore = async function(matchId, uid, score, finished = false) { const cleanId = safeKey(matchId), cleanUid = safeKey(uid); if (!cleanId || !cleanUid) return; await update(ref(db, `matches/${cleanId}/scores/${cleanUid}`), { score: Number(score) || 0, finished: Boolean(finished), updatedAt: serverTimestamp() }).catch(() => {}); };
+    window.sabaqWatchMatch = function(matchId, callback) { const cleanId = safeKey(matchId); if (!cleanId || typeof callback !== "function") return; onValue(ref(db, `matches/${cleanId}`), (snap) => callback(snap.val() || null)); };
 
     function bindRemoteLeaderboard() {
       if (typeof window.watchLeaderboard !== "function") { setTimeout(bindRemoteLeaderboard, 300); return; }
       startLeaderboardSyncWatch();
-      window.watchLeaderboard((rows) => {
-        clearTimeout(networkSyncState.timerId);
-        networkSyncState.lastRemoteSync = Date.now();
-        networkSyncState.status = "online";
-        window.remoteLeaderboardUsers = Array.isArray(rows) ? rows : [];
-        if (typeof window.renderLeaderboard === "function") window.renderLeaderboard();
-      });
+      window.watchLeaderboard((rows) => { clearTimeout(networkSyncState.timerId); networkSyncState.lastRemoteSync = Date.now(); networkSyncState.status = "online"; window.remoteLeaderboardUsers = Array.isArray(rows) ? rows : []; if (typeof window.renderLeaderboard === "function") window.renderLeaderboard(); });
     }
     bindRemoteLeaderboard();
-
-    setTimeout(() => {
-      const u = window.state || {};
-      if (u.uid && typeof u.name === "string" && u.name.trim().length >= 2) window.sabaqPresence(u.uid, u.name, Number(u.points || 0), Number(u.streak || 0));
-      if (typeof window.bindFirebaseChallengesIfReady === "function") window.bindFirebaseChallengesIfReady();
-    }, 600);
+    setTimeout(() => { const u = window.state || {}; if (u.uid && typeof u.name === "string" && u.name.trim().length >= 2) window.sabaqPresence(u.uid, u.name, Number(u.points || 0), Number(u.streak || 0)); if (typeof window.bindFirebaseChallengesIfReady === "function") window.bindFirebaseChallengesIfReady(); }, 600);
   </script>
 </body>
 </html>
-
-```
