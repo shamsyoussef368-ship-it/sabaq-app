@@ -1165,13 +1165,13 @@ function acceptChallengeForTest() {
   pendingChallenge.status = "accepted";
   startQuiz();
 }
-    function escapeHtmlAttr(val) {
+  function escapeHtmlAttr(val) {
   return String(val ?? "")
-    .replace(/&/g, "&")
-    .replace(/"/g, """)
-    .replace(/'/g, "'")
-    .replace(/</g, "<")
-    .replace(/>/g, ">");
+    .split("&").join("&amp;")
+    .split('"').join("&quot;")
+    .split("'").join("&#39;")
+    .split("<").join("&lt;")
+    .split(">").join("&gt;");
 }
 
 function challengeOpponentNow(uid) {
