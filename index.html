@@ -1686,14 +1686,22 @@ setTimeout(() => {
     window.sabaqPresence(safeUid, displayName, score);
   }
 };
+ window.remoteLeaderboardUsers = Array.isArray(window.remoteLeaderboardUsers)
+  ? window.remoteLeaderboardUsers
+  : [];
+
 function bindRemoteLeaderboard() {
   if (typeof window.watchLeaderboard !== "function") {
     setTimeout(bindRemoteLeaderboard, 300);
     return;
   }
   window.watchLeaderboard((rows) => {
-    remoteLeaderboardUsers = Array.isArray(rows) ? rows : [];
-    if (typeof renderLeaderboard === "function") renderLeaderboard();
+    const list = Array.isArray(rows) ? rows : [];
+    window.remoteLeaderboardUsers = list;
+    globalThis.remoteLeaderboardUsers = list;
+    if (typeof window.renderLeaderboard === "function") {
+      window.renderLeaderboard();
+    }
   });
 }
 bindRemoteLeaderboard();
