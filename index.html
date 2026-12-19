@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -34,7 +34,7 @@
       --pattern-color: rgba(245, 215, 110, 0.045);
       --pattern-gold: rgba(25, 135, 84, 0.055);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     html, body {
       width: 100%;
       overflow-x: hidden;
@@ -97,9 +97,8 @@
     body.bg-sabaq-only .bg-mosque-silhouette { display: none; }
     body.bg-sabaq-only .bg-wm-item .mosque-ico { opacity: 0.55; }
     body.bg-clean .bg-watermark, body.bg-clean .bg-mosque-silhouette { display: none; }
-    .app-shell { position: relative; z-index: 1; }
 
-    .app-shell { display: flex; width: 100%; min-height: 100vh; }
+    .app-shell { position: relative; z-index: 1; display: flex; width: 100%; min-height: 100vh; }
 
     /* Sidebar */
     .sidebar {
@@ -194,70 +193,26 @@
       margin: 12px 0;
       box-shadow: inset 0 0 0 4px rgba(201, 162, 39, .18);
     }
-    body.dark .mushaf-frame {
-      background: #14201a;
-      color: #eef5f0;
-    }
+    body.dark .mushaf-frame { background: #14201a; color: #eef5f0; }
     .mushaf-header {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
-      font-weight: 700;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; font-weight: 700;
     }
-    .mushaf-text {
-      font-family: 'Amiri', serif;
-      font-size: 26px;
-      line-height: 2.35;
-      text-align: justify;
-    }
+    .mushaf-text { font-family: 'Amiri', serif; font-size: 26px; line-height: 2.35; text-align: justify; }
     .ayah-num {
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 28px; height: 28px; padding: 0 6px; margin: 0 3px;
       border-radius: 50%; border: 1px solid var(--gold); color: var(--primary);
-      font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 800;
-      background: var(--gold-soft);
+      font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 800; background: var(--gold-soft);
     }
-    .page-img-box {
-      margin-top: 12px; text-align: center;
-    }
-    .page-img-box img {
-      max-width: 100%; border-radius: 12px; border: 1px solid var(--border);
-    }
+    .page-img-box { margin-top: 12px; text-align: center; }
+    .page-img-box img { max-width: 100%; border-radius: 12px; border: 1px solid var(--border); }
 
-    .dhikr-item {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-    .dhikr-item .ar {
-      font-family: 'Amiri', serif;
-      font-size: 20px;
-      line-height: 1.9;
-      color: var(--text);
-    }
-    .dhikr-item .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .tasbih-phrase {
-      text-align: center;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .tasbih-phrase .ar {
-      font-family: 'Amiri', serif;
-      font-size: 25px;
-      font-weight: 700;
-      color: var(--primary);
-    }
+    .dhikr-item { border: 1px solid var(--border); background: var(--bg); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+    .dhikr-item .ar { font-family: 'Amiri', serif; font-size: 20px; line-height: 1.9; color: var(--text); }
+    .dhikr-item .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 12px; color: var(--muted); }
+    .tasbih-phrase { text-align: center; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .tasbih-phrase .ar { font-family: 'Amiri', serif; font-size: 25px; font-weight: 700; color: var(--primary); }
     body.dark .tasbih-phrase .ar { color: #f5d76e; }
 
     .tasbih-circle {
@@ -290,8 +245,7 @@
     .status-badge {
       display: inline-flex; align-items: center; gap: 5px;
       font-size: 11px; font-weight: 700; color: #0f7a4a;
-      background: rgba(25, 195, 125, 0.14);
-      padding: 2px 8px; border-radius: 999px;
+      background: rgba(25, 195, 125, 0.14); padding: 2px 8px; border-radius: 999px;
     }
     body.dark .status-badge { color: #5ce6a5; }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #19c37d; display: inline-block; }
@@ -307,15 +261,21 @@
       background: var(--primary); color: #f5d76e; font-weight: 800; font-size: 13px;
       padding: 6px 10px; border-radius: 999px; border: 1px solid var(--gold);
     }
-    .opponent-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 12px;
-      background: var(--bg); margin-bottom: 8px; cursor: pointer; transition: .2s;
-    }
-    .opponent-card:hover, .opponent-card.selected {
-      border-color: var(--gold); background: var(--gold-soft);
-    }
     .leader-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    /* Incoming Challenge Banner */
+    .incoming-box {
+      border: 1.5px solid var(--gold);
+      background: var(--gold-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     /* Non-blocking Toast */
     .toast-wrap {
@@ -363,18 +323,18 @@
     <div class="modal">
       <h2 style="color:var(--primary);text-align:center;">تسجيل الدخول إلى «سَبْق»</h2>
       <p class="muted" style="text-align:center;margin:6px 0 14px;">إدخال الاسم إلزامي للبدء؛ «سَبْق» أمانة أمام الله.</p>
-      <label>اسمك (إلزامي)</label>
+      <label for="ob-name">اسمك (إلزامي)</label>
       <input id="ob-name" type="text" required autocomplete="name" />
       <p id="ob-error" style="color:var(--danger);font-size:13px;font-weight:700;margin:-6px 0 10px;" class="hidden"></p>
-      <label>البريد الإلكتروني (اختياري — لا يظهر للآخرين)</label>
+      <label for="ob-email">البريد الإلكتروني (اختياري — لا يظهر للآخرين)</label>
       <input id="ob-email" type="email" placeholder="example@gmail.com" autocomplete="email" />
-      <label>طريقة التنافس</label>
+      <label for="ob-room-type">طريقة التنافس</label>
       <select id="ob-room-type">
         <option value="public">اللوحة العامة</option>
         <option value="private">غرفة خاصة بكود</option>
       </select>
       <input id="ob-room-code" class="hidden" type="text" placeholder="أدخل كود الغرفة" />
-      <button class="btn" style="width:100%;" onclick="completeOnboarding()">دخول وحفظ الحساب ✨</button>
+      <button id="ob-submit-btn" class="btn" style="width:100%;" type="button">دخول وحفظ الحساب ✨</button>
     </div>
   </div>
 
@@ -542,8 +502,8 @@
       <section id="page-charity" class="page">
         <div class="grid">
           <div class="card">
-            <h2>💛 سجل الصدقات اليومية (بننظام الخفاء)</h2>
-            <p class="muted" style="margin-bottom:10px;">الأصل في الصدقة الإخلاص والسر؛ التسجيل هنا لتشجيعك فقط (حد أقصى مرة واحدة لكل نوع يومياً).</p>
+            <h2>💛 سجل الصدقات اليومية (بنظام الخفاء)</h2>
+            <p class="muted" style="margin-bottom:10px;">الأصل في الصدقة الإخلاص والسر؛ التسجيل هنا لتشجيعك فقط.</p>
             <div style="display:flex;flex-direction:column;gap:8px;">
               <button class="btn btn-outline" onclick="logCharity('money', 10)">صدقة مالية (+10 نقاط)</button>
               <button class="btn btn-outline" onclick="logCharity('food', 15)">إطعام مسكين / سقيا ماء (+15 نقطة)</button>
@@ -563,20 +523,20 @@
 
       <!-- 6. القبلة -->
       <section id="page-qibla" class="page">
-  <div class="card" style="text-align:center;">
-    <h2>🧭 اتجاه القبلة</h2>
-    <div id="qibla-compass" style="width:180px;height:180px;margin:14px auto;border-radius:50%;border:3px solid var(--gold);position:relative;display:flex;align-items:center;justify-content:center;background:rgba(212,175,55,0.06);">
-      <span style="position:absolute;top:6px;font-size:12px;font-weight:700;">ش</span>
-      <div id="qibla-arrow" style="font-size:46px;line-height:1;transition:transform 0.18s ease-out;transform:rotate(136deg);">➤</div>
-    </div>
-    <p id="qibla-deg" style="font-size:22px;font-weight:800;color:var(--primary);">136° جنوب شرق (القاهرة / مصر)</p>
-    <p id="qibla-status" class="muted" style="margin-top:6px;">استخدم زر التحديد لحساب الاتجاه الدقيق حسب موقعك الحالي.</p>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
-      <button class="btn" onclick="locateQibla()">📍 تحديد موقعي</button>
-      <button class="btn btn-gold" onclick="enableQiblaCompass()">🧭 تفعيل البوصلة الحية</button>
-    </div>
-  </div>
-</section>
+        <div class="card" style="text-align:center;">
+          <h2>🧭 اتجاه القبلة</h2>
+          <div id="qibla-compass" style="width:180px;height:180px;margin:14px auto;border-radius:50%;border:3px solid var(--gold);position:relative;display:flex;align-items:center;justify-content:center;background:rgba(212,175,55,0.06);">
+            <span style="position:absolute;top:6px;font-size:12px;font-weight:700;">ش</span>
+            <div id="qibla-arrow" style="font-size:46px;line-height:1;transition:transform 0.18s ease-out;transform:rotate(46deg);">➤</div>
+          </div>
+          <p id="qibla-deg" style="font-size:22px;font-weight:800;color:var(--primary);">136° جنوب شرق (القاهرة / مصر)</p>
+          <p id="qibla-status" class="muted" style="margin-top:6px;">استخدم زر التحديد لحساب الاتجاه الدقيق حسب موقعك الحالي.</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn" onclick="locateQibla()">📍 تحديد موقعي</button>
+            <button class="btn btn-gold" onclick="enableQiblaCompass()">🧭 تفعيل البوصلة الحية</button>
+          </div>
+        </div>
+      </section>
 
       <!-- 7. المتصدرون والتحدي -->
       <section id="page-leaders" class="page">
@@ -588,6 +548,7 @@
           </div>
           <div class="card">
             <h2>⚔️ تحدي الأسئلة (مواجهة ثنائية)</h2>
+            <div id="incoming-challenge-area"></div>
             <div id="quiz-area"></div>
           </div>
         </div>
@@ -641,10 +602,10 @@
           <div class="card">
             <h3>🤝 قسم الأمانة وقواعد الجائزة</h3>
             <p class="muted" style="line-height:1.8;">
-              • «سَبْق» أداة عون على الطاعة لا رقيب؛ النقطة أمانة أمام الله.<br />
-              • الفرض في وقته = +1 نقطة | القضاء = +0.5 نقطة.<br />
-              • الصدقة لها سقف يومي لضمان عدالة التنافس.<br />
-              • تتم مراجعة السجل من المشرف قبل توزيع جائزة الـ 500 جنيه ليلة رمضان.
+              - «سَبْق» أداة عون على الطاعة لا رقيب؛ النقطة أمانة أمام الله.<br />
+              - الفرض في وقته = +1 نقطة | القضاء = +0.5 نقطة.<br />
+              - الصدقة لها سقف يومي لضمان عدالة التنافس.<br />
+              - تتم مراجعة السجل من المشرف قبل توزيع جائزة الـ 500 جنيه ليلة رمضان.
             </p>
             <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);text-align:center;direction:ltr;">
               <span class="muted" style="font-size:12px;letter-spacing:.3px;">Developed by <strong style="color:var(--primary);">Youssef Mohamed</strong></span>
@@ -676,11 +637,17 @@
     const DEFAULT_TIMES = { Fajr: "05:13", Dhuhr: "12:04", Asr: "14:55", Maghrib: "17:08", Isha: "18:28" };
     const PRAYER_NAMES = { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
 
+    window.remoteLeaderboardUsers = Array.isArray(window.remoteLeaderboardUsers) ? window.remoteLeaderboardUsers : [];
     let state = loadState();
+    window.state = state;
     let prayerTimes = { ...DEFAULT_TIMES };
     let quizSession = null;
     let surahsList = [];
     let showPageImage = false;
+    let selectedOpponentId = null;
+    let pendingChallenge = null;
+    let incomingChallenge = null;
+    let challengesBoundUid = "";
 
     function todayKey() {
       const d = new Date();
@@ -693,14 +660,14 @@
         uid: "SBQ-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
         name: "",
         email: "",
-        room: "public",
+        room: "اللوحة العامة",
         points: 0,
         streak: 0,
         hijriOffset: 0,
         dark: false,
         lastSurah: 1,
         lastDay: todayKey(),
-        daily: { prayers: {}, quran: false, dhikr: false, charity: {} },
+        daily: { prayers: {}, quran: false, dhikr: false, charity: {}, counts: {} },
         updatedAt: Date.now()
       };
       if (!raw) return base;
@@ -708,14 +675,24 @@
         const parsed = { ...base, ...JSON.parse(raw) };
         if (parsed.lastDay !== todayKey()) {
           parsed.lastDay = todayKey();
-          parsed.daily = { prayers: {}, quran: false, dhikr: false, charity: {} };
+          parsed.daily = { prayers: {}, quran: false, dhikr: false, charity: {}, counts: {} };
         }
         const blocked = ["زائر", "guest", "متسابق سَبْق", "متسابق سبق", "مسابق سبق", "مسابق سَبْق"];
         if (typeof parsed.name === "string" && blocked.includes(parsed.name.trim().toLowerCase())) {
           parsed.name = "";
         }
         return parsed;
-      } catch { return base; }
+      } catch {
+        return base;
+      }
+    }
+
+    function hasValidName() {
+      if (typeof state.name !== "string") return false;
+      const n = state.name.trim();
+      if (n.length < 2) return false;
+      const blocked = ["زائر", "guest", "متسابق سَبْق", "متسابق سبق", "مسابق سبق", "مسابق سَبْق"];
+      return !blocked.includes(n.toLowerCase());
     }
 
     function syncRegisteredUser() {
@@ -737,24 +714,59 @@
       localStorage.setItem(USERS_KEY, JSON.stringify(users));
     }
 
+    function bindFirebaseChallengesIfReady() {
+      if (!hasValidName() || !state.uid) return;
+      if (typeof window.sabaqWatchChallenges !== "function") return;
+      if (challengesBoundUid === state.uid) return;
+      challengesBoundUid = state.uid;
+
+      window.sabaqWatchChallenges(
+        state.uid,
+        (inc) => {
+          incomingChallenge = inc;
+          renderIncomingChallenge();
+          showToast(`⚔️ تحدٍ وارد من ${inc.fromName || "منافس"}`);
+        },
+        (out) => {
+          if (!pendingChallenge) return;
+          if (out.status === "accepted" && pendingChallenge.status !== "accepted") {
+            pendingChallenge.status = "accepted";
+            showToast("تم قبول التحدي! جاري بدء المواجهة...");
+            startQuiz();
+          } else if (out.status === "rejected") {
+            pendingChallenge = null;
+            if (typeof window.sabaqSetBusy === "function") {
+              window.sabaqSetBusy(state.uid, "");
+              if (out.targetUid) window.sabaqSetBusy(out.targetUid, "");
+            }
+            showToast("تم رفض طلب التحدي.");
+            renderChallengeLobby();
+          }
+        }
+      );
+    }
+
     function saveState() {
       state.updatedAt = Date.now();
+      window.state = state;
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
       syncRegisteredUser();
-      if (typeof window.syncSabaqUser === "function" && state && state.uid) {
-  window.syncSabaqUser({
-    uid: state.uid,
-    name: state.name || state.email || "متسابق",
-    score: Number(state.points ?? state.score ?? 0)
-  });
-}
+      if (typeof window.syncSabaqUser === "function" && state && state.uid && hasValidName()) {
+        window.syncSabaqUser({
+          uid: state.uid,
+          name: state.name || state.email || "متسابق",
+          score: Number(state.points ?? state.score ?? 0)
+        });
+      }
+      bindFirebaseChallengesIfReady();
       renderHeaderAndSummary();
       renderLeaderboard();
     }
 
     function switchPage(id) {
       document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
-      document.getElementById("page-" + id).classList.add("active");
+      const target = document.getElementById("page-" + id);
+      if (target) target.classList.add("active");
       document.querySelectorAll(".nav-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.page === id);
       });
@@ -762,14 +774,6 @@
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchPage(btn.dataset.page));
     });
-
-    function hasValidName() {
-      if (typeof state.name !== "string") return false;
-      const n = state.name.trim();
-      if (n.length < 2) return false;
-      const blocked = ["زائر", "guest", "متسابق سَبْق", "متسابق سبق", "مسابق سبق", "مسابق سَبْق"];
-      return !blocked.includes(n.toLowerCase());
-    }
 
     function enforceAuthGate() {
       const gate = document.getElementById("auth-gate");
@@ -816,7 +820,10 @@
       state.room = type === "private" && code ? code : "اللوحة العامة";
       saveState();
       enforceAuthGate();
+      showToast(`أهلاً بك يا ${state.name}`);
     }
+    window.completeOnboarding = completeOnboarding;
+    document.getElementById("ob-submit-btn").addEventListener("click", completeOnboarding);
 
     function updateClockAndDates() {
       const now = new Date();
@@ -912,7 +919,7 @@
       }, () => { status.textContent = "تم رفض إذن الموقع؛ يتم استخدام مواقيت القاهرة."; });
     }
 
-    // Quran Reader (114 Surahs + Page Images)
+    // Quran Reader
     async function initQuran() {
       const sel = document.getElementById("surah-select");
       try {
@@ -977,7 +984,7 @@
       document.getElementById("khatmah-result").textContent = `تحتاج قراءة ${perDay} صفحة يومياً (≈ ${Math.ceil(perDay / 5)} صفحات بعد كل صلاة).`;
     }
 
-    // Dhikr, Charity, Qibla
+    // Dhikr & Charity
     const TASBIH_PHRASES = [
       "سُبْحَانَ اللَّهِ",
       "الْحَمْدُ لِلَّهِ",
@@ -1011,11 +1018,9 @@
       state.tasbih = state.tasbih || { count: 0, phraseIdx: 0, cycles: 0 };
       const countEl = document.getElementById("tasbih-count");
       const phraseEl = document.getElementById("tasbih-phrase-ar");
-      const cyclesEl = document.getElementById("tasbih-cycles");
       const roundsEl = document.getElementById("tasbih-rounds-label");
       if (countEl) countEl.textContent = state.tasbih.count;
       if (phraseEl) phraseEl.textContent = TASBIH_PHRASES[state.tasbih.phraseIdx % TASBIH_PHRASES.length];
-      if (cyclesEl) cyclesEl.textContent = state.tasbih.cycles;
       if (roundsEl) {
         const roundNum = (state.tasbih.cycles || 0) + 1;
         roundsEl.innerHTML = `الدورة ${roundNum} • كل 33 تسبيحة = +1 نقطة (الدورات المكتملة: <strong id="tasbih-cycles">${state.tasbih.cycles}</strong>)`;
@@ -1092,19 +1097,6 @@
       const val = Number(document.getElementById("zakat-input").value) || 0;
       document.getElementById("zakat-output").textContent = val > 0 ? `قيمة الزكاة التقديرية (2.5%): ${(val * 0.025).toLocaleString("ar-EG")} ج.م` : "أدخل مبلغاً صحيحاً.";
     }
-    function locateQibla() {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition((pos) => {
-        const lat = pos.coords.latitude * Math.PI / 180;
-        const lon = pos.coords.longitude * Math.PI / 180;
-        const kLat = 21.4225 * Math.PI / 180;
-        const kLon = 39.8262 * Math.PI / 180;
-        const y = Math.sin(kLon - lon) * Math.cos(kLat);
-        const x = Math.cos(lat) * Math.sin(kLat) - Math.sin(lat) * Math.cos(kLat) * Math.cos(kLon - lon);
-        const brng = ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
-        document.getElementById("qibla-deg").textContent = `${brng.toFixed(1)}° باتجاه مكة المكرمة`;
-      });
-    }
 
     // Avatar Helpers
     function renderAvatarHTML(name, avatarData, sizeClass = "") {
@@ -1135,162 +1127,197 @@
       showToast("تم حذف الصورة الشخصية");
     }
 
-    // Challenge Lobby (requires an opponent!)
-    let selectedOpponentId = null;
-    let pendingChallenge = null; // { opponentId, opponentName, status: "waiting" | "accepted" }
-
+    // Challenge Lobby (DOM + addEventListener — safe against quotes/IDs)
     function getRealUsers() {
       try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch { return []; }
     }
     function getOpponents() {
-  const source = (typeof remoteLeaderboardUsers !== "undefined" && remoteLeaderboardUsers.length)
-    ? remoteLeaderboardUsers
-    : getRealUsers();
-  return source.filter((u) => (u.uid || u.id) !== state.uid);
-}
-    function selectOpponent(uid) {
-      selectedOpponentId = uid;
-      renderChallengeLobby();
+      const remote = Array.isArray(window.remoteLeaderboardUsers) ? window.remoteLeaderboardUsers : [];
+      const source = remote.length ? remote : getRealUsers();
+      const myKey = String(state.uid || "").trim().toLowerCase();
+      return source.filter((u) => String(u.uid || u.id || "").trim().toLowerCase() !== myKey);
     }
     function cancelChallengeWait() {
-  pendingChallenge = null;
-  if (typeof window.sabaqSetBusy === "function" && state?.uid) {
-    window.sabaqSetBusy(state.uid, "");
-  }
-  renderChallengeLobby();
-}
-
-function acceptChallengeForTest() {
-  if (!pendingChallenge) return;
-  pendingChallenge.status = "accepted";
-  startQuiz();
-}
-  function escapeHtmlAttr(val) {
-  return String(val ?? "")
-    .split("&").join("&amp;")
-    .split('"').join("&quot;")
-    .split("'").join("&#39;")
-    .split("<").join("&lt;")
-    .split(">").join("&gt;");
-}
-
-function challengeOpponentNow(uid) {
-  const opponents = getOpponents();
-  const opp = opponents.find((o) => String(o.uid || o.id) === String(uid));
-  if (!opp) return;
-
-  const oppId = opp.uid || opp.id;
-  const oppName = opp.name || opp.displayName || "منافس";
-
-  if (pendingChallenge && String(pendingChallenge.opponentId) === String(oppId)) {
-    cancelChallengeWait();
-    return;
-  }
-
-  selectedOpponentId = oppId;
-  pendingChallenge = { opponentId: oppId, opponentName: oppName, status: "waiting" };
-
-  if (typeof window.sabaqSetBusy === "function" && state?.uid) {
-    window.sabaqSetBusy(state.uid, oppId);
-    window.sabaqSetBusy(oppId, state.uid);
-  }
-  if (typeof window.sabaqSendChallenge === "function" && state?.uid) {
-    window.sabaqSendChallenge(oppId, state.uid, state.name || state.displayName || "منافس");
-  }
-  renderChallengeLobby();
-}
-
-function renderChallengeLobby() {
-  const area = document.getElementById("quiz-area");
-  if (!area) return;
-  if (quizSession) { renderQuizQuestion(); return; }
-
-  const opponents = getOpponents();
-  if (!opponents.length) {
-    area.innerHTML = `
-      <div style="text-align:center;padding:18px 12px;border:1.5px dashed var(--gold);border-radius:14px;background:var(--gold-soft);">
-        <div style="font-size:34px;margin-bottom:6px;">🤝</div>
-        <h3 style="margin-bottom:6px;">لا يوجد منافس متاح الآن</h3>
-        <p class="muted" style="line-height:1.7;margin-bottom:10px;">
-          لا يمكن بدء التحدي بمفردك؛ يجب أن يكون هناك متسابق آخر مسجّل أمامك لبدء المواجهة.
-        </p>
-        <button class="btn disabled">ابدأ التحدي (بانتظار منافس)</button>
-      </div>`;
-    return;
-  }
-
-  const rowsHtml = opponents.map((opp) => {
-    const oppId = String(opp.uid || opp.id || "");
-    const oppName = opp.name || opp.displayName || "منافس";
-    const points = Number(opp.points ?? opp.score ?? 0);
-    const isOnline = Boolean(opp.online);
-    const isBusy = Boolean(opp.busyWith);
-    const isWaitingMe = pendingChallenge && String(pendingChallenge.opponentId) === oppId;
-    const safeUid = escapeHtmlAttr(oppId);
-    const safeName = escapeHtmlAttr(oppName);
-
-    let btnHtml = `<button class="btn" onclick="challengeOpponentNow('${safeUid}')">⚔️ طلب تحدي</button>`;
-    if (isWaitingMe) {
-      btnHtml = `<button class="btn btn-gold" onclick="challengeOpponentNow('${safeUid}')">⏳ إلغاء الطلب</button>`;
-    } else if (isBusy) {
-      btnHtml = `<button class="btn disabled" disabled>في تحدي الآن</button>`;
+      const oppId = pendingChallenge?.opponentId;
+      pendingChallenge = null;
+      if (typeof window.sabaqSetBusy === "function" && state?.uid) {
+        window.sabaqSetBusy(state.uid, "");
+        if (oppId) window.sabaqSetBusy(oppId, "");
+      }
+      if (typeof window.sabaqRespondChallenge === "function" && oppId) {
+        window.sabaqRespondChallenge(oppId, "cancelled");
+      }
+      renderChallengeLobby();
     }
 
-    return `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border,rgba(0,0,0,0.12));border-radius:12px;margin-bottom:10px;background:var(--card-bg,#fff);">
-        <div style="display:flex;flex-direction:column;gap:4px;">
-          <strong style="font-size:15px;">${safeName}</strong>
-          <span class="muted" style="font-size:12px;">
-            ${isOnline ? "🟢 أون لاين" : "⚪ غير متصل"} • ${points} نقطة
-          </span>
-        </div>
-        <div>${btnHtml}</div>
-      </div>`;
-  }).join("");
+    function renderIncomingChallenge() {
+      const box = document.getElementById("incoming-challenge-area");
+      if (!box) return;
+      box.innerHTML = "";
+      if (!incomingChallenge) return;
 
-  area.innerHTML = `
-    <div>
-      <p class="muted" style="margin-bottom:10px;">اختر منافسك واضغط «طلب تحدي» بجانب اسمه مباشرة.</p>
-      ${rowsHtml}
-    </div>`;
-}
+      const wrap = document.createElement("div");
+      wrap.className = "incoming-box";
+
+      const txt = document.createElement("div");
+      txt.innerHTML = `<strong>⚔️ طلب تحدٍ من ${incomingChallenge.fromName || "منافس"}</strong><div class="muted">هل تقبل المواجهة الآن؟</div>`;
+
+      const actions = document.createElement("div");
+      actions.style.display = "flex";
+      actions.style.gap = "8px";
+
+      const acceptBtn = document.createElement("button");
+      acceptBtn.className = "btn";
+      acceptBtn.textContent = "قبول";
+      acceptBtn.addEventListener("click", () => {
+        const opp = { uid: incomingChallenge.fromUid, name: incomingChallenge.fromName || "منافس", online: true };
+        if (typeof window.sabaqRespondChallenge === "function") {
+          window.sabaqRespondChallenge(state.uid, "accepted");
+        }
+        if (typeof window.sabaqSetBusy === "function" && state?.uid) {
+          window.sabaqSetBusy(state.uid, opp.uid);
+        }
+        incomingChallenge = null;
+        renderIncomingChallenge();
+        selectedOpponentId = opp.uid;
+        quizSession = { questions: SabaqQuizEngine.drawChallenge(5), idx: 0, score: 0, opponent: opp };
+        renderQuizQuestion();
+      });
+
+      const rejectBtn = document.createElement("button");
+      rejectBtn.className = "btn btn-outline";
+      rejectBtn.textContent = "رفض";
+      rejectBtn.addEventListener("click", () => {
+        if (typeof window.sabaqRespondChallenge === "function") {
+          window.sabaqRespondChallenge(state.uid, "rejected");
+        }
+        if (typeof window.sabaqSetBusy === "function" && state?.uid) {
+          window.sabaqSetBusy(state.uid, "");
+        }
+        incomingChallenge = null;
+        renderIncomingChallenge();
+      });
+
+      actions.append(acceptBtn, rejectBtn);
+      wrap.append(txt, actions);
+      box.appendChild(wrap);
+    }
+
+    function challengeOpponentNow(uid) {
+      if (!requireAuth()) return;
+      const opponents = getOpponents();
+      const opp = opponents.find((o) => String(o.uid || o.id) === String(uid));
+      if (!opp) return;
+
+      const oppId = opp.uid || opp.id;
+      const oppName = opp.name || opp.displayName || "منافس";
+
+      if (pendingChallenge && String(pendingChallenge.opponentId) === String(oppId)) {
+        cancelChallengeWait();
+        return;
+      }
+
+      selectedOpponentId = oppId;
+      pendingChallenge = { opponentId: oppId, opponentName: oppName, status: "waiting" };
+
+      if (typeof window.sabaqSetBusy === "function" && state?.uid) {
+        window.sabaqSetBusy(state.uid, oppId);
+        window.sabaqSetBusy(oppId, state.uid);
+      }
+      if (typeof window.sabaqSendChallenge === "function" && state?.uid) {
+        window.sabaqSendChallenge(oppId, state.uid, state.name || state.displayName || "منافس");
+      }
+      showToast(`تم إرسال طلب التحدي إلى ${oppName}`);
+      renderChallengeLobby();
+    }
+
+    function renderChallengeLobby() {
+      const area = document.getElementById("quiz-area");
+      if (!area) return;
+      if (quizSession) { renderQuizQuestion(); return; }
+
+      const opponents = getOpponents();
+      area.innerHTML = "";
+
+      if (!opponents.length) {
+        area.innerHTML = `
+          <div style="text-align:center;padding:18px 12px;border:1.5px dashed var(--gold);border-radius:14px;background:var(--gold-soft);">
+            <div style="font-size:34px;margin-bottom:6px;">🤝</div>
+            <h3 style="margin-bottom:6px;">لا يوجد منافس متاح الآن</h3>
+            <p class="muted" style="line-height:1.7;margin-bottom:10px;">
+              لا يمكن بدء التحدي بمفردك؛ يجب أن يكون هناك متسابق آخر مسجّل أمامك لبدء المواجهة.
+            </p>
+            <button class="btn" disabled>ابدأ التحدي (بانتظار منافس)</button>
+          </div>`;
+        return;
+      }
+
+      const intro = document.createElement("p");
+      intro.className = "muted";
+      intro.style.marginBottom = "10px";
+      intro.textContent = "اختر منافسك واضغط «طلب تحدي» بجانب اسمه مباشرة.";
+      area.appendChild(intro);
+
+      opponents.forEach((opp) => {
+        const oppId = String(opp.uid || opp.id || "");
+        const oppName = String(opp.name || opp.displayName || "منافس");
+        const points = Number(opp.points ?? opp.score ?? 0);
+        const isOnline = Boolean(opp.online);
+        const isBusy = Boolean(opp.busyWith) && String(opp.busyWith) !== String(state.uid);
+        const isWaitingMe = Boolean(pendingChallenge && String(pendingChallenge.opponentId) === oppId);
+
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--bg);";
+
+        const info = document.createElement("div");
+        info.style.cssText = "display:flex;flex-direction:column;gap:4px;min-width:0;";
+
+        const title = document.createElement("strong");
+        title.style.fontSize = "15px";
+        title.textContent = oppName;
+
+        const meta = document.createElement("span");
+        meta.className = "muted";
+        meta.style.fontSize = "12px";
+        meta.textContent = `${isOnline ? "🟢 أون لاين" : "⚪ غير متصل"} • ${points} نقطة`;
+
+        info.append(title, meta);
+
+        const btn = document.createElement("button");
+        if (isWaitingMe) {
+          btn.className = "btn btn-gold";
+          btn.textContent = "⏳ إلغاء الطلب";
+          btn.addEventListener("click", () => challengeOpponentNow(oppId));
+        } else if (isBusy) {
+          btn.className = "btn";
+          btn.disabled = true;
+          btn.textContent = "في تحدي الآن";
+        } else {
+          btn.className = "btn";
+          btn.textContent = "⚔️ طلب تحدي";
+          btn.addEventListener("click", () => challengeOpponentNow(oppId));
+        }
+
+        row.append(info, btn);
+        area.appendChild(row);
+      });
+    }
 
     // Quiz (Head-to-Head)
     function startQuiz() {
-  if (!requireAuth()) return;
-  const opponents = getOpponents();
-  if (!opponents.length) {
-    showToast("لا يمكن بدء التحدي بدون منافس");
-    renderChallengeLobby();
-    return;
-  }
-  const opp = opponents.find((o) => (o.uid || o.id) === selectedOpponentId) || opponents[0];
-  const oppId = opp.uid || opp.id;
-
-  if (opp.busyWith && opp.busyWith !== state.uid) {
-    showToast("هذا اللاعب مشغول في تحدي الآن");
-    renderChallengeLobby();
-    return;
-  }
-
-  if (!pendingChallenge || pendingChallenge.opponentId !== oppId || pendingChallenge.status !== "accepted") {
-    pendingChallenge = {
-      opponentId: oppId,
-      opponentName: opp.name || "منافس",
-      status: "waiting"
-    };
-    if (typeof window.sabaqSetBusy === "function" && state?.uid) {
-      window.sabaqSetBusy(state.uid, oppId);
+      if (!requireAuth()) return;
+      const opponents = getOpponents();
+      const opp = opponents.find((o) => String(o.uid || o.id) === String(selectedOpponentId))
+        || (pendingChallenge ? { uid: pendingChallenge.opponentId, name: pendingChallenge.opponentName, online: true } : opponents[0]);
+      if (!opp) {
+        showToast("لا يمكن بدء التحدي بدون منافس");
+        renderChallengeLobby();
+        return;
+      }
+      quizSession = { questions: SabaqQuizEngine.drawChallenge(5), idx: 0, score: 0, opponent: opp };
+      pendingChallenge = null;
+      renderQuizQuestion();
     }
-    showToast(`تم إرسال طلب التحدي إلى ${pendingChallenge.opponentName}...`);
-    renderChallengeLobby();
-    return;
-  }
-
-  quizSession = { questions: SabaqQuizEngine.drawChallenge(5), idx: 0, score: 0, opponent: opp };
-  pendingChallenge = null;
-  renderQuizQuestion();
-}
     function renderQuizQuestion() {
       const area = document.getElementById("quiz-area");
       if (!quizSession) { renderChallengeLobby(); return; }
@@ -1314,6 +1341,9 @@ function renderChallengeLobby() {
         const earned = quizSession.score;
         state.points = Number((state.points + earned).toFixed(1));
         quizSession = null;
+        if (typeof window.sabaqSetBusy === "function" && state?.uid) {
+          window.sabaqSetBusy(state.uid, "");
+        }
         saveState();
         area.innerHTML = `
           ${arenaHtml}
@@ -1341,11 +1371,13 @@ function renderChallengeLobby() {
       quizSession.idx += 1;
       renderQuizQuestion();
     }
-let remoteLeaderboardUsers = [];
-    // Leaderboard (ONLY real registered users, with Avatar + Online status)
+
+    // Leaderboard
     function renderLeaderboard() {
-      const users = remoteLeaderboardUsers.length ? remoteLeaderboardUsers : getRealUsers();
+      const remote = Array.isArray(window.remoteLeaderboardUsers) ? window.remoteLeaderboardUsers : [];
+      const users = remote.length ? remote : getRealUsers();
       const container = document.getElementById("leaderboard-list");
+      if (!container) return;
       if (!users.length) {
         container.innerHTML = `<p class="muted">لا يوجد متسابقون مسجلون بعد (0 نقطة).</p>`;
         renderChallengeLobby();
@@ -1353,7 +1385,7 @@ let remoteLeaderboardUsers = [];
       }
       const sorted = [...users].sort((a, b) => (Number(b.points ?? b.score ?? 0)) - (Number(a.points ?? a.score ?? 0)));
       container.innerHTML = sorted.map((u, i) => {
-        const isMe = (u.uid || u.id) === state.uid;
+        const isMe = String(u.uid || u.id || "").toLowerCase() === String(state.uid || "").toLowerCase();
         const isOnline = isMe ? (navigator.onLine !== false) : !!u.online;
         const statusHtml = isOnline
           ? `<span class="status-badge"><span class="status-dot"></span>أون لاين</span>`
@@ -1367,7 +1399,7 @@ let remoteLeaderboardUsers = [];
                 ${isOnline ? '<span class="online-dot"></span>' : ''}
               </span>
               <div>
-                <strong>${u.name}</strong> ${isMe ? '<span class="muted">(أنت)</span>' : ''}
+                <strong>${u.name || "متسابق"}</strong> ${isMe ? '<span class="muted">(أنت)</span>' : ''}
                 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px;">
                   ${statusHtml}
                   <span class="muted">${u.room || "اللوحة العامة"}</span>
@@ -1380,18 +1412,17 @@ let remoteLeaderboardUsers = [];
       }).join("");
       renderChallengeLobby();
     }
+    window.renderLeaderboard = renderLeaderboard;
 
     function updateActionButtons() {
       const counts = (state.daily && state.daily.counts) || {};
       const qBtn = document.querySelector('button[onclick="completeDailyQuran()"]');
       if (qBtn) {
-        qBtn.disabled = false;
         const c = counts.quran || 0;
         qBtn.textContent = c > 0 ? `✅ أتممت ورد اليوم (+1 نقطة) • ${c}×` : "✅ أتممت ورد اليوم (+1 نقطة)";
       }
       const dBtn = document.querySelector('button[onclick="completeDhikr()"]');
       if (dBtn) {
-        dBtn.disabled = false;
         const c = counts.dhikr || 0;
         dBtn.textContent = c > 0 ? `✅ أتممت أذكار اليوم (+1 نقطة) • ${c}×` : "✅ أتممت أذكار اليوم (+1 نقطة)";
       }
@@ -1399,7 +1430,6 @@ let remoteLeaderboardUsers = [];
       Object.keys(map).forEach((type) => {
         const btn = document.querySelector(`button[onclick="logCharity('${type}', ${map[type]})"]`);
         if (btn) {
-          btn.disabled = false;
           if (!btn.dataset.orig) btn.dataset.orig = btn.textContent;
           const c = counts[type] || 0;
           btn.textContent = c > 0 ? `${btn.dataset.orig} • ${c}×` : btn.dataset.orig;
@@ -1443,13 +1473,14 @@ let remoteLeaderboardUsers = [];
       a.click();
     }
     function resetDemo() {
-      state.daily = { prayers: {}, quran: false, dhikr: false, charity: {} };
+      state.daily = { prayers: {}, quran: false, dhikr: false, charity: {}, counts: {} };
       saveState();
       renderPrayers();
       showToast("تم تصفير سجل اليوم");
     }
     function logoutToNameGate() {
       state.name = "";
+      challengesBoundUid = "";
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
       document.getElementById("ob-name").value = "";
       enforceAuthGate();
@@ -1486,91 +1517,91 @@ let remoteLeaderboardUsers = [];
       saveState();
       showToast("تم تغيير نمط الخلفية");
     }
-let qiblaBearing = 136;
-let qiblaSmoothHeading = null;
-let qiblaListenerAttached = false;
 
-function computeQiblaBearing(lat, lon) {
-  const kaabaLat = (21.4225 * Math.PI) / 180;
-  const kaabaLon = (39.8262 * Math.PI) / 180;
-  const φ1 = (lat * Math.PI) / 180;
-  const Δλ = kaabaLon - (lon * Math.PI) / 180;
-  const y = Math.sin(Δλ) * Math.cos(kaabaLat);
-  const x = Math.cos(φ1) * Math.sin(kaabaLat) - Math.sin(φ1) * Math.cos(kaabaLat) * Math.cos(Δλ);
-  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
-}
+    // Qibla
+    let qiblaBearing = 136;
+    let qiblaSmoothHeading = null;
+    let qiblaListenerAttached = false;
 
-function updateQiblaUI(heading = null) {
-  const degEl = document.getElementById("qibla-deg");
-  const arrowEl = document.getElementById("qibla-arrow");
-  if (degEl) degEl.textContent = `${Math.round(qiblaBearing)}° اتجاه القبلة`;
-  if (!arrowEl) return;
-  const rot = heading === null ? qiblaBearing : (qiblaBearing - heading + 360) % 360;
-  arrowEl.style.transform = `rotate(${rot - 90}deg)`;
-}
+    function computeQiblaBearing(lat, lon) {
+      const kaabaLat = (21.4225 * Math.PI) / 180;
+      const kaabaLon = (39.8262 * Math.PI) / 180;
+      const φ1 = (lat * Math.PI) / 180;
+      const Δλ = kaabaLon - (lon * Math.PI) / 180;
+      const y = Math.sin(Δλ) * Math.cos(kaabaLat);
+      const x = Math.cos(φ1) * Math.sin(kaabaLat) - Math.sin(φ1) * Math.cos(kaabaLat) * Math.cos(Δλ);
+      return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+    }
 
-function locateQibla() {
-  const statusEl = document.getElementById("qibla-status");
-  if (!navigator.geolocation) {
-    if (statusEl) statusEl.textContent = "المتصفح لا يدعم تحديد الموقع، تم الإبقاء على الاتجاه الافتراضي.";
-    updateQiblaUI();
-    return;
-  }
-  if (statusEl) statusEl.textContent = "جاري تحديد موقعك...";
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      qiblaBearing = computeQiblaBearing(pos.coords.latitude, pos.coords.longitude);
-      if (statusEl) statusEl.textContent = "تم تحديث زاوية القبلة حسب موقعك الحالي.";
-      updateQiblaUI();
-    },
-    () => {
-      if (statusEl) statusEl.textContent = "تعذر الوصول للموقع، تم استخدام الاتجاه الافتراضي.";
-      updateQiblaUI();
-    },
-    { enableHighAccuracy: true, timeout: 8000 }
-  );
-}
+    function updateQiblaUI(heading = null) {
+      const degEl = document.getElementById("qibla-deg");
+      const arrowEl = document.getElementById("qibla-arrow");
+      if (degEl) degEl.textContent = `${Math.round(qiblaBearing)}° اتجاه القبلة`;
+      if (!arrowEl) return;
+      const rot = heading === null ? qiblaBearing : (qiblaBearing - heading + 360) % 360;
+      arrowEl.style.transform = `rotate(${rot - 90}deg)`;
+    }
 
-function handleQiblaOrientation(e) {
-  let heading = null;
-  if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
-    heading = e.webkitCompassHeading;
-  } else if (e.absolute && typeof e.alpha === "number") {
-    heading = (360 - e.alpha) % 360;
-  } else if (typeof e.alpha === "number") {
-    heading = (360 - e.alpha) % 360;
-  }
-  if (heading === null) return;
-
-  if (qiblaSmoothHeading === null) {
-    qiblaSmoothHeading = heading;
-  } else {
-    const diff = ((heading - qiblaSmoothHeading + 540) % 360) - 180;
-    qiblaSmoothHeading = (qiblaSmoothHeading + diff * 0.25 + 360) % 360;
-  }
-  updateQiblaUI(qiblaSmoothHeading);
-}
-
-async function enableQiblaCompass() {
-  const statusEl = document.getElementById("qibla-status");
-  try {
-    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-      const res = await DeviceOrientationEvent.requestPermission();
-      if (res !== "granted") {
-        if (statusEl) statusEl.textContent = "تم رفض إذن حساس البوصلة على الجهاز.";
+    function locateQibla() {
+      const statusEl = document.getElementById("qibla-status");
+      if (!navigator.geolocation) {
+        if (statusEl) statusEl.textContent = "المتصفح لا يدعم تحديد الموقع، تم الإبقاء على الاتجاه الافتراضي.";
+        updateQiblaUI();
         return;
       }
+      if (statusEl) statusEl.textContent = "جاري تحديد موقعك...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          qiblaBearing = computeQiblaBearing(pos.coords.latitude, pos.coords.longitude);
+          if (statusEl) statusEl.textContent = "تم تحديث زاوية القبلة حسب موقعك الحالي.";
+          updateQiblaUI();
+        },
+        () => {
+          if (statusEl) statusEl.textContent = "تعذر الوصول للموقع، تم استخدام الاتجاه الافتراضي.";
+          updateQiblaUI();
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
     }
-    if (!qiblaListenerAttached) {
-      window.addEventListener("deviceorientationabsolute", handleQiblaOrientation, true);
-      window.addEventListener("deviceorientation", handleQiblaOrientation, true);
-      qiblaListenerAttached = true;
+
+    function handleQiblaOrientation(e) {
+      let heading = null;
+      if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
+        heading = e.webkitCompassHeading;
+      } else if (typeof e.alpha === "number") {
+        heading = (360 - e.alpha) % 360;
+      }
+      if (heading === null) return;
+      if (qiblaSmoothHeading === null) {
+        qiblaSmoothHeading = heading;
+      } else {
+        const diff = ((heading - qiblaSmoothHeading + 540) % 360) - 180;
+        qiblaSmoothHeading = (qiblaSmoothHeading + diff * 0.25 + 360) % 360;
+      }
+      updateQiblaUI(qiblaSmoothHeading);
     }
-    if (statusEl) statusEl.textContent = "البوصلة الحية مفعّلة — حرّك الهاتف على شكل 8 للمعايرة.";
-  } catch {
-    if (statusEl) statusEl.textContent = "حساس البوصلة غير متاح على هذا المتصفح (يعمل غالباً على HTTPS في الموبايل).";
-  }
-}
+
+    async function enableQiblaCompass() {
+      const statusEl = document.getElementById("qibla-status");
+      try {
+        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res !== "granted") {
+            if (statusEl) statusEl.textContent = "تم رفض إذن حساس البوصلة على الجهاز.";
+            return;
+          }
+        }
+        if (!qiblaListenerAttached) {
+          window.addEventListener("deviceorientationabsolute", handleQiblaOrientation, true);
+          window.addEventListener("deviceorientation", handleQiblaOrientation, true);
+          qiblaListenerAttached = true;
+        }
+        if (statusEl) statusEl.textContent = "البوصلة الحية مفعّلة — حرّك الهاتف على شكل 8 للمعايرة.";
+      } catch {
+        if (statusEl) statusEl.textContent = "حساس البوصلة غير متاح على هذا المتصفح (يعمل غالباً على HTTPS في الموبايل).";
+      }
+    }
+
     // Init
     enforceAuthGate();
     updateClockAndDates();
@@ -1579,179 +1610,174 @@ async function enableQiblaCompass() {
     renderHeaderAndSummary();
     renderLeaderboard();
     syncTasbihUI();
-    renderDhikrList('morning');
+    renderDhikrList("morning");
     initQuran();
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
   </script>
+
   <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-  import {
-    getDatabase, ref, set, update, onValue, onDisconnect, serverTimestamp,remove
-  } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getDatabase, ref, set, update, onValue, onDisconnect, serverTimestamp, remove
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyD6ZF_EEcsSPECbA8oHzov1uOUloQ-LMU8",
-    authDomain: "sabaq-app-434b4.firebaseapp.com",
-    databaseURL: "https://sabaq-app-434b4-default-rtdb.europe-west1.firebasedatabase.app",
-    projectId: "sabaq-app-434b4",
-    storageBucket: "sabaq-app-434b4.firebasestorage.app",
-    messagingSenderId: "56276229810",
-    appId: "1:56276229810:web:bf54f219353be94365b3ab",
-    measurementId: "G-8F753ZS2T5"
-  };
+    const firebaseConfig = {
+      apiKey: "AIzaSyD6ZF_EEcsSPECbA8oHzov1uOUloQ-LMU8",
+      authDomain: "sabaq-app-434b4.firebaseapp.com",
+      databaseURL: "https://sabaq-app-434b4-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "sabaq-app-434b4",
+      storageBucket: "sabaq-app-434b4.firebasestorage.app",
+      messagingSenderId: "56276229810",
+      appId: "1:56276229810:web:bf54f219353be94365b3ab",
+      measurementId: "G-8F753ZS2T5"
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const safeChallengeKey = (id) => String(id || "").trim().replace(/[^A-Za-z0-9_-]/g, "_");
 
-  // تسجيل حضور المستخدم (أون لاين) وتحديثه عند قفل الصفحة
-   window.sabaqPresence = function(uid, name, score = 0) {
-  let cleanUid = String(uid || "").trim();
-  if (!cleanUid) return;
-  if (cleanUid.toLowerCase() === "sbq-rci0s") cleanUid = "SBQ-RCI0S";
-  const userRef = ref(db, `users/${cleanUid}`);
-    const connectedRef = ref(db, ".info/connected");
+    window.sabaqPresence = function(uid, name, score = 0) {
+      let cleanUid = String(uid || "").trim();
+      if (!cleanUid) return;
+      if (cleanUid.toLowerCase() === "sbq-rci0s") cleanUid = "SBQ-RCI0S";
+      const userRef = ref(db, `users/${cleanUid}`);
+      const connectedRef = ref(db, ".info/connected");
 
-    onValue(connectedRef, (snap) => {
-      if (snap.val() === true) {
-        onDisconnect(userRef).update({ online: false, lastSeen: serverTimestamp() });
-        update(userRef, {
-          name: name || "مستخدم",
-          score: Number(score) || 0,
-          online: true,
-          lastSeen: serverTimestamp()
-        });
-      }
-    });
-  };
-window.sabaqSetBusy = function(uid, busyWith = "") {
-  const cleanUid = String(uid || "").trim();
-  if (!cleanUid) return;
-  const userRef = ref(db, `users/${cleanUid}`);
-  update(userRef, {
-    busyWith: busyWith || "",
-    lastSeen: serverTimestamp()
-  }).catch(() => {});
-};
+      onValue(connectedRef, (snap) => {
+        if (snap.val() === true) {
+          onDisconnect(userRef).update({ online: false, busyWith: "", lastSeen: serverTimestamp() });
+          update(userRef, {
+            name: name || "مستخدم",
+            score: Number(score) || 0,
+            online: true,
+            lastSeen: serverTimestamp()
+          }).catch(() => {});
+        }
+      });
+    };
 
-setTimeout(() => {
-  const u = window.state || {};
-  const uid = u.uid || u.id || localStorage.getItem("sabaq_uid") || "";
-  if (uid && typeof window.sabaqPresence === "function") {
-    window.sabaqPresence(uid, u.name || "مستخدم", Number(u.points || u.score || 0));
-  }
-}, 800);
-  // قراءة لوحة المتصدرين لحظياً
-  window.watchLeaderboard = function(callback) {
-  onValue(ref(db, "users"), (snap) => {
-    const data = snap.val() || {};
-    const merged = new Map();
+    window.sabaqSetBusy = function(uid, busyWith = "") {
+      const cleanUid = String(uid || "").trim();
+      if (!cleanUid) return;
+      update(ref(db, `users/${cleanUid}`), {
+        busyWith: busyWith || "",
+        lastSeen: serverTimestamp()
+      }).catch(() => {});
+    };
 
-    for (const [id, v] of Object.entries(data)) {
-      const key = String(id || "").trim().toLowerCase();
-      if (!key) continue;
+    window.watchLeaderboard = function(callback) {
+      onValue(ref(db, "users"), (snap) => {
+        const data = snap.val() || {};
+        const merged = new Map();
 
-      const item = { id, ...(v || {}) };
-      const existing = merged.get(key);
+        for (const [id, v] of Object.entries(data)) {
+          const key = String(id || "").trim().toLowerCase();
+          if (!key) continue;
 
-      if (!existing) {
-        merged.set(key, item);
+          const item = { id, ...(v || {}) };
+          const existing = merged.get(key);
+
+          if (!existing) {
+            merged.set(key, item);
+          } else {
+            const preferNewId = id === id.toUpperCase() && existing.id !== existing.id.toUpperCase();
+            merged.set(key, {
+              ...existing,
+              ...item,
+              id: preferNewId ? id : existing.id,
+              score: Math.max(Number(existing.score) || 0, Number(item.score) || 0),
+              online: Boolean(existing.online || item.online)
+            });
+          }
+        }
+
+        const list = Array.from(merged.values()).sort((a, b) => (b.score || 0) - (a.score || 0));
+        callback(list);
+      });
+    };
+
+    window.syncSabaqUser = function(user) {
+      if (!user) return;
+      const rawId = user.uid || user.email || user.id || user.name;
+      if (!rawId) return;
+      const safeUid = String(rawId).trim().replace(/[^A-Za-z0-9_-]/g, "_");
+      const displayName = String(user.name || user.displayName || user.email || "متسابق").trim();
+      const score = Number(user.score || user.points || 0);
+      window.sabaqPresence(safeUid, displayName, score);
+    };
+
+    window.sabaqSendChallenge = function(toUid, fromUid, fromName) {
+      const targetKey = safeChallengeKey(toUid);
+      const senderKey = safeChallengeKey(fromUid);
+      if (!targetKey || !senderKey) return;
+      const challengeRef = ref(db, `challenges/${targetKey}`);
+      set(challengeRef, {
+        fromUid: senderKey,
+        fromName: String(fromName || "منافس"),
+        status: "pending",
+        updatedAt: serverTimestamp()
+      }).catch(() => {});
+      onDisconnect(challengeRef).remove().catch(() => {});
+    };
+
+    window.sabaqRespondChallenge = function(ownerUid, status) {
+      const ownerKey = safeChallengeKey(ownerUid);
+      if (!ownerKey) return;
+      const challengeRef = ref(db, `challenges/${ownerKey}`);
+      if (status === "rejected" || status === "cancelled" || status === "clear") {
+        remove(challengeRef).catch(() => {});
       } else {
-        const preferNewId = id === id.toUpperCase() && existing.id !== existing.id.toUpperCase();
-        merged.set(key, {
-          ...existing,
-          ...item,
-          id: preferNewId ? id : existing.id,
-          score: Math.max(Number(existing.score) || 0, Number(item.score) || 0),
-          online: Boolean(existing.online || item.online)
+        update(challengeRef, { status, updatedAt: serverTimestamp() }).catch(() => {});
+      }
+    };
+
+    window.sabaqWatchChallenges = function(myUid, onIncoming, onOutgoing) {
+      const myKey = safeChallengeKey(myUid);
+      if (!myKey) return;
+
+      onValue(ref(db, `challenges/${myKey}`), (snap) => {
+        const val = snap.val();
+        if (val && val.status === "pending" && typeof onIncoming === "function") {
+          onIncoming({ ...val, ownerUid: myKey });
+        }
+      });
+
+      onValue(ref(db, "challenges"), (snap) => {
+        const all = snap.val() || {};
+        Object.entries(all).forEach(([targetUid, item]) => {
+          if (item && item.fromUid === myKey && typeof onOutgoing === "function") {
+            onOutgoing({ ...item, targetUid });
+          }
         });
+      });
+    };
+
+    function bindRemoteLeaderboard() {
+      if (typeof window.watchLeaderboard !== "function") {
+        setTimeout(bindRemoteLeaderboard, 300);
+        return;
       }
+      window.watchLeaderboard((rows) => {
+        window.remoteLeaderboardUsers = Array.isArray(rows) ? rows : [];
+        if (typeof window.renderLeaderboard === "function") {
+          window.renderLeaderboard();
+        }
+      });
     }
+    bindRemoteLeaderboard();
 
-    const list = Array.from(merged.values())
-      .sort((a, b) => (b.score || 0) - (a.score || 0));
-    callback(list);
-  });
-};
-  window.syncSabaqUser = function (user) {
-  if (!user) return;
-  const rawId = user.uid || user.email || user.id || user.name;
-  if (!rawId) return;
-  const safeUid = String(rawId).trim().replace(/[^A-Za-z0-9_-]/g, "_");
-  const displayName = String(user.name || user.displayName || user.email || "متسابق").trim();
-  const score = Number(user.score || user.points || 0);
-
-  if (typeof window.sabaqPresence === "function") {
-    window.sabaqPresence(safeUid, displayName, score);
-  }
-};
- window.remoteLeaderboardUsers = Array.isArray(window.remoteLeaderboardUsers)
-  ? window.remoteLeaderboardUsers
-  : [];
-
-function bindRemoteLeaderboard() {
-  if (typeof window.watchLeaderboard !== "function") {
-    setTimeout(bindRemoteLeaderboard, 300);
-    return;
-  }
-  window.watchLeaderboard((rows) => {
-    const list = Array.isArray(rows) ? rows : [];
-    window.remoteLeaderboardUsers = list;
-    globalThis.remoteLeaderboardUsers = list;
-    if (typeof window.renderLeaderboard === "function") {
-      window.renderLeaderboard();
-    }
-  });
-}
-bindRemoteLeaderboard();
-const safeChallengeKey = (id) => String(id || "").trim().replace(/[^A-Za-z0-9_-]/g, "_");
-
-window.sabaqSendChallenge = function (toUid, fromUid, fromName) {
-  const targetKey = safeChallengeKey(toUid);
-  const senderKey = safeChallengeKey(fromUid);
-  if (!targetKey || !senderKey) return;
-  const challengeRef = ref(db, `challenges/${targetKey}`);
-  set(challengeRef, {
-    fromUid: senderKey,
-    fromName: String(fromName || "منافس"),
-    status: "pending",
-    updatedAt: serverTimestamp()
-  }).catch(() => {});
-  onDisconnect(challengeRef).remove().catch(() => {});
-};
-
-window.sabaqRespondChallenge = function (ownerUid, status) {
-  const ownerKey = safeChallengeKey(ownerUid);
-  if (!ownerKey) return;
-  const challengeRef = ref(db, `challenges/${ownerKey}`);
-  if (status === "rejected" || status === "cancelled" || status === "clear") {
-    remove(challengeRef).catch(() => {});
-  } else {
-    update(challengeRef, { status, updatedAt: serverTimestamp() }).catch(() => {});
-  }
-};
-
-window.sabaqWatchChallenges = function (myUid, onIncoming, onOutgoing) {
-  const myKey = safeChallengeKey(myUid);
-  if (!myKey) return;
-
-  onValue(ref(db, `challenges/${myKey}`), (snap) => {
-    const val = snap.val();
-    if (val && val.status === "pending" && typeof onIncoming === "function") {
-      onIncoming({ ...val, ownerUid: myKey });
-    }
-  });
-
-  onValue(ref(db, "challenges"), (snap) => {
-    const all = snap.val() || {};
-    Object.entries(all).forEach(([targetUid, item]) => {
-      if (item && item.fromUid === myKey && typeof onOutgoing === "function") {
-        onOutgoing({ ...item, targetUid });
+    setTimeout(() => {
+      const u = window.state || {};
+      const uid = u.uid || u.id || "";
+      if (uid && typeof u.name === "string" && u.name.trim().length >= 2) {
+        window.sabaqPresence(uid, u.name, Number(u.points || u.score || 0));
       }
-    });
-  });
-};
-</script>
+      if (typeof window.bindFirebaseChallengesIfReady === "function") {
+        window.bindFirebaseChallengesIfReady();
+      }
+    }, 600);
+  </script>
 </body>
 </html>
