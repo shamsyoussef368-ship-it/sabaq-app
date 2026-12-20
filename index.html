@@ -1,48 +1,39 @@
 
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="HHtT0WK7fByDqNuDvYBr3rw0drIpSw0Y2KPxXhPOf9Q" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سَبْق — رفيقك في الطاعات</title>
-  <meta name="description" content="سَبْق — رفيقك في الطاعات: مواقيت الصلاة، المصحف والتلاوة، الأذكار والمسبحة، الصدقة، بوصلة القبلة، والأحاديث النبوية." />
-  <meta name="keywords" content="سَبْق, سَبْق للطاعات, تطبيق إسلامي, المصحف, مواقيت الصلاة, الأذكار, الأحاديث النبوية" />
+  <meta name="description" content="سَبْق — رفيقك في الطاعات: مواقيت الصلاة، المصحف والتلاوة، الأذكار والمسبحة، الصدقة، بوصلة القبلة، وصفحة رمضان." />
+  <meta name="keywords" content="سَبْق, سَبْق للطاعات, تطبيق إسلامي, المصحف, مواقيت الصلاة, الأذكار, رمضان" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://sabaq-app-434b4.web.app/" />
   <meta property="og:title" content="سَبْق — رفيقك في الطاعات" />
-  <meta property="og:description" content="مصحف وتلاوة، أذكار ومسبحة، صلوات، وأحاديث نبوية بخصوصية كاملة." />
+  <meta property="og:description" content="مصحف وتلاوة، أذكار ومسبحة، صلوات، وصفحة رمضان بخصوصية كاملة." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sabaq-app-434b4.web.app/" />
-  <meta name="theme-color" content="#0f5132" />
+  <meta name="theme-color" content="#0c1310" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #efe9dc;
-      --card: rgba(255, 253, 248, 0.92);
+      --bg: #0c1310;
+      --card: rgba(22, 33, 28, 0.92);
       --primary: #0f5132;
       --primary-light: #198754;
       --gold: #c9a227;
-      --gold-soft: #fdf6df;
-      --text: #1c2420;
-      --muted: #5a6860;
-      --border: #dfd6c3;
-      --danger: #b02a37;
-      --success: #157347;
-      --radius: 16px;
-      --bg-photo-overlay: rgba(239, 233, 220, 0.88);
-      --bg-default-url: url("./assets/sabaq-bg.jpg");
-    }
-    body.dark {
-      --bg: #0c1310;
-      --card: rgba(22, 33, 28, 0.92);
+      --gold-soft: #262213;
       --text: #edf3f0;
       --muted: #9eb0a6;
       --border: #283831;
-      --gold-soft: #262213;
+      --danger: #b02a37;
+      --success: #157347;
+      --radius: 16px;
       --bg-photo-overlay: rgba(12, 19, 16, 0.89);
+      --bg-default-url: url("./assets/sabaq-bg.jpg");
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     html, body {
@@ -62,12 +53,10 @@
 
     .bg-watermark {
       position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-      opacity: 0.055; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      opacity: 0.045; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 44px; padding: 28px; align-items: center; justify-items: center; user-select: none;
     }
-    body.dark .bg-watermark { opacity: 0.045; }
-    .bg-wm-item { display: flex; flex-direction: column; align-items: center; gap: 4px; transform: rotate(-14deg); color: var(--primary); }
-    body.dark .bg-wm-item { color: #f5d76e; }
+    .bg-wm-item { display: flex; flex-direction: column; align-items: center; gap: 4px; transform: rotate(-14deg); color: #f5d76e; }
     .bg-wm-item .mosque-ico { font-size: 30px; }
     .bg-wm-item .word { font-family: 'Amiri', serif; font-size: 28px; font-weight: 700; letter-spacing: 1px; }
     .bg-mosque-silhouette {
@@ -138,32 +127,24 @@
       align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
     }
     .pill {
-      background: var(--gold-soft); color: var(--primary); padding: 6px 12px; border-radius: 999px;
+      background: var(--gold-soft); color: #f5d76e; padding: 6px 12px; border-radius: 999px;
       font-size: 13px; font-weight: 700; border: 1px solid var(--gold); white-space: nowrap;
     }
-    body.dark .pill { color: #f5d76e; }
     .sync-pill {
-      background: rgba(15, 81, 50, 0.1); color: var(--primary); border: 1px solid var(--border);
+      background: rgba(15, 81, 50, 0.18); color: #7ee8b2; border: 1px solid var(--border);
       padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
     }
-    .sync-pill.offline { background: rgba(176, 42, 55, 0.12); color: var(--danger); border-color: rgba(176, 42, 55, 0.35); }
-    .sync-pill.syncing { background: var(--gold-soft); color: #7c5c00; border-color: var(--gold); }
-    body.dark .sync-pill { color: #7ee8b2; }
-    body.dark .sync-pill.syncing { color: #f5d76e; }
-
     .rank-badge {
-      background: rgba(15, 81, 50, 0.12); color: var(--primary); border: 1px solid rgba(201, 162, 39, 0.55);
+      color: #f5d76e; background: rgba(245, 215, 110, 0.12); border: 1px solid rgba(201, 162, 39, 0.55);
       padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
     }
-    body.dark .rank-badge { color: #f5d76e; background: rgba(245, 215, 110, 0.12); }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .card {
       background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.04); min-width: 0;
+      border-radius: var(--radius); padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.18); min-width: 0;
     }
-    .card h2, .card h3 { margin-bottom: 10px; color: var(--primary); }
-    body.dark .card h2, body.dark .card h3 { color: #f5d76e; }
+    .card h2, .card h3 { margin-bottom: 10px; color: #f5d76e; }
 
     .banner {
       background: linear-gradient(135deg, #0f5132, #176b43); color: #fff; border-radius: var(--radius);
@@ -172,7 +153,7 @@
     }
     .banner .gold { color: #f5d76e; font-weight: 800; font-size: 20px; }
     .countdown-box { display: flex; gap: 10px; }
-    .cd-item { background: rgba(0,0,0,.22); padding: 8px 14px; border-radius: 12px; text-align: center; min-width: 66px; }
+    .cd-item { background: rgba(0,0,0,.28); padding: 8px 14px; border-radius: 12px; text-align: center; min-width: 66px; }
     .cd-item span { display: block; font-size: 20px; font-weight: 800; color: #f5d76e; }
     .cd-item small { font-size: 11px; opacity: .9; }
 
@@ -181,10 +162,9 @@
       padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; transition: .2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn:hover { background: var(--primary-light); }
-    .btn:disabled { background: #a8b3ad; cursor: not-allowed; opacity: .85; }
+    .btn:disabled { background: #3b4a43; color: #9eb0a6; cursor: not-allowed; opacity: .85; }
     .btn-gold { background: var(--gold); color: #1b1708; }
-    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
-    body.dark .btn-outline { color: #f5d76e; border-color: #f5d76e; }
+    .btn-outline { background: transparent; color: #f5d76e; border: 1.5px solid #f5d76e; }
 
     .page { display: none; }
     .page.active { display: block; }
@@ -200,14 +180,12 @@
       border-top: 1px dashed var(--border); text-align: center;
     }
     .weekly-mini div { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; }
-    .weekly-mini strong { display: block; font-size: 16px; color: var(--primary); }
-    body.dark .weekly-mini strong { color: #f5d76e; }
+    .weekly-mini strong { display: block; font-size: 16px; color: #f5d76e; }
 
     .mushaf-frame {
-      background: #fbf7eb; color: #1b221e; border: 3px solid var(--gold); border-radius: 18px;
+      background: #14201a; color: #eef5f0; border: 3px solid var(--gold); border-radius: 18px;
       padding: 20px; margin: 12px 0; box-shadow: inset 0 0 0 4px rgba(201, 162, 39, .18);
     }
-    body.dark .mushaf-frame { background: #14201a; color: #eef5f0; }
     .mushaf-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; font-weight: 700; }
     .mushaf-text { font-family: 'Amiri', serif; font-size: 29px; line-height: 2.35; text-align: justify; }
     .ayah-item { cursor: pointer; border-radius: 8px; padding: 2px 4px; transition: background-color 0.2s ease; }
@@ -215,13 +193,12 @@
     .ayah-item.bookmarked { background: rgba(201, 162, 39, 0.22); box-shadow: inset 0 0 0 1.5px var(--gold); }
     .bookmark-tag {
       display: inline-flex; align-items: center; gap: 4px; font-family: 'Cairo', sans-serif;
-      font-size: 11px; font-weight: 800; color: var(--primary); background: var(--gold-soft);
+      font-size: 11px; font-weight: 800; color: #f5d76e; background: var(--gold-soft);
       border: 1px solid var(--gold); border-radius: 999px; padding: 1px 8px; margin-right: 6px; vertical-align: middle;
     }
-    body.dark .bookmark-tag { color: #f5d76e; }
     .ayah-num {
       display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px;
-      padding: 0 6px; margin: 0 3px; border-radius: 50%; border: 1px solid var(--gold); color: var(--primary);
+      padding: 0 6px; margin: 0 3px; border-radius: 50%; border: 1px solid var(--gold); color: #f5d76e;
       font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 800; background: var(--gold-soft);
     }
     .ayah-num.marked-num { background: #5a1f28; color: #fff; border-color: #5a1f28; }
@@ -236,8 +213,7 @@
     .dhikr-item .ar { font-family: 'Amiri', serif; font-size: 20px; line-height: 1.9; }
     .dhikr-item .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 12px; color: var(--muted); flex-wrap: wrap; gap: 6px; }
     .tasbih-phrase { text-align: center; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-    .tasbih-phrase .ar { font-family: 'Amiri', serif; font-size: 25px; font-weight: 700; color: var(--primary); }
-    body.dark .tasbih-phrase .ar { color: #f5d76e; }
+    .tasbih-phrase .ar { font-family: 'Amiri', serif; font-size: 25px; font-weight: 700; color: #f5d76e; }
 
     .rosary-wrap { display: flex; flex-direction: column; align-items: center; margin: 14px auto; cursor: pointer; user-select: none; }
     .rosary-string {
@@ -257,14 +233,13 @@
       border: 2px solid var(--gold); margin-top: 8px; display: flex; align-items: center; justify-content: center;
       color: #f5d76e; font-size: 11px; font-weight: 800;
     }
-    .rosary-readout { margin-top: 10px; font-size: 32px; font-weight: 800; color: var(--primary); }
-    body.dark .rosary-readout { color: #f5d76e; }
+    .rosary-readout { margin-top: 10px; font-size: 32px; font-weight: 800; color: #f5d76e; }
 
     .habit-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: var(--bg);
     }
-    .habit-row.done { border-color: var(--success); background: rgba(21, 115, 71, 0.08); }
+    .habit-row.done { border-color: var(--success); background: rgba(21, 115, 71, 0.14); }
     .progress-wrap { width: 100%; height: 10px; border-radius: 999px; background: var(--border); overflow: hidden; margin: 8px 0 12px; }
     .progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--gold)); transition: width .25s ease; }
 
@@ -275,7 +250,7 @@
 
     .avatar {
       width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold);
-      background: var(--gold-soft); color: var(--primary); display: inline-flex; align-items: center;
+      background: var(--gold-soft); color: #f5d76e; display: inline-flex; align-items: center;
       justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0;
     }
     .avatar-sm { width: 26px; height: 26px; font-size: 12px; border-width: 1.5px; }
@@ -284,9 +259,8 @@
     .online-dot { position: absolute; bottom: 0; left: 0; width: 11px; height: 11px; border-radius: 50%; background: #19c37d; border: 2px solid var(--card); }
 
     .toast-wrap { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 10000; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: 92vw; }
-    .toast { background: var(--primary); color: #fff; border: 1.5px solid var(--gold); padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.18); opacity: 0; transform: translateY(-8px); transition: .22s ease; white-space: nowrap; }
+    .toast { background: #182c22; color: #f5d76e; border: 1.5px solid var(--gold); padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.35); opacity: 0; transform: translateY(-8px); transition: .22s ease; white-space: nowrap; }
     .toast.show { opacity: 1; transform: translateY(0); }
-    body.dark .toast { background: #182c22; color: #f5d76e; }
     .hidden { display: none !important; }
 
     .bottom-nav { display: none; }
@@ -299,7 +273,7 @@
     }
   </style>
 </head>
-<body>
+<body class="dark">
   <div id="quran-focus-bar" class="quran-focus-bar" aria-label="شريط التلاوة المصغر">
     <div class="qf-info" id="qf-info-text">📖 الفاتحة • ص 1</div>
     <div class="qf-controls">
@@ -326,8 +300,7 @@
       <button class="nav-btn" data-page="dhikr">📿 الأذكار والمسبحة</button>
       <button class="nav-btn" data-page="habits">🌿 السنن والعبادات</button>
       <button class="nav-btn" data-page="charity">💛 الصدقة والشروحات</button>
-      <button class="nav-btn" data-page="hadith">📜 الأحاديث النبوية</button>
-      <button class="nav-btn" data-page="patients">🩺 المرضان</button>
+      <button class="nav-btn" data-page="ramadan">🌙 رمضان</button>
       <button class="nav-btn" data-page="qibla">🧭 بوصلة القبلة</button>
       <button class="nav-btn" data-page="profile">👤 حسابي والأمانة</button>
     </aside>
@@ -375,7 +348,7 @@
             <div>
               <span class="muted" style="font-size:12px;font-weight:700;">رصيدك الخاص في سَبْق • <span id="home-rank-text">🌱 ضيف البداية</span></span>
               <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px;">
-                <strong id="home-score-value" style="font-size:34px;line-height:1;color:var(--primary);">0</strong>
+                <strong id="home-score-value" style="font-size:34px;line-height:1;color:#f5d76e;">0</strong>
                 <span class="pill">نقطة</span>
               </div>
               <p id="home-encouragement" style="margin-top:8px;font-size:14px;font-weight:700;"></p>
@@ -384,7 +357,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="resume-quran-btn" class="btn" type="button" onclick="resumeSavedQuranBookmark()">📖 استكمال الورد</button>
               <button class="btn btn-outline" type="button" onclick="rotateHomeEncouragement(true)">✨ عبارة جديدة</button>
-              <button class="btn btn-gold" type="button" onclick="switchPage('hadith')">📜 حديث اليوم</button>
+              <button class="btn btn-gold" type="button" onclick="switchPage('ramadan')">🌙 صفحة رمضان</button>
             </div>
           </div>
         </div>
@@ -505,7 +478,7 @@
           <h3>📅 مخطط الختمة</h3>
           <label for="khatmah-days">عدد الأيام المطلوبة للختمة</label>
           <input id="khatmah-days" type="number" min="1" max="120" value="30" oninput="calcKhatmah()" />
-          <p id="khatmah-result" style="font-weight:700;color:var(--primary);">تحتاج قراءة 21 صفحة يومياً (≈ 5 صفحات بعد كل صلاة).</p>
+          <p id="khatmah-result" style="font-weight:700;color:#f5d76e;">تحتاج قراءة 21 صفحة يومياً (≈ 5 صفحات بعد كل صلاة).</p>
         </div>
       </section>
 
@@ -568,19 +541,19 @@
         <div class="grid">
           <div class="card">
             <h2>🌿 السنن والعبادات اليومية</h2>
-            <p class="muted">متابعة هادئة لعاداتك اليومية بدون ضغط أو خصم نقاط.</p>
+            <p class="muted">البداية على الفروض الـ 5 فقط؛ أضف أي عادة أو سنة تحب تتابعها بنفسك.</p>
             <div class="progress-wrap"><div id="habits-progress-bar" class="progress-bar" style="width:0%"></div></div>
-            <div id="habits-progress-text" class="muted" style="margin-bottom:10px;font-weight:700;">0 من 0 مكتملة</div>
+            <div id="habits-progress-text" class="muted" style="margin-bottom:10px;font-weight:700;">0 من 5 مكتملة</div>
             <div id="habits-list"></div>
             <div style="display:flex;gap:8px;margin-top:10px;">
-              <input id="new-habit-input" type="text" placeholder="أضف عادة أو سنة يومية (مثال: صلاة الضحى)" style="margin:0;" />
+              <input id="new-habit-input" type="text" placeholder="أضف عادة جديدة (مثال: ورد استغفار أو صدقة)" style="margin:0;" />
               <button class="btn btn-gold" type="button" onclick="addCustomHabit()">إضافة</button>
             </div>
           </div>
           <div class="card">
             <h3>🤲 دعاء ونية اليوم</h3>
             <input id="daily-intention-input" type="text" placeholder="اكتب دعاءك أو نيتك لليوم..." oninput="saveDailyIntention(this.value)" />
-            <p class="muted" style="line-height:1.8;">«أحب الأعمال إلى الله أدومها وإن قل». خصّص سطرين أو ثلاث عادات صغيرة تقدر تلتزم بيها كل يوم.</p>
+            <p class="muted" style="line-height:1.8;">«أحب الأعمال إلى الله أدومها وإن قل». ابدأ بالفروض الخمس ثم أضف ما يناسبك بهدوء.</p>
           </div>
         </div>
       </section>
@@ -627,43 +600,20 @@
         </div>
       </section>
 
-      <!-- 7. الأحاديث النبوية -->
-      <section id="page-hadith" class="page">
-        <div class="card">
-          <h2>📜 الأحاديث النبوية</h2>
-          <p class="muted" style="margin-bottom:10px;">مكتبة أحاديث خاصة بك (100+ حديث في ملف <code>hadiths.js</code>) مع بحث ومفضلة محلية.</p>
-          <div id="hadith-of-day" class="dhikr-item" style="background:var(--gold-soft);border-color:var(--gold);"></div>
-          <div class="grid" style="margin:10px 0;">
-            <input id="hadith-search" type="text" placeholder="ابحث بكلمة أو راوٍ..." oninput="renderHadithPage()" style="margin:0;" />
-            <select id="hadith-cat" onchange="renderHadithPage()" style="margin:0;">
-              <option value="all">كل التصنيفات</option>
-              <option value="الإخلاص والنية">الإخلاص والنية</option>
-              <option value="الصلاة والذكر">الصلاة والذكر</option>
-              <option value="القرآن والعلم">القرآن والعلم</option>
-              <option value="بر الوالدين">بر الوالدين</option>
-              <option value="الصدقة وحسن الخلق">الصدقة وحسن الخلق</option>
-              <option value="المفضلة">المفضلة فقط</option>
-            </select>
-          </div>
-          <div id="hadith-count" class="muted" style="margin-bottom:10px;"></div>
-          <div id="hadith-list"></div>
-        </div>
-      </section>
-
-      <!-- 8. المرضان -->
-      <section id="page-patients" class="page">
+      <!-- 7. رمضان -->
+      <section id="page-ramadan" class="page">
         <div class="card" style="text-align:center;padding:36px 20px;border-color:var(--gold);background:linear-gradient(135deg, var(--gold-soft), var(--card));">
-          <div style="font-size:42px;margin-bottom:10px;">🩺</div>
-          <h2 style="margin-bottom:8px;">صفحة المرضان</h2>
-          <p style="font-size:24px;font-weight:800;color:var(--primary);margin:10px 0;">انتظرونا قريباً</p>
+          <div style="font-size:42px;margin-bottom:10px;">🌙</div>
+          <h2 style="margin-bottom:8px;">صفحة رمضان</h2>
+          <p style="font-size:24px;font-weight:800;color:#f5d76e;margin:10px 0;">انتظرونا قريباً</p>
           <p class="muted" style="max-width:480px;margin:0 auto 18px;line-height:1.8;">
-            نعمل على تجهيز قسم خاص بالمرضى والدعاء لهم والمتابعة الهادئة بخصوصية تامة.
+            نعمل على تجهيز قسم خاص برمضان وجدول المتابعة الرمضانية بخصوصية تامة.
           </p>
           <button class="btn btn-outline" type="button" onclick="switchPage('home')">العودة إلى الرئيسية</button>
         </div>
       </section>
 
-      <!-- 9. القبلة -->
+      <!-- 8. القبلة -->
       <section id="page-qibla" class="page">
         <div class="card" style="text-align:center;">
           <h2>🧭 اتجاه القبلة</h2>
@@ -671,7 +621,7 @@
             <span style="position:absolute;top:6px;font-size:12px;font-weight:700;">ش</span>
             <div id="qibla-arrow" style="font-size:46px;line-height:1;transition:transform 0.18s ease-out;transform:rotate(46deg);">➤</div>
           </div>
-          <p id="qibla-deg" style="font-size:22px;font-weight:800;color:var(--primary);">136° جنوب شرق (القاهرة / مصر)</p>
+          <p id="qibla-deg" style="font-size:22px;font-weight:800;color:#f5d76e;">136° جنوب شرق (القاهرة / مصر)</p>
           <p id="qibla-status" class="muted" style="margin-top:6px;">استخدم زر التحديد لحساب الاتجاه الدقيق حسب موقعك الحالي.</p>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
             <button class="btn" onclick="locateQibla()">📍 تحديد موقعي</button>
@@ -680,7 +630,7 @@
         </div>
       </section>
 
-      <!-- 10. حسابي والأمانة -->
+      <!-- 9. حسابي والأمانة -->
       <section id="page-profile" class="page">
         <div class="grid">
           <div class="card">
@@ -714,6 +664,7 @@
             <p>الاسم الظاهر: <strong id="prof-name">ضيف 1</strong></p>
             <p>معرف الحساب (ID): <strong id="prof-id">-</strong></p>
             <p>الخصوصية: <strong>وضع خاص (لا يظهر للآخرين)</strong></p>
+            <p>المظهر: <strong>الوضع الليلي فقط</strong></p>
             <p>مرات التوبة والخصم (-1): <strong id="prof-repent-count">0</strong></p>
 
             <label style="margin-top:10px;display:block;">نمط الخلفية (في كل الصفحات)</label>
@@ -740,7 +691,6 @@
             </div>
 
             <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-outline" onclick="toggleDarkMode()">🌙 الوضع الليلي</button>
               <button class="btn btn-outline" onclick="adjustHijri(-1)">هجري -1 يوم</button>
               <button class="btn btn-outline" onclick="adjustHijri(1)">هجري +1 يوم</button>
             </div>
@@ -769,7 +719,7 @@
               </a>
             </div>
             <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);text-align:center;direction:ltr;">
-              <span class="muted" style="font-size:12px;letter-spacing:.3px;">Developed by <strong style="color:var(--primary);">Youssef Mohamed</strong></span>
+              <span class="muted" style="font-size:12px;letter-spacing:.3px;">Developed by <strong style="color:#f5d76e;">Youssef Mohamed</strong></span>
             </div>
           </div>
         </div>
@@ -784,17 +734,14 @@
     <button class="nav-btn" data-page="dhikr">📿<span>الأذكار</span></button>
     <button class="nav-btn" data-page="habits">🌿<span>السنن</span></button>
     <button class="nav-btn" data-page="charity">💛<span>الصدقة</span></button>
-    <button class="nav-btn" data-page="hadith">📜<span>الأحاديث</span></button>
-    <button class="nav-btn" data-page="patients">🩺<span>المرضان</span></button>
+    <button class="nav-btn" data-page="ramadan">🌙<span>رمضان</span></button>
     <button class="nav-btn" data-page="qibla">🧭<span>القبلة</span></button>
     <button class="nav-btn" data-page="profile">👤<span>حسابي</span></button>
   </nav>
 
-  <script src="./hadiths.js"></script>
   <script>
     const STATE_KEY = "sabaq_state_v3_private";
     const GUEST_COUNTER_KEY = "sabaq_guest_counter_v1";
-    const FAV_HADITH_KEY = "sabaq_fav_hadiths_v1";
     const ALERTS_KEY = "sabaq_inbox_alerts_v1";
     const SALAWAT_KEY = "sabaq_salawat_scheduler_v1";
     const SOUND_CFG_KEY = "sabaq_sound_cfg_v1";
@@ -802,11 +749,11 @@
     const CHARITY_DAILY_CAP = 60;
 
     const DEFAULT_HABITS = [
-      { id: "duha", title: "صلاة الضحى" },
-      { id: "rawatib", title: "السنن الرواتب" },
-      { id: "witr", title: "قيام الليل / الوتر" },
-      { id: "parents", title: "بر الوالدين / صلة رحم" },
-      { id: "istighfar", title: "ورد استغفار إضافي (100)" }
+      { id: "fajr", title: "الفجر" },
+      { id: "dhuhr", title: "الظهر" },
+      { id: "asr", title: "العصر" },
+      { id: "maghrib", title: "المغرب" },
+      { id: "isha", title: "العشاء" }
     ];
 
     const RANK_TIERS = [
@@ -867,9 +814,6 @@
     }
 
     function escapeHtml(s) {
-      const str = String(s ?? "");
-      let out = "";
-     function escapeHtml(s) {
   const str = String(s ?? "");
   let out = "";
   for (let i = 0; i < str.length; i++) {
@@ -882,9 +826,7 @@
     else out += ch;
   }
   return out;
-} 
-      return out;
-    }
+}
 
     function loadState() {
       const day = todayKey();
@@ -905,7 +847,7 @@
         dailyHabits: {},
         dailyIntention: "",
         hijriOffset: 0,
-        dark: false,
+        dark: true,
         bgStyle: "combo",
         bgPhoto: "",
         avatar: "",
@@ -920,6 +862,7 @@
         const raw = localStorage.getItem(STATE_KEY);
         if (!raw) return base;
         const parsed = { ...base, ...JSON.parse(raw) };
+        parsed.dark = true;
         parsed.name = (typeof parsed.name === "string" && parsed.name.trim().length >= 2) ? parsed.name.trim() : getOrCreateGuestName();
         parsed.points = Math.max(0, Number(parsed.points || 0));
         parsed.daily = { prayers: {}, quran: false, dhikr: false, charityPoints: 0, counts: {}, ...(parsed.daily || {}) };
@@ -982,6 +925,7 @@
     }
 
     function saveState() {
+      state.dark = true;
       state.points = Math.max(0, Number(state.points || 0));
       recordWeeklyPrayers();
       const newRank = getRankBadge(state.points, state.streak);
@@ -1124,7 +1068,6 @@
       document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
       document.getElementById("page-" + id)?.classList.add("active");
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.page === id));
-      if (id === "hadith") renderHadithPage();
     }
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchPage(btn.dataset.page)));
 
@@ -1419,53 +1362,6 @@
     }
     function calcZakat() { const val = Number(document.getElementById("zakat-input").value) || 0; document.getElementById("zakat-output").textContent = val > 0 ? `قيمة الزكاة التقديرية (2.5%): ${(val * 0.025).toLocaleString("ar-EG")} ج.م` : "أدخل مبلغاً صحيحاً."; }
 
-    // الأحاديث النبوية
-    function getHadithFavorites() { try { return JSON.parse(localStorage.getItem(FAV_HADITH_KEY) || "[]"); } catch { return []; } }
-    function toggleFavHadith(id) {
-      const favs = new Set(getHadithFavorites());
-      if (favs.has(id)) favs.delete(id); else favs.add(id);
-      localStorage.setItem(FAV_HADITH_KEY, JSON.stringify([...favs]));
-      renderHadithPage();
-    }
-    function renderHadithPage() {
-      const all = Array.isArray(window.SABAQ_HADITHS) ? window.SABAQ_HADITHS : [];
-      const q = (document.getElementById("hadith-search")?.value || "").trim();
-      const cat = document.getElementById("hadith-cat")?.value || "all";
-      const favs = new Set(getHadithFavorites());
-      const dayBox = document.getElementById("hadith-of-day");
-      if (dayBox) {
-        if (all.length) {
-          const h = all[Math.floor(Date.now() / 86400000) % all.length];
-          dayBox.innerHTML = `<strong>حديث اليوم</strong><div class="ar">${escapeHtml(h.text)}</div><div class="meta"><span>${escapeHtml(h.cat)} • ${escapeHtml(h.source)}</span></div>`;
-        } else {
-          dayBox.innerHTML = `<span class="muted">أضف أحاديثك في ملف hadiths.js لعرض حديث اليوم.</span>`;
-        }
-      }
-      const filtered = all.filter((h) => {
-        const matchCat = cat === "all" ? true : (cat === "المفضلة" ? favs.has(h.id) : h.cat === cat);
-        const matchQ = !q || h.text.includes(q) || (h.source || "").includes(q) || (h.note || "").includes(q);
-        return matchCat && matchQ;
-      });
-      const countEl = document.getElementById("hadith-count");
-      if (countEl) countEl.textContent = `المعروض: ${filtered.length} من أصل ${all.length} حديث`;
-      const listEl = document.getElementById("hadith-list");
-      if (!listEl) return;
-      listEl.innerHTML = filtered.slice(0, 150).map((h) => {
-        const isFav = favs.has(h.id);
-        return `<div class="dhikr-item">
-          <div class="ar">${escapeHtml(h.text)}</div>
-          ${h.note ? `<div class="muted" style="margin-top:4px;">${escapeHtml(h.note)}</div>` : ""}
-          <div class="meta">
-            <span>${escapeHtml(h.cat)} • ${escapeHtml(h.source)}</span>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-outline" type="button" style="padding:4px 10px;font-size:12px;" onclick="toggleFavHadith('${escapeHtml(h.id)}')">${isFav ? "★ محفوظ" : "☆ حفظ"}</button>
-              <button class="btn btn-gold" type="button" style="padding:4px 10px;font-size:12px;" onclick="copyShareText(this.dataset.copy)" data-copy="${escapeHtml(h.text + ' — ' + h.source)}">نسخ</button>
-            </div>
-          </div>
-        </div>`;
-      }).join("") || `<p class="muted">لا توجد أحاديث مطابقة.</p>`;
-    }
-
     function handleAvatarUpload(event) { const f = event.target.files?.[0]; if (!f || f.size > 2 * 1024 * 1024) return; const r = new FileReader(); r.onload = (e) => { state.avatar = e.target.result; saveState(); }; r.readAsDataURL(f); }
     function removeAvatar() { state.avatar = ""; saveState(); }
     function handleBgPhotoUpload(event) { const f = event.target.files?.[0]; if (!f || f.size > 3 * 1024 * 1024) return; const r = new FileReader(); r.onload = (e) => { state.bgPhoto = e.target.result; saveState(); }; r.readAsDataURL(f); }
@@ -1504,13 +1400,12 @@
       document.getElementById("prof-rank-badge").textContent = info.badge;
       document.getElementById("prof-repent-count").textContent = String(Number(state.repentCount || 0));
       document.getElementById("prof-id").textContent = state.uid;
-      document.body.classList.toggle("dark", !!state.dark);
+      document.body.classList.add("dark");
       if (state.bgPhoto) document.body.style.setProperty("--bg-photo-url", `url("${state.bgPhoto}")`);
       else document.body.style.removeProperty("--bg-photo-url");
       applyBgStyle(state.bgStyle || "combo"); updateNavLamps();
     }
 
-    function toggleDarkMode() { state.dark = !state.dark; saveState(); }
     function adjustHijri(delta) { state.hijriOffset += delta; saveState(); updateClockAndDates(); }
     function exportBackup() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sabaq-backup.json"; a.click(); }
 
@@ -1549,10 +1444,12 @@
     rotateHomeEncouragement(false); updateClockAndDates(); setInterval(updateClockAndDates, 30000);
     renderPrayers(); renderHeaderAndSummary(); renderInboxAlertsUI(); syncSalawatUI();
     sendSalawatReminder(false); setInterval(() => sendSalawatReminder(false), 60000);
-    syncTasbihUI(); renderDhikrList("morning"); renderHadithPage(); initQuran();
+    syncTasbihUI(); renderDhikrList("morning"); initQuran();
     document.getElementById("quran-audio")?.addEventListener("play", updateQuranFocusBar);
     document.getElementById("quran-audio")?.addEventListener("pause", updateQuranFocusBar);
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(() => {});
   </script>
 </body>
 </html>
+
+```
